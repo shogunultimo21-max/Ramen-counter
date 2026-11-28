@@ -211,6 +211,21 @@
   #home .tile.lock { opacity: .78; } #home .tile .soon { position: absolute; right: 14px; top: 14px; font-size: 12px; background: #e9dcc4; color: #7a6a58; padding: 2px 8px; border-radius: 8px; }
   #home .yday { position: absolute; left: 60px; right: 60px; bottom: 58px; font-size: 16px; color: rgba(246,236,216,.85); }
   #home .toTitle { all: unset; cursor: pointer; position: absolute; left: 60px; bottom: 20px; font-size: 14px; color: rgba(246,236,216,.6); }
+  #home .can { color: #2f7a3a; }
+  /* 상점 */
+  #home .shop { position: absolute; inset: 0; z-index: 5; background: rgba(10,5,2,.6); display: flex; align-items: center; justify-content: center; }
+  #home .sbox { width: 1040px; background: #fffaf0; color: #3a2a20; border-radius: 18px; padding: 20px 24px 24px; box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+  #home .shd { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; } #home .shd b { font-size: 28px; } #home .shd span { font-size: 15px; color: #8a7a6a; }
+  #home .shd .money { margin-left: auto; font-size: 20px; color: #3a2a20; background: #f3ead8; padding: 4px 14px; border-radius: 16px; }
+  #home .shd .x { all: unset; cursor: pointer; font-size: 22px; padding: 2px 10px; border-radius: 8px; } #home .shd .x:hover { background: #f0e4cc; }
+  #home .items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #home .item { display: flex; align-items: center; gap: 14px; background: #f6eedd; border-radius: 12px; padding: 12px 14px; }
+  #home .item .ic { font-size: 34px; width: 44px; text-align: center; } #home .item .tx { flex: 1; } #home .item b { font-size: 19px; } #home .item small { display: block; font-size: 14px; color: #7a6a58; margin-top: 2px; }
+  #home .item.own { background: #e6f0dc; }
+  #home .item .st { font-size: 15px; color: #8a7a6a; white-space: nowrap; } #home .item .st.ok { color: #2f7a3a; }
+  #home .buy { all: unset; cursor: pointer; background: #c8392e; color: #fff; font-size: 18px; padding: 8px 14px; border-radius: 10px; box-shadow: 0 3px 0 #7a1e18; text-align: center; white-space: nowrap; }
+  #home .buy small { display: block; font-size: 11px; color: #fff; opacity: .85; margin: 0; }
+  #home .buy[disabled] { background: #c8bba6; box-shadow: 0 3px 0 #9a8a74; cursor: default; }
   /* 마감 결산 */
   .card.result { width: 600px; }
   .card .stars { font-size: 44px; letter-spacing: 6px; margin: 6px 0 0; } .card .stars span { color: #e2d6c2; display: inline-block; }
@@ -293,7 +308,7 @@ addEventListener('resize', fit); fit();
 const $ = id => document.getElementById(id);
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const SAVE0 = { day: 1, money: 0, stars: [], guests: 0, best: 0, last: null };
+const SAVE0 = { day: 1, money: 0, stars: [], guests: 0, best: 0, last: null, owned: {} };
 const loadSave = () => ({ ...SAVE0, ...store.get('ramen2d', {}) }); // 예전 저장(day · money만)도 그대로 읽힘
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
@@ -314,7 +329,31 @@ const FIRM_ALL = { raw: '덜 익음', ...FIRM, nobi: '불어 버림' };
 const FIRM_IDX = { raw: -1, katame: 0, futsu: 1, yawa: 2, nobi: 3 };
 const FIRM_COLOR = { raw: '#cfc7b0', katame: '#f5dc7a', futsu: '#e9b544', yawa: '#d68f2a', nobi: '#8a5a2a' };
 const TOPPINGS = { negi: '파', kikurage: '목이', nori: '김', ajitama: '아지타마', menma: '멘마', corn: '콘' };
-const GRILL = [0.5, 0.72]; // 챠슈: 이 구간에서 손을 떼면 알맞게 구워짐
+const GRILL = [0.5, 0.72]; // 챠슈: 이 구간에서 손을 떼면 알맞게 구워짐 (상점 '숯불 그릴 손질'로 넓어짐)
+const WOKW = [0.5, 0.72]; // 웍 야채: 알맞게 볶이는 구간 (상점 '웍 화구 강화')
+// 상점: 번 돈으로 사는 가게 개선 (한 번 사면 계속) — 효과는 applyShop()에서 하루 시작마다 반영
+const SHOP = [
+  { id: 'noren', icon: '🎏', name: '새 노렌', desc: '가게 앞이 환해져서 손님이 20% 더 오래 기다려 줘요', price: 2500 },
+  { id: 'grill', icon: '🔥', name: '숯불 그릴 손질', desc: '챠슈가 알맞게 구워지는 초록 구간이 넓어져요', price: 2000 },
+  { id: 'timer', icon: '⏱️', name: '면 타이머', desc: '카타메 · 후츠 · 야와 알맞은 시간이 넉넉해져요', price: 2500 },
+  { id: 'bulk', icon: '📦', name: '재료 도매 거래', desc: '그릇마다 드는 재료비가 25% 줄어요', price: 3000 },
+  { id: 'bones', icon: '🦴', name: '좋은 돈코츠 뼈', desc: '국물이 진해져서 모든 라멘 값 +¥100', price: 3500 },
+  { id: 'card', icon: '💳', name: '단골 도장 카드', desc: '만족한 손님이 주는 팁 +¥200', price: 3500 },
+  { id: 'neko', icon: '🐱', name: '마네키네코', desc: '복고양이가 손짓해서 손님이 더 자주 와요', price: 4500 },
+  { id: 'wok', icon: '🥘', name: '웍 화구 강화', desc: '야채가 알맞게 볶이는 초록 구간이 넓어져요', price: 2000, from: 5 },
+];
+const BASE = { patience: 170, tip: 300, noodle: { katame: [6, 15], futsu: [15, 24], yawa: [24, 33] } };
+let UP = {}, PRICE_PLUS = 0, COST_RATE = 0.4, SPAWN_RATE = 1;
+function applyShop(owned = {}) {
+  UP = owned;
+  CFG.patience = BASE.patience * (UP.noren ? 1.2 : 1);
+  CFG.tip = BASE.tip + (UP.card ? 200 : 0);
+  CFG.noodle = UP.timer ? { katame: [5, 16], futsu: [16, 27], yawa: [27, 38] } : structuredClone(BASE.noodle);
+  [GRILL[0], GRILL[1]] = UP.grill ? [0.44, 0.8] : [0.5, 0.72];
+  [WOKW[0], WOKW[1]] = UP.wok ? [0.44, 0.8] : [0.5, 0.72];
+  PRICE_PLUS = UP.bones ? 100 : 0; COST_RATE = UP.bulk ? 0.3 : 0.4; SPAWN_RATE = UP.neko ? 0.85 : 1;
+  const ok = $('grillOk'); if (ok) ok.style.cssText = `left:${GRILL[0] / 1.15 * 100}%;width:${(GRILL[1] - GRILL[0]) / 1.15 * 100}%`;
+}
 // 날짜마다 열리는 메뉴·토핑
 const DAYS = [
   { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori', 'menma'], note: '첫 영업! 돈코츠 라멘만 팔아요.' },
@@ -323,7 +362,7 @@ const DAYS = [
   { menu: ['tonkotsu', 'shoyu', 'miso', 'tsukemen'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: '츠케멘 시작! 삶은 면을 뒤 주방 싱크에서 찬물에 헹군 뒤 돈코츠 육수 그릇에 담아요.' },
   { menu: ['tonkotsu', 'shoyu', 'miso', 'tsukemen', 'sapporo'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: '미소 버터콘 시작! 뒤 주방 웍을 꾹 눌러 야채를 볶고(초록에서 떼기), 미소 라멘 위에 올려요. 버터는 같이 올라가요.' },
 ];
-const APP_VERSION = '2D v0.5', APP_DATE = '11/29'; // 베타에 올릴 때마다 올리기
+const APP_VERSION = '2D v0.6', APP_DATE = '11/29'; // 베타에 올릴 때마다 올리기
 const dayCfg = () => DAYS[Math.min(G.day, DAYS.length) - 1];
 function firmOf(t) { const N = CFG.noodle; return t < N.katame[0] ? 'raw' : t < N.katame[1] ? 'katame' : t < N.futsu[1] ? 'futsu' : t < N.yawa[1] ? 'yawa' : 'nobi'; }
 const firmPenalty = (want, got) => got === 'raw' || got === 'nobi' ? 2 : Math.abs(FIRM_IDX[want] - FIRM_IDX[got]);
@@ -366,6 +405,7 @@ const IMG = {};
 function loadImg(src) { return new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; }); }
 function loadClip(name) { // 영상 손님 한 동작(색 + 모양) 불러오기
   const c = CLIPS[name];
+  if (!c) return Promise.resolve();
   if (!c._p) c._p = Promise.all([loadImg((c.colorSrc ?? `img/cust2d/${name}.jpg`) + '?v=2'), loadImg(c.maskSrc ?? `img/cust2d/${name}_mask.png`)]).then(([a, b]) => { c.color = a; c.mask = b; c.ok = !!(a && b); });
   return c._p;
 }
@@ -515,7 +555,7 @@ function buildBack() {
     if (open) el.classList.add('open');
     if (open && st.id === 'wok') { // 웍: 꾹 누르고 있다가 초록 구간에서 떼기 (챠슈 그릴과 같은 방식)
       el.id = 'wokSpot'; el.onclick = null;
-      el.innerHTML = `<div class="gauge wokg"><div class="ok" style="left:${GRILL[0] / 1.15 * 100}%;width:${(GRILL[1] - GRILL[0]) / 1.15 * 100}%"></div><div class="needle" id="wokNeedle" style="left:0"></div></div><span class="lbl">웍 — 꾹 눌렀다 초록에서 떼기</span>`;
+      el.innerHTML = `<div class="gauge wokg"><div class="ok" style="left:${WOKW[0] / 1.15 * 100}%;width:${(WOKW[1] - WOKW[0]) / 1.15 * 100}%"></div><div class="needle" id="wokNeedle" style="left:0"></div></div><span class="lbl">웍 — 꾹 눌렀다 초록에서 떼기</span>`;
       el.onpointerdown = e => { e.preventDefault(); wokStart(); };
       const anim = document.createElement('div'); anim.id = 'wokAnim';
       anim.innerHTML = '<canvas width="298" height="253" style="width:100%;height:100%"></canvas>';
@@ -531,6 +571,7 @@ $('grillOk').style.cssText = `left:${GRILL[0] / 1.15 * 100}%;width:${(GRILL[1] -
 // ================= 게임 상태 =================
 function newDay() {
   const save = loadSave();
+  applyShop(save.owned);
   G = {
     day: save.day, money: save.money, time: 0, running: false, ended: false,
     bowls: [null, null, null], active: null, hand: null, back: false, lastAdd: null,
@@ -667,7 +708,7 @@ function wokStart() {
 function wokEnd() {
   if (!G?.wok?.on) return;
   const t = G.wok.t; G.wok.on = false; Sound.setSizzle(false); $('wokSpot')?.classList.remove('on'); $('wokAnim')?.classList.remove('on');
-  const q = t < GRILL[0] ? 'raw' : t <= GRILL[1] ? 'good' : 'burnt';
+  const q = t < WOKW[0] ? 'raw' : t <= WOKW[1] ? 'good' : 'burnt';
   setHand({ type: 'wok', q }); // 볶은 야채를 들고 앞으로 가서 그릇을 누르면 올라감 (버터 한 조각 같이)
   if (q === 'good') { Sound.pick(); toast('🥘 알맞게 볶았어요! 그릇에 올려요'); } else { Sound.normal(); toast(q === 'raw' ? '야채가 덜 볶였어요' : '야채가 탔어요', 'warn'); }
 }
@@ -767,7 +808,7 @@ function serve(c, bowl) {
   const { res, issues } = evaluate(c, bowl);
   issues.forEach(t => { G.issues[t] = (G.issues[t] ?? 0) + 1; }); // 마감 결산: 자주 나온 실수
   c.result = res; c.state = res === 'angry' ? 'angryLeave' : 'eating'; c.t = 0; c.eatT = rand(14, 20);
-  G.cost += Math.round(RAMEN[c.order.ramen].price * 0.4);
+  G.cost += Math.round(RAMEN[c.order.ramen].price * COST_RATE);
   seatsEl[c.seat].tk.classList.add('hidden');
   if (res === 'happy') { c.comment = pick(['완벽해요! 맛있겠다!', '와, 이거지!', '냄새부터 최고예요!', '국물이 진짜 진하네요!', '또 올게요, 사장님!']); say(c, `😊 ${c.comment}`, 'happy'); Sound.happy(); Sound.line(pick(['itadakimasu', 'umai']), pick(['いただきます！', 'うまい！']), c.voice); }
   else if (res === 'normal') { say(c, `😐 ${issues.slice(0, 2).join('<br>')}`); Sound.normal(); }
@@ -778,7 +819,7 @@ function leave(c, res) {
   G.res[c.result]++;
   G.log.push({ name: custName(c), ramen: c.order.ramen, res: c.result, comment: c.comment });
   if (c.result !== 'angry') {
-    const pay = RAMEN[c.order.ramen].price + (c.result === 'happy' ? CFG.tip : 0);
+    const pay = RAMEN[c.order.ramen].price + PRICE_PLUS + (c.result === 'happy' ? CFG.tip : 0);
     G.money += pay; G.earned += pay;
     toast(`+¥${pay.toLocaleString()}${c.result === 'happy' ? ' (팁 포함)' : ''}`, 'good');
     Sound.line('gochisousama', 'ごちそうさまでした！', c.voice);
@@ -872,7 +913,7 @@ function update(dt) {
   G.time += dt;
   if (G.time >= G.nextSpawn && G.time < CFG.dayLength - 25) {
     spawnCustomer();
-    const t = G.time; G.nextSpawn = t + (t < 60 ? rand(26, 32) : t < 150 ? rand(17, 23) : rand(22, 28));
+    const t = G.time; G.nextSpawn = t + (t < 60 ? rand(26, 32) : t < 150 ? rand(17, 23) : rand(22, 28)) * SPAWN_RATE;
   }
   for (const bk of G.baskets) if (bk.cooking) { bk.t += dt; const f = firmOf(bk.t); if (f !== bk.last && FIRM[f]) Sound.ding(); bk.last = f; }
   if (G.grill.on) { G.grill.t += dt / 3.5; if (G.grill.t > 1.15) grillEnd(); }
@@ -906,8 +947,9 @@ function showStart() {
 // 제목 화면: 가게 앞에 손님 둘이 앉아 있고(하나는 먹고, 하나는 기다림) 위에 간판
 // 제목 화면은 그림을 불러오는 동안 바로 뜨고(=로딩 화면), 다 불러오면 버튼이 나타남
 function titleLooks() { // 제목 화면 손님 둘: 움직이는 영상 손님 중에서 (하나는 먹고, 하나는 기다림)
-  const looks = makeCast().filter(l => !l.still).slice(0, 2);
-  looks.forEach((L, k) => { L.clip = `${L.kind}_${k ? 'wait' : 'eat'}${L.v ? '_' + L.v : ''}`; });
+  const clipName = (L, st) => `${L.kind}_${st}${L.v ? '_' + L.v : ''}`;
+  const looks = makeCast().filter(l => !l.still && CLIPS[clipName(l, 'eat')] && CLIPS[clipName(l, 'wait')]).slice(0, 2); // 영상이 있는 손님만 (학생은 정지 그림뿐)
+  looks.forEach((L, k) => { L.clip = clipName(L, k ? 'wait' : 'eat'); });
   return looks;
 }
 function titleGuests(looks) {
@@ -943,15 +985,35 @@ function showHome() {
     <div class="grid">
       <button class="tile main" id="hOpen"><div class="ic">🏮</div><div><b>오늘 영업</b>${isNew ? '<span class="new">NEW</span>' : ''}<small>메뉴: ${lv.menu.map(r => RAMEN[r].name).join(' · ')}</small><small class="nt">${lv.note}</small></div></button>
       <button class="tile lock" data-soon="할아버지 노트"><div class="ic">📓</div><div><b>할아버지 노트</b><small>마지막 장이 비어 있는 비법 노트</small></div><span class="soon">곧 열려요</span></button>
-      <button class="tile lock" data-soon="상점"><div class="ic">🏪</div><div><b>상점</b><small>번 돈으로 가게를 키워요</small></div><span class="soon">곧 열려요</span></button>
+      <button class="tile" id="hShop"><div class="ic">🏪</div><div><b>상점</b><small>번 돈으로 가게를 키워요</small><small>설치 ${Object.keys(save.owned).length} / ${SHOP.length}${SHOP.some(it => !save.owned[it.id] && save.money >= it.price && save.day >= (it.from ?? 1)) ? ' · <span class="can">살 수 있는 게 있어요!</span>' : ''}</small></div></button>
       <button class="tile lock" data-soon="전국 지도"><div class="ic">🗾</div><div><b>전국 지도</b><small>도쿄 골목 → 하카타 → 요코하마 → 삿포로</small></div><span class="soon">곧 열려요</span></button>
     </div>
     ${save.last ? `<div class="yday">어제(Day ${save.last.day}) <b class="st">${starTxt(save.last.stars)}</b> · 손님 ${save.last.guests}명 · 번 돈 ¥${save.last.profit.toLocaleString()}${save.best ? ` · 최고 기록 ¥${save.best.toLocaleString()}` : ''}</div>` : '<div class="yday">할아버지의 가게에서 맞는 첫 아침이에요. 오늘 영업을 눌러 가게 문을 열어요.</div>'}
     <button class="toTitle" id="hTitle">◀ 처음 화면</button>`;
   const close = () => { H.classList.add('out'); setTimeout(() => H.classList.add('hidden'), 400); $('stage').classList.remove('titling'); };
   $('hOpen').onclick = () => { close(); showStart(); };
+  $('hShop').onclick = () => showShop();
   H.querySelectorAll('.tile.lock').forEach(t => t.onclick = () => toast(`${t.dataset.soon}은(는) 다음 업데이트에서 열려요`));
   $('hTitle').onclick = () => { close(); newDay(); showTitle(); titleGuests(titleLooks()); titleMenu(); };
+}
+function showShop() { // 상점: 가게 홈 위에 뜨는 창
+  const save = loadSave(), H = $('home');
+  H.querySelector('.shop')?.remove();
+  const el = document.createElement('div'); el.className = 'shop';
+  el.innerHTML = `<div class="sbox"><div class="shd"><b>🏪 상점</b><span>가게를 고치면 내일 영업부터 바로 효과가 나요</span><span class="money">💴 ¥${save.money.toLocaleString()}</span><button class="x" id="sClose">✕</button></div>
+    <div class="items">${SHOP.map(it => { const own = save.owned[it.id], lock = save.day < (it.from ?? 1), poor = save.money < it.price;
+      return `<div class="item ${own ? 'own' : ''}"><div class="ic">${it.icon}</div><div class="tx"><b>${it.name}</b><small>${it.desc}</small></div>
+        ${own ? '<span class="st ok">설치됨 ✓</span>' : lock ? `<span class="st">Day ${it.from}부터</span>` : `<button class="buy" data-id="${it.id}" ${poor ? 'disabled' : ''}>¥${it.price.toLocaleString()}${poor ? '<small>돈이 모자라요</small>' : ''}</button>`}</div>`; }).join('')}</div></div>`;
+  H.appendChild(el);
+  $('sClose').onclick = () => { el.remove(); showHome(); };
+  el.onclick = e => { if (e.target === el) { el.remove(); showHome(); } };
+  el.querySelectorAll('.buy:not([disabled])').forEach(b => b.onclick = () => {
+    const it = SHOP.find(x => x.id === b.dataset.id), sv = loadSave();
+    if (sv.owned[it.id] || sv.money < it.price) return;
+    store.set('ramen2d', { ...sv, money: sv.money - it.price, owned: { ...sv.owned, [it.id]: true } });
+    Sound.init(); Sound.happy?.(); toast(`${it.icon} ${it.name} 설치 완료! 내일 영업부터 효과가 나요`, 'good');
+    showShop();
+  });
 }
 const LOAD_LINES = ['가게 문 여는 중…', '육수 끓이는 중…', '면 삶을 물 올리는 중…', '챠슈 써는 중…', '손님 맞을 준비 중…'];
 function titleProgress(p) {
