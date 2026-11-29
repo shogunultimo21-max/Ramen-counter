@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>인생라멘 2D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Song+Myung&family=Yuji+Syuku&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Song+Myung&family=Yuji+Syuku&display=swap">
 <style>
   html, body { margin: 0; height: 100%; background: #140d08; overflow: hidden; font-family: "Jua", sans-serif; font-synthesis: none; color: #2b211b; user-select: none; -webkit-user-select: none; }
   #wrap { position: absolute; left: 50%; top: 50%; width: 1280px; height: 714px; transform-origin: 0 0; }
@@ -194,24 +194,42 @@
   /* 가게 홈 */
   #home { position: absolute; inset: 0; z-index: 58; color: #f6ecd8; transition: opacity .4s; }
   #home.out { opacity: 0; pointer-events: none; }
-  #home .shade { position: absolute; inset: 0; background: linear-gradient(rgba(14,7,3,.82), rgba(14,7,3,.55) 40%, rgba(14,7,3,.85)); }
-  #home .top { position: absolute; left: 60px; right: 60px; top: 40px; display: flex; align-items: center; gap: 16px; }
+  #home .shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 80% at 55% 40%, rgba(14,7,3,.05), rgba(14,7,3,.55) 100%), linear-gradient(rgba(14,7,3,0) 62%, rgba(14,7,3,.6)); }
   #home .seal, #title .seal { width: 50px; height: 50px; border-radius: 7px; background: #b8322a; color: #fbe9d6; display: grid; place-items: center; font: 400 21px/1.05 "Yuji Syuku", serif; writing-mode: vertical-rl; box-shadow: 0 3px 0 #6e1a14; transform: rotate(-4deg); flex: none; }
-  #home .nm { font: 400 32px/1.1 "Song Myung", serif; color: #f2c86a; letter-spacing: .12em; } #home .nm small { font: 15px "Jua", sans-serif; color: rgba(246,236,216,.6); letter-spacing: 0; margin-left: 6px; }
-  #home .dy { font-size: 18px; color: rgba(246,236,216,.85); margin-top: 4px; }
-  #home .chips { margin-left: auto; display: flex; gap: 10px; } #home .chips span { background: rgba(0,0,0,.45); border: 1px solid rgba(242,200,106,.25); border-radius: 20px; padding: 7px 14px; font-size: 16px; }
-  #home .st { color: #f2c86a; letter-spacing: 1px; font-weight: 400; }
-  #home .grid { position: absolute; left: 60px; right: 60px; top: 150px; display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; height: 400px; }
-  #home .tile { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 22px; border-radius: 16px; background: rgba(255,248,236,.94); color: #3a2a20; box-shadow: 0 8px 20px rgba(0,0,0,.45); transition: transform .12s; }
-  #home .tile:hover { transform: translateY(-3px); }
-  #home .tile .ic { font-size: 40px; line-height: 1; } #home .tile b { display: block; font-size: 24px; } #home .tile small { display: block; font-size: 15px; color: #7a6a58; margin-top: 6px; line-height: 1.45; }
-  #home .tile.main { grid-row: span 2; flex-direction: column; justify-content: flex-end; background: linear-gradient(160deg, #c8392e, #8e2018); color: #fff; padding: 30px; }
-  #home .tile.main .ic { font-size: 74px; } #home .tile.main b { font-size: 38px; } #home .tile.main small { color: rgba(255,240,225,.9); font-size: 17px; } #home .tile.main small.nt { font-size: 15px; opacity: .85; }
-  #home .tile .new { display: inline-block; vertical-align: 8px; margin-left: 8px; background: #f2c86a; color: #5a2a10; font-size: 13px; padding: 2px 8px; border-radius: 8px; }
-  #home .tile.lock { opacity: .78; } #home .tile .soon { position: absolute; right: 14px; top: 14px; font-size: 12px; background: #e9dcc4; color: #7a6a58; padding: 2px 8px; border-radius: 8px; }
-  #home .yday { position: absolute; left: 60px; right: 60px; bottom: 58px; font-size: 16px; color: rgba(246,236,216,.85); }
-  #home .toTitle { all: unset; cursor: pointer; position: absolute; left: 60px; bottom: 20px; font-size: 14px; color: rgba(246,236,216,.6); }
-  #home .can { color: #2f7a3a; }
+  /* 가게 홈 = 영업 전 가게 장면: 물건을 눌러 들어가요 */
+  #home .hs { all: unset; position: absolute; cursor: pointer; display: block; }
+  #home .hs .tg { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 6px) rotate(-2deg); white-space: nowrap; background: #f1e2bf; color: #2e2218; padding: 2px 12px 3px; border-radius: 3px; font: 400 24px/1.1 "Nanum Pen Script", cursive; box-shadow: 0 3px 8px rgba(0,0,0,.45); transition: transform .15s; }
+  #home .hs .tg small { font-size: 19px; color: #7a5e40; margin-left: 6px; } #home .hs .tg .can { color: #2f7a3a; }
+  #home .hs:hover .tg, #home .hs:focus-visible .tg { transform: translate(-50%, 2px) rotate(0) scale(1.06); }
+  #home .hs .dot { position: absolute; right: -4px; top: -4px; background: #c8392e; color: #fff; font: 12px "Jua", sans-serif; padding: 2px 7px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,.4); z-index: 2; }
+  #home .hs img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0,0,0,.5)); transition: transform .15s, filter .15s; }
+  #home .hs:hover img { transform: translateY(-4px) rotate(-2deg); filter: drop-shadow(0 10px 8px rgba(0,0,0,.5)) brightness(1.08); }
+  /* 노렌 = 오늘 영업 */
+  #home .hs.door { left: 1072px; top: 6px; width: 146px; height: 232px; border-radius: 8px; box-shadow: 0 0 0 3px rgba(242,200,106,.0); animation: doorglow 2.2s ease-in-out infinite; }
+  @keyframes doorglow { 50% { box-shadow: 0 0 0 3px rgba(242,200,106,.75), 0 0 28px rgba(242,200,106,.55); } }
+  #home .hs.door:hover { animation: none; box-shadow: 0 0 0 3px #f2c86a, 0 0 34px rgba(242,200,106,.8); }
+  #home .fuda { position: absolute; left: 1102px; top: 250px; width: 86px; padding: 8px 0 10px; text-align: center; pointer-events: none; background: linear-gradient(#b98a55, #8e6234); border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,.5), inset 0 0 0 2px rgba(60,35,15,.4); color: #2a1608; font: 400 26px/1 "Yuji Syuku", serif; transform-origin: 50% -16px; animation: swing 3s ease-in-out infinite; }
+  #home .fuda::before { content: ''; position: absolute; left: 50%; top: -18px; width: 34px; height: 18px; margin-left: -17px; border: 2px solid #3a2a1a; border-bottom: 0; border-radius: 18px 18px 0 0; }
+  #home .fuda small { display: block; font: 13px "Jua", sans-serif; color: #3a2010; margin-top: 4px; }
+  @keyframes swing { 50% { transform: rotate(3deg); } }
+  #home .hs.door .tg { top: 340px; font-size: 30px; background: #c8392e; color: #fff4e0; } #home .hs.door .tg small { color: #ffd9a8; }
+  /* 벽의 메뉴 나무패 */
+  #home .tag { position: absolute; width: 28px; pointer-events: none; text-align: center; color: #2a1608; writing-mode: vertical-rl; font: 400 17px/28px "Song Myung", serif; letter-spacing: 1px; }
+  #home .tag.pr { font: 13px/28px "Jua", sans-serif; text-orientation: upright; letter-spacing: -2px; color: #4a2a10; }
+  #home .tag.new::after { content: '新'; position: absolute; left: -9px; top: -12px; writing-mode: horizontal-tb; width: 20px; height: 20px; border-radius: 50%; background: #c8392e; color: #fff; font: 13px/20px "Yuji Syuku", serif; }
+  /* 칠판 */
+  #home .board { position: absolute; left: 20px; top: 34px; width: 214px; height: 316px; box-sizing: border-box; padding: 14px 16px; border: 9px solid #7a5232; border-radius: 6px; box-shadow: 0 8px 18px rgba(0,0,0,.55), inset 0 0 30px rgba(0,0,0,.5);
+    background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.07), transparent 60%), #24302a; color: #f2efe4; font: 400 24px/1.15 "Nanum Pen Script", cursive; }
+  #home .board .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; } #home .board .seal { width: 40px; height: 40px; font-size: 17px; }
+  #home .board .hd b { font: 400 34px/1 "Nanum Pen Script", cursive; color: #ffe9a8; } #home .board .hd span { display: block; font-size: 20px; color: rgba(242,239,228,.7); }
+  #home .board p { margin: 0; } #home .board .st { color: #ffe08a; letter-spacing: 1px; }
+  #home .board hr { border: 0; border-top: 2px dashed rgba(242,239,228,.35); margin: 7px 0; }
+  #home .board .y { font-size: 21px; color: rgba(242,239,228,.85); }
+  #home .board .ln { position: absolute; left: 10px; right: 10px; bottom: -9px; height: 9px; background: #6a4428; }
+  #home .board .chalk { position: absolute; right: 12px; bottom: 2px; width: 26px; height: 7px; background: #f4f1e6; border-radius: 2px; }
+  #home .hint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font: 400 26px "Nanum Pen Script", cursive; color: rgba(246,236,216,.85); text-shadow: 0 2px 6px #000; pointer-events: none; }
+  #home .hint.long { width: 720px; text-align: center; font-size: 23px; line-height: 1.1; }
+  #home .toTitle { all: unset; cursor: pointer; position: absolute; left: 24px; bottom: 18px; font-size: 14px; color: rgba(246,236,216,.65); text-shadow: 0 1px 4px #000; }
   /* 상점 */
   #home .shop { position: absolute; inset: 0; z-index: 5; background: rgba(10,5,2,.6); display: flex; align-items: center; justify-content: center; }
   #home .sbox { width: 1040px; background: #fffaf0; color: #3a2a20; border-radius: 18px; padding: 20px 24px 24px; box-shadow: 0 16px 40px rgba(0,0,0,.6); }
@@ -226,6 +244,44 @@
   #home .buy { all: unset; cursor: pointer; background: #c8392e; color: #fff; font-size: 18px; padding: 8px 14px; border-radius: 10px; box-shadow: 0 3px 0 #7a1e18; text-align: center; white-space: nowrap; }
   #home .buy small { display: block; font-size: 11px; color: #fff; opacity: .85; margin: 0; }
   #home .buy[disabled] { background: #c8bba6; box-shadow: 0 3px 0 #9a8a74; cursor: default; }
+  /* 할아버지 노트 — 손글씨 + 낡은 종이 */
+  #home .sbox.book { --ink: #2e2218; --ink2: #5a4430; --ink3: #8a7458; width: 1100px; height: 620px; display: flex; flex-direction: column; position: relative; color: var(--ink);
+    font-family: "Nanum Pen Script", "Jua", cursive; border-radius: 6px 10px 8px 4px;
+    background:
+      radial-gradient(ellipse 120px 90px at 88% 14%, rgba(120,70,20,.16), rgba(120,70,20,.10) 60%, rgba(120,70,20,.22) 66%, transparent 70%),
+      radial-gradient(ellipse 70px 60px at 9% 86%, rgba(110,65,20,.14), transparent 72%),
+      radial-gradient(ellipse 260px 140px at 60% 96%, rgba(90,55,20,.12), transparent 70%),
+      radial-gradient(ellipse at center, transparent 55%, rgba(80,45,15,.38) 100%),
+      repeating-linear-gradient(transparent 0 33px, rgba(90,110,140,.13) 33px 34px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      linear-gradient(170deg, #efe0bc, #e2cc9c 70%, #d8bf8a);
+    box-shadow: 0 16px 40px rgba(0,0,0,.6), inset 0 0 0 1px rgba(90,55,20,.25), inset 0 0 30px rgba(90,55,20,.25);
+    clip-path: polygon(0 1%, 3% 0, 22% .6%, 41% 0, 63% .8%, 80% .2%, 97% 0, 100% 2%, 99.6% 30%, 100% 55%, 99.5% 80%, 100% 98%, 97% 100%, 76% 99.3%, 52% 100%, 30% 99.4%, 8% 100%, 0 98.5%, .5% 70%, 0 44%, .4% 20%); }
+  #home .sbox.book::before { content: ''; position: absolute; left: 34px; top: 0; bottom: 0; width: 2px; background: rgba(184,50,42,.32); pointer-events: none; }
+  #home .sbox.book::after { content: ''; position: absolute; left: 47%; top: -6px; width: 120px; height: 30px; transform: rotate(-3deg); background: rgba(235,225,190,.55); box-shadow: 0 1px 3px rgba(0,0,0,.15); pointer-events: none; }
+  #home .book .shd b { font: 400 40px "Nanum Pen Script", cursive; } #home .book .shd span { font-size: 24px; color: var(--ink3); }
+  #home .book .shd .x { font-family: "Jua", sans-serif; margin-left: auto; } #home .book .shd .x:hover { background: rgba(90,55,20,.12); }
+  #home .ntabs { display: flex; gap: 6px; margin: 0 0 12px 18px; }
+  #home .ntabs button { all: unset; cursor: pointer; position: relative; padding: 4px 18px 6px; border-radius: 10px 12px 0 0; background: rgba(90,55,20,.14); font-size: 27px; line-height: 1; color: var(--ink2); }
+  #home .ntabs button small { font-size: 19px; opacity: .7; } #home .ntabs button.on { background: rgba(255,248,228,.65); color: var(--ink); }
+  #home .ntabs button i { position: absolute; right: 4px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: #b8322a; }
+  #home .nbody { flex: 1; overflow-y: auto; padding: 4px 6px 4px 18px; }
+  #home .pages { display: flex; flex-direction: column; gap: 10px; }
+  #home .dpage { display: flex; gap: 16px; align-items: center; background: rgba(255,248,228,.5); border-radius: 4px; padding: 10px; border: 1px dashed rgba(90,55,20,.22); }
+  #home .dpage img { width: 180px; height: 100px; object-fit: cover; border-radius: 3px; filter: sepia(.55) contrast(.95); transform: rotate(-1.2deg); box-shadow: 0 2px 5px rgba(60,35,10,.35); border: 4px solid #f6ecd4; }
+  #home .dpage:nth-child(even) img { transform: rotate(1.4deg); }
+  #home .dpage h3 { margin: 0 0 4px; font: 400 32px "Nanum Pen Script", cursive; } #home .dpage p { margin: 0; font-size: 24px; color: var(--ink2); line-height: 1.25; }
+  #home .dpage.locked img { filter: grayscale(1) sepia(.3) brightness(.6); } #home .dpage.locked p { color: var(--ink3); }
+  #home .dgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; } #home .dgrid.cust { grid-template-columns: repeat(6, 1fr); }
+  #home .dcard { background: rgba(255,248,228,.55); border-radius: 4px; padding: 8px 10px 10px; text-align: center; position: relative; border: 1px dashed rgba(90,55,20,.22); }
+  #home .dcard .pic { height: 110px; display: grid; place-items: center; overflow: hidden; border-radius: 3px; background: rgba(210,185,140,.35); }
+  #home .dcard .pic img { max-width: 100%; max-height: 100%; filter: sepia(.15); } #home .dgrid.cust .pic img { width: 150%; max-width: none; max-height: none; margin-top: 30px; }
+  #home .dgrid.stamp .pic img { width: 64px; height: 64px; }
+  #home .dcard b { display: block; font-weight: 400; font-size: 25px; line-height: 1.05; margin-top: 6px; } #home .dcard small { display: block; font-size: 21px; color: var(--ink2); line-height: 1.1; margin-top: 3px; }
+  #home .dcard em { display: block; font-style: normal; font-size: 20px; color: #94602c; margin-top: 3px; }
+  #home .dcard.locked .pic img { filter: brightness(0) opacity(.18); } #home .dcard.locked b { color: var(--ink3); } #home .dcard.locked small { color: var(--ink3); }
+  #home .dcard.fresh::after { content: 'NEW'; position: absolute; top: 6px; right: 6px; background: #b8322a; color: #fff; font: 11px "Jua", sans-serif; padding: 1px 6px; border-radius: 6px; transform: rotate(6deg); }
+  .card .unlock.note { background: #f3e8d2; color: #5a3a1a; }
   /* 마감 결산 */
   .card.result { width: 600px; }
   .card .stars { font-size: 44px; letter-spacing: 6px; margin: 6px 0 0; } .card .stars span { color: #e2d6c2; display: inline-block; }
@@ -362,7 +418,7 @@ const DAYS = [
   { menu: ['tonkotsu', 'shoyu', 'miso', 'tsukemen'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: '츠케멘 시작! 삶은 면을 뒤 주방 싱크에서 찬물에 헹군 뒤 돈코츠 육수 그릇에 담아요.' },
   { menu: ['tonkotsu', 'shoyu', 'miso', 'tsukemen', 'sapporo'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: '미소 버터콘 시작! 뒤 주방 웍을 꾹 눌러 야채를 볶고(초록에서 떼기), 미소 라멘 위에 올려요. 버터는 같이 올라가요.' },
 ];
-const APP_VERSION = '2D v0.6', APP_DATE = '11/29'; // 베타에 올릴 때마다 올리기
+const APP_VERSION = '2D v0.7', APP_DATE = '11/29'; // 베타에 올릴 때마다 올리기
 const dayCfg = () => DAYS[Math.min(G.day, DAYS.length) - 1];
 function firmOf(t) { const N = CFG.noodle; return t < N.katame[0] ? 'raw' : t < N.katame[1] ? 'katame' : t < N.futsu[1] ? 'futsu' : t < N.yawa[1] ? 'yawa' : 'nobi'; }
 const firmPenalty = (want, got) => got === 'raw' || got === 'nobi' ? 2 : Math.abs(FIRM_IDX[want] - FIRM_IDX[got]);
@@ -807,6 +863,7 @@ function evaluate(c, b) {
 function serve(c, bowl) {
   const { res, issues } = evaluate(c, bowl);
   issues.forEach(t => { G.issues[t] = (G.issues[t] ?? 0) + 1; }); // 마감 결산: 자주 나온 실수
+  dex2Served(c, bowl, res); // 할아버지 노트
   c.result = res; c.state = res === 'angry' ? 'angryLeave' : 'eating'; c.t = 0; c.eatT = rand(14, 20);
   G.cost += Math.round(RAMEN[c.order.ramen].price * COST_RATE);
   seatsEl[c.seat].tk.classList.add('hidden');
@@ -979,22 +1036,120 @@ function showHome() {
   const starTxt = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
   $('stage').classList.add('titling');
   const H = $('home'); H.classList.remove('hidden', 'out');
-  H.innerHTML = `<div class="shade"></div>
-    <div class="top"><span class="seal">人生</span><div><div class="nm">인생라멘 <small>도쿄 골목</small></div><div class="dy">Day ${save.day} · 영업 준비</div></div>
-      <div class="chips"><span>💴 ¥${save.money.toLocaleString()}</span><span title="최근 7일 평균">평판 <b class="st">${avg ? starTxt(avg) : '—'}</b></span><span>👥 누적 손님 ${save.guests}명</span></div></div>
-    <div class="grid">
-      <button class="tile main" id="hOpen"><div class="ic">🏮</div><div><b>오늘 영업</b>${isNew ? '<span class="new">NEW</span>' : ''}<small>메뉴: ${lv.menu.map(r => RAMEN[r].name).join(' · ')}</small><small class="nt">${lv.note}</small></div></button>
-      <button class="tile lock" data-soon="할아버지 노트"><div class="ic">📓</div><div><b>할아버지 노트</b><small>마지막 장이 비어 있는 비법 노트</small></div><span class="soon">곧 열려요</span></button>
-      <button class="tile" id="hShop"><div class="ic">🏪</div><div><b>상점</b><small>번 돈으로 가게를 키워요</small><small>설치 ${Object.keys(save.owned).length} / ${SHOP.length}${SHOP.some(it => !save.owned[it.id] && save.money >= it.price && save.day >= (it.from ?? 1)) ? ' · <span class="can">살 수 있는 게 있어요!</span>' : ''}</small></div></button>
-      <button class="tile lock" data-soon="전국 지도"><div class="ic">🗾</div><div><b>전국 지도</b><small>도쿄 골목 → 하카타 → 요코하마 → 삿포로</small></div><span class="soon">곧 열려요</span></button>
-    </div>
-    ${save.last ? `<div class="yday">어제(Day ${save.last.day}) <b class="st">${starTxt(save.last.stars)}</b> · 손님 ${save.last.guests}명 · 번 돈 ¥${save.last.profit.toLocaleString()}${save.best ? ` · 최고 기록 ¥${save.best.toLocaleString()}` : ''}</div>` : '<div class="yday">할아버지의 가게에서 맞는 첫 아침이에요. 오늘 영업을 눌러 가게 문을 열어요.</div>'}
+  const TAGX = [581, 624, 667, 711, 753], newR = prev ? lv.menu.filter(r => !prev.menu.includes(r)) : lv.menu;
+  const tags = lv.menu.map((r, i) => `<div class="tag ${isNew && newR.includes(r) ? 'new' : ''}" style="left:${TAGX[i] - 14}px;top:${r === 'sapporo' ? 94 : 100}px">${r === 'sapporo' ? '버터콘' : RAMEN[r].name}</div><div class="tag pr" style="left:${TAGX[i] - 14}px;top:206px">${RAMEN[r].price + (PRICE_PLUS || 0)}</div>`).join('');
+  const canBuy = SHOP.some(it => !save.owned[it.id] && save.money >= it.price && save.day >= (it.from ?? 1));
+  const yday = save.last ? `<p class="y">어제 <b class="st">${starTxt(save.last.stars)}</b><br>손님 ${save.last.guests}명 · ¥${save.last.profit.toLocaleString()}</p>${save.best ? `<p class="y">최고 ¥${save.best.toLocaleString()}</p>` : ''}`
+    : save.day > 1 ? '<p class="y">어제 기록은<br>노트에 못 적었어요</p>' : '<p class="y">할아버지 가게에서<br>맞는 첫 아침</p>';
+  H.innerHTML = `<div class="shade"></div>${tags}
+    <div class="board"><div class="hd"><span class="seal">人生</span><div><b>Day ${save.day}</b><span>도쿄 골목<br>영업 준비 중</span></div></div>
+      <p>¥${save.money.toLocaleString()}</p><p>평판 ${avg ? `<b class="st">${starTxt(avg)}</b>` : '아직 없음'}</p>${save.guests ? `<p>누적 손님 ${save.guests}명</p>` : ''}<hr>${yday}<div class="ln"></div><div class="chalk"></div></div>
+    <button class="hs door" id="hOpen" aria-label="오늘 영업">${isNew ? '<span class="dot">NEW</span>' : ''}<span class="tg">오늘 영업 시작 <small>노렌 걸기</small></span></button>
+    <div class="fuda">準備中<small>준비 중</small></div>
+    <button class="hs" id="hNotes" style="left:300px;top:292px;width:120px;height:120px" aria-label="할아버지 노트">${DEX2.fresh.length ? '<span class="dot">NEW</span>' : ''}<img src="img/icons/note.png" alt=""><span class="tg">할아버지 노트 <small>${dex2Totals().all.join('/')}쪽</small></span></button>
+    <button class="hs" id="hShop" style="left:880px;top:300px;width:112px;height:112px" aria-label="상점">${canBuy ? '<span class="dot">!</span>' : ''}<img src="img/icons/build.png" alt=""><span class="tg">가게 단장 <small>${Object.keys(save.owned).length}/${SHOP.length}${canBuy ? ' · <span class="can">살 수 있어요</span>' : ''}</small></span></button>
+    <button class="hs lock" id="hMap" style="left:846px;top:66px;width:150px;height:112px;transform:rotate(3deg)" aria-label="전국 지도"><img src="img/icons/map.png" alt="" style="filter:sepia(.4) drop-shadow(0 4px 4px rgba(0,0,0,.5))"><span class="tg" style="top:auto;bottom:100%;transform:translate(-50%,-4px) rotate(-2deg)">전국 지도 <small>곧 열려요</small></span></button>
+    <div class="hint ${isNew && lv.note.length > 40 ? 'long' : ''}">${isNew ? lv.note : '빨간 노렌을 눌러 가게 문을 열어요'}</div>
     <button class="toTitle" id="hTitle">◀ 처음 화면</button>`;
   const close = () => { H.classList.add('out'); setTimeout(() => H.classList.add('hidden'), 400); $('stage').classList.remove('titling'); };
   $('hOpen').onclick = () => { close(); showStart(); };
   $('hShop').onclick = () => showShop();
-  H.querySelectorAll('.tile.lock').forEach(t => t.onclick = () => toast(`${t.dataset.soon}은(는) 다음 업데이트에서 열려요`));
+  $('hNotes').onclick = () => showNotes();
+  $('hMap').onclick = () => toast('전국 지도는 다음 업데이트에서 열려요');
   $('hTitle').onclick = () => { close(); newDay(); showTitle(); titleGuests(titleLooks()); titleMenu(); };
+}
+// ================= 할아버지 노트 = 도감 (비법 · 라멘 · 재료 · 손님 · 도장) — 3D판과 같은 그림(img/dex) =================
+const NOTE2 = [ // [그림, 장, 제목, 본문, 열리는 조건, 확인(저장)]
+  ['tokyo', '1장 · 도쿄', '「기본」', '좋은 육수, 정직한 면, 그리고 손님의 얼굴.\n한 그릇에 그 사람의 하루를 담아라.', 'Day 5 영업을 마치면 열려요', S => S.day > 5],
+  ['fukuoka', '2장 · 하카타', '「속도」', '', '전국 지도에서 하카타에 가면 열려요', () => false],
+  ['yokohama', '3장 · 요코하마', '「손님의 취향」', '', '전국 지도에서 요코하마에 가면 열려요', () => false],
+  ['sapporo', '4장 · 삿포로', '「불」', '', '전국 지도에서 삿포로에 가면 열려요', () => false],
+  ['last', '마지막 장', '「인생 라멘」', '', '마지막 장은 비어 있다… 네가 채울 차례다', () => false],
+];
+const DEX2_RAMEN = {
+  tonkotsu: ['ramen_tonkotsu', '돼지뼈를 오래 고아 낸 뽀얀 국물. 진하지만 뒷맛은 깔끔하게.'], shoyu: ['ramen_shoyu', '간장 타레의 향이 생명. 도쿄 사람들의 오래된 친구.'],
+  miso: ['ramen_miso', '된장 한 숟갈이 국물을 포근하게 감싼다. 추운 날엔 이것.'], tsukemen: ['ramen_tsukemen', '찬물에 헹군 쫄깃한 면을 진한 국물에 찍어 먹는다.'],
+  sapporo: ['ramen_miso', '센 불에 볶은 야채와 버터 한 조각, 톡톡 터지는 콘. 삿포로의 맛.'],
+};
+const DEX2_TOP = {
+  chashu: ['챠슈', '라멘의 얼굴. 숯불에 구워 향을 입혀라.'], negi: ['파', '파는 아끼지 마라. 국물의 향을 살려 준다.'], kikurage: ['목이버섯', '오독오독 씹히는 맛. 돈코츠와 단짝.'],
+  nori: ['김', '그릇 가장자리에 세워서. 국물에 적셔 먹는 맛.'], menma: ['멘마', '달짝지근하게 졸인 죽순. 쇼유 라멘의 단골.'], ajitama: ['아지타마고', '노른자는 반숙으로, 하룻밤 간장에 재워라.'],
+  corn: ['콘', '톡톡 터지는 단맛. 미소에 버터와 함께.'], butter: ['버터', '뜨거운 국물 위에서 천천히 녹는 한 조각.'],
+};
+const KIND_DESC = { salaryman: '야근 끝에 들르는 한 그릇. 빨리, 그리고 든든하게.', man: '편한 차림의 단골 후보. 맛있으면 친구를 데려온다.', woman: '깔끔한 맛을 좋아한다. 토핑을 꼼꼼히 본다.',
+  student: '용돈을 모아 오는 손님. 양이 많으면 눈이 반짝인다.', grandpa: '옛날 맛을 기억하는 손님. 면은 조금 부드럽게.', grandma: '천천히, 따뜻하게. 국물을 끝까지 마신다.' };
+const STAMP2 = [ // [아이콘, 이름, 조건, 확인(기록, 저장)]
+  ['bowl', '첫 한 그릇', '라멘을 처음으로 내다', X => X.bowls >= 1], ['fire', '라멘 100그릇', '라멘 100그릇을 내다', X => X.bowls >= 100],
+  ['happy', '100명의 미소', '손님 100명을 만족시키다', X => X.happy >= 100], ['chopsticks', '라멘 5종', '다섯 가지 라멘을 모두 만들어 보다', (X, D) => Object.keys(DEX2_RAMEN).every(k => D.seen['r:' + k])],
+  ['egg', '토핑 박사', '모든 재료를 써 보다', (X, D) => Object.keys(DEX2_TOP).every(k => D.seen['t:' + k])], ['money', '대박 난 날', '하루 매출 ¥15,000', X => X.bestSales >= 15000],
+  ['medal', '화난 손님 0', '손님 5명 이상, 화난 손님 없이 하루 영업', X => X.perfect >= 1], ['glowstar', '별 다섯 개', '하루 별점 ★★★★★', X => X.fiveStar >= 1],
+  ['eyes', '골목의 얼굴들', '서로 다른 손님 20명을 만나다', (X, D) => Object.keys(D.cust).length >= 20], ['build', '가게 단장 끝', '상점 물건을 모두 설치하다', (X, D, S) => SHOP.every(it => S.owned[it.id])],
+  ['book', '노트 1장', '할아버지 노트 1장을 열다', (X, D, S) => NOTE2[0][5](S)],
+];
+const DEX2 = (() => { const d = store.get('ramen2d-dex', {}); return { seen: {}, cnt: {}, cust: {}, fresh: [], ...d }; })();
+const dex2Save = () => store.set('ramen2d-dex', DEX2);
+function dex2Mark(key, name) { // 처음이면 노트에 새 쪽
+  if (DEX2.seen[key]) return;
+  DEX2.seen[key] = 1; DEX2.fresh.push(key); if (G) (G.dexNew ??= []).push(name);
+  toast(`📓 노트에 새 쪽 — <b>${name}</b>`, 'good');
+}
+function dex2Check() {
+  const S = loadSave(), X = DEX2.cnt;
+  for (const [ic, name, , ok] of STAMP2) if (!DEX2.seen['s:' + ic] && ok(X, DEX2, S)) { DEX2.seen['s:' + ic] = 1; DEX2.fresh.push('s:' + ic); if (G) (G.dexNew ??= []).push('🏅 ' + name); toast(`🏅 도장 획득 — <b>${name}</b>`, 'good'); Sound.ding?.(); }
+}
+function dex2Served(c, b, res) { // 라멘을 낼 때마다: 라멘 · 재료 · 손님
+  const X = DEX2.cnt; X.bowls = (X.bowls ?? 0) + 1; if (res === 'happy') X.happy = (X.happy ?? 0) + 1;
+  if (res !== 'angry' && b.kind && DEX2_RAMEN[b.kind()]) dex2Mark('r:' + b.kind(), RAMEN[b.kind()].name);
+  for (const t of b.top) if (DEX2_TOP[t]) dex2Mark('t:' + t, DEX2_TOP[t][0]);
+  if (b.chashu.length) dex2Mark('t:chashu', '챠슈');
+  if (b.wok) dex2Mark('t:butter', '버터');
+  const key = c.still ?? c.kind, C = DEX2.cust[key] ?? (DEX2.cust[key] = { n: 0, first: G.day, fav: {} });
+  if (!C.n) dex2Mark('c:' + key, custName(c));
+  C.n++; C.fav[c.order.ramen] = (C.fav[c.order.ramen] ?? 0) + 1;
+  dex2Check(); dex2Save();
+}
+function dex2DayEnd(guests, stars) {
+  const X = DEX2.cnt;
+  X.bestSales = Math.max(X.bestSales ?? 0, G.earned);
+  if (guests >= 5 && !G.res.angry) X.perfect = (X.perfect ?? 0) + 1;
+  if (stars >= 5) X.fiveStar = (X.fiveStar ?? 0) + 1;
+  dex2Check(); dex2Save();
+}
+function custList() { // 손님 도감 목록: 영상 손님 6종 + 정지 그림 손님들
+  return [...Object.keys(KINDS).map(k => ({ key: k, name: KIND_NAME[k], img: `img/cust2d/${k}.png`, desc: KIND_DESC[k] })),
+    ...PEOPLE.map(P => ({ key: P.id, name: P.name, img: `img/cust2d/people/${P.id}_wait.png` }))];
+}
+function dex2Totals() {
+  const S = loadSave(), D = DEX2.seen;
+  const t = { notes: [NOTE2.filter(n => n[5](S)).length, NOTE2.length], ramen: [Object.keys(DEX2_RAMEN).filter(k => D['r:' + k]).length, Object.keys(DEX2_RAMEN).length],
+    top: [Object.keys(DEX2_TOP).filter(k => D['t:' + k]).length, Object.keys(DEX2_TOP).length], cust: [custList().filter(c => DEX2.cust[c.key]?.n).length, custList().length],
+    stamp: [STAMP2.filter(s => D['s:' + s[0]]).length, STAMP2.length] };
+  t.all = Object.values(t).reduce((a, [x, y]) => [a[0] + x, a[1] + y], [0, 0]);
+  return t;
+}
+function showNotes(tab = 'notes') {
+  const H = $('home'), S = loadSave(), D = DEX2.seen, T = dex2Totals(), fresh = new Set(DEX2.fresh);
+  H.querySelector('.shop')?.remove();
+  const el = document.createElement('div'); el.className = 'shop notes';
+  const card = (img, name, text, open, key, extra = '', lock = '') => `<div class="dcard ${open ? '' : 'locked'} ${fresh.has(key) ? 'fresh' : ''}"><div class="pic"><img src="${img}" alt="" loading="lazy"></div><b>${open ? name : '???'}</b><small>${open ? text : lock}</small>${extra}</div>`;
+  let body = '';
+  if (tab === 'notes') body = '<div class="pages">' + NOTE2.map(([r, ch, title, text, how, ok]) => { const open = ok(S);
+    return `<div class="dpage ${open ? '' : 'locked'}"><img src="img/dex/reg_${r}.jpg" alt="" loading="lazy"><div><h3>${ch} ${open ? title : '🔒'}</h3><p>${open ? text.replaceAll('\n', '<br>') : how}</p></div></div>`; }).join('') + '</div>';
+  else if (tab === 'ramen') body = '<div class="dgrid">' + Object.entries(DEX2_RAMEN).map(([k, [im, t]]) => card(`img/dex/${im}.png`, RAMEN[k].name, t, D['r:' + k], 'r:' + k, '', '아직 끓여 보지 못한 라멘')).join('') + '</div>';
+  else if (tab === 'top') body = '<div class="dgrid">' + Object.entries(DEX2_TOP).map(([k, [n, t]]) => card(`img/icons/${k}.png`, n, t, D['t:' + k], 't:' + k, '', '아직 올려 보지 못한 재료')).join('') + '</div>';
+  else if (tab === 'cust') body = '<div class="dgrid cust">' + custList().map(c => { const C = DEX2.cust[c.key], fav = C ? Object.entries(C.fav).sort((a, b) => b[1] - a[1])[0] : null;
+    return card(c.img, c.name, c.desc ?? (fav ? `좋아하는 라멘: ${RAMEN[fav[0]].name}` : ''), C?.n, 'c:' + c.key, C?.n ? `<em>Day ${C.first}에 처음 · ${C.n}번 방문</em>` : '', '아직 만나지 못한 손님'); }).join('') + '</div>';
+  else body = '<div class="dgrid stamp">' + STAMP2.map(([ic, n, how]) => card(`img/icons/${ic}.png`, n, how, D['s:' + ic], 's:' + ic, '', how)).join('') + '</div>';
+  const tabs = [['notes', '비법'], ['ramen', '라멘'], ['top', '재료'], ['cust', '손님'], ['stamp', '도장']];
+  el.innerHTML = `<div class="sbox book"><div class="shd"><b>📓 할아버지의 비법 노트</b><span>${T.all[0]} / ${T.all[1]} 쪽</span><button class="x" id="nClose">✕</button></div>
+    <div class="ntabs">${tabs.map(([k, n]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n} <small>${T[k][0]}/${T[k][1]}</small>${[...fresh].some(f => (k === 'notes' ? false : f.startsWith({ ramen: 'r:', top: 't:', cust: 'c:', stamp: 's:' }[k]))) ? '<i></i>' : ''}</button>`).join('')}</div>
+    <div class="nbody">${body}</div></div>`;
+  H.appendChild(el);
+  const close = () => { el.remove(); showHome(); };
+  $('nClose').onclick = close; el.onclick = e => { if (e.target === el) close(); };
+  el.querySelectorAll('.ntabs button').forEach(b => b.onclick = () => { leaveTab(tab); showNotes(b.dataset.t); });
+  function leaveTab(k) { const pre = { ramen: 'r:', top: 't:', cust: 'c:', stamp: 's:' }[k]; if (pre) { DEX2.fresh = DEX2.fresh.filter(f => !f.startsWith(pre)); dex2Save(); } }
+  $('nClose').addEventListener('click', () => leaveTab(tab));
 }
 function showShop() { // 상점: 가게 홈 위에 뜨는 창
   const save = loadSave(), H = $('home');
@@ -1043,6 +1198,7 @@ function endDay() {
   const nextSave = { ...save, day: G.day + 1, money: G.money - G.cost, stars: [...save.stars, stars].slice(-30), guests: save.guests + guests, best: Math.max(save.best, profit),
     last: { day: G.day, stars, profit, guests } };
   store.set('ramen2d', nextSave);
+  dex2DayEnd(guests, stars);
   const voices = G.log.filter(l => l.comment).slice(-2), worst = Object.entries(G.issues).sort((a, b) => b[1] - a[1])[0];
   $('over').classList.remove('hidden');
   $('over').innerHTML = `<div class="card result"><div class="jp">本日の営業終了</div><h1>Day ${G.day} 마감</h1>
@@ -1059,6 +1215,7 @@ function endDay() {
     ${voices.length || worst ? `<div class="voices">${voices.map(v => `<div class="v good">😊 <b>${v.name}</b> 「${v.comment}」</div>`).join('')}${worst ? `<div class="v tip">📝 오늘 가장 많았던 실수: <b>${worst[0]}</b> (${worst[1]}번)</div>` : ''}</div>` : ''}
     ${newMenu.length || newTops.length ? `<div class="unlock">🆕 내일부터 ${[...newMenu.map(r => RAMEN[r].name + ' 라멘'), ...newTops.map(k => TOPPINGS[k])].join(' · ')} 시작!</div>` : ''}
     ${profit > save.best && G.day > 1 ? '<div class="unlock best">🏆 하루 최고 수익 기록!</div>' : ''}
+    ${G.dexNew?.length ? `<div class="unlock note">📓 노트에 새로 적힌 쪽 ${G.dexNew.length}개 — ${G.dexNew.slice(0, 4).join(' · ')}${G.dexNew.length > 4 ? ' …' : ''}</div>` : ''}
     <button class="btn green" id="next" style="display:inline-block;padding:14px 40px;font-size:22px">가게로 돌아가기</button></div>`;
   const cnt = $('over').querySelector('.count'), to = profit, t0 = performance.now();
   (function up(t) { const k = Math.min(1, (t - t0) / 1100); cnt.textContent = (to < 0 ? '−' : '') + '¥' + Math.round(Math.abs(to) * (1 - (1 - k) ** 3)).toLocaleString(); if (k < 1) requestAnimationFrame(up); })(t0);
