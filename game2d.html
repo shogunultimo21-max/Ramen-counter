@@ -80,11 +80,37 @@
   .tpop img { width: 28px; height: 28px; }
   .basket.ding { box-shadow: 0 0 0 3px #ffd666, 0 0 16px 4px rgba(255,214,102,.8); }
   .mini div.ding { box-shadow: 0 0 0 2px #ffd666, 0 0 10px 2px rgba(255,214,102,.9); }
-  .card.paper.pause { width: 460px; } .card.paper.pause .hint2 { font-size: 22px; color: var(--ink3); margin-top: 10px; }
+  .card.paper.pause { width: 460px; }
+  /* 단골 */
+  .bubble.reg { max-width: 340px; border-color: #b8322a; background: #fff8ea; font-size: 16px; line-height: 1.35; } .bubble.reg .rname { color: #b8322a; } .bubble.reg small { color: #6a5a48; font-size: 14px; }
+  .ticket .tktags { margin: -2px 0 2px; line-height: 1.2; }
+  .ticket .regtag { display: inline-block; background: #b8322a; color: #fff4e0; font-size: 12px; padding: 0 6px; border-radius: 4px; margin: 0 4px 2px 0; }
+  .ticket .usual { display: inline-block; background: #f2c86a; color: #4a2a10; font-size: 12px; padding: 0 6px; border-radius: 4px; margin: 0 4px 2px 0; }
+  #home .dcard .lv { display: inline-block; font-style: normal; color: #fff4e0; background: #b8322a; border-radius: 4px; padding: 0 6px; font-size: 18px; } #home .dcard .lv.lv3 { background: #2f6a2a; }
+  /* 할아버지의 편지 (처음 시작) */
+  .overlay.intro { background: rgba(15,8,4,.82); z-index: 95; } /* 가게 홈(#home) 위로 */
+  .card.paper.letter { width: 880px; min-height: 440px; display: flex; align-items: stretch; gap: 26px; padding: 26px 34px 24px; text-align: left; animation: letterIn .45s ease-out both; }
+  @keyframes letterIn { from { opacity: 0; transform: translateY(16px) rotate(-.6deg); } }
+  .card.paper.letter .pic { flex: none; width: 300px; display: flex; align-items: flex-end; justify-content: center; }
+  .card.paper.letter .pic img { max-width: 100%; max-height: 400px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(60,35,10,.35)); }
+  .card.paper.letter .txt { flex: 1; display: flex; flex-direction: column; }
+  .card.paper.letter .jp { font-size: 18px; } .card.paper.letter h2 { margin: 2px 0 14px; font: 400 44px/1 "Nanum Pen Script", cursive; }
+  .card.paper.letter p { font-size: 33px; line-height: 1.35; color: var(--ink); margin: 0 0 10px; } .card.paper.letter p b { color: #b8322a; font-weight: 400; }
+  .card.paper.letter .sign { text-align: right; color: var(--ink2); font-size: 30px; }
+  .card.paper.letter .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
+  .card.paper.letter .dots { display: flex; gap: 8px; } .card.paper.letter .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(90,55,20,.25); } .card.paper.letter .dots i.on { background: #b8322a; }
+  .card.paper.letter .btn { margin: 0; }
+  .card.paper.letter .pic img.scene { border: 6px solid #f6ecd4; border-radius: 3px; transform: rotate(-1.5deg); max-height: 330px; }
+  .card.paper.letter .gift { margin: 4px 0 8px; font-size: 26px; color: #2f6a2a; background: rgba(160,200,140,.25); border: 1px dashed rgba(60,100,40,.35); border-radius: 4px; padding: 4px 10px; }
+  .card.paper.letter .dots { font-size: 22px; color: var(--ink3); }
+  #home .dpage.letter img { object-fit: contain; background: rgba(240,228,196,.6); } #home .dpage.letter .gift { color: #2f6a2a; font-size: 22px; margin-top: 4px; }
+  .decor .photo { position: absolute; left: 1150px; top: 150px; width: 92px; height: 112px; background: #f3e6c8; border: 7px solid #5a3a1e; box-shadow: 0 4px 6px rgba(0,0,0,.5); transform: rotate(3deg); overflow: hidden; }
+  .decor .photo img { position: static; width: 100%; height: 100%; object-fit: cover; object-position: top; filter: sepia(.55) contrast(.95); }
+  .card.paper.letter .skip { all: unset; cursor: pointer; position: absolute; right: 26px; top: 16px; font: 400 27px "Nanum Pen Script", cursive; color: var(--ink2); border-bottom: 1px dashed rgba(90,55,20,.4); padding: 2px 8px; border-radius: 6px; } .card.paper.letter .skip:hover { background: rgba(90,55,20,.12); } .card.paper.pause .hint2 { font-size: 22px; color: var(--ink3); margin-top: 10px; }
     .lbl { position: absolute; left: 50%; transform: translateX(-50%); bottom: -4px; background: rgba(28,16,8,.82); color: #f6ecd8; font-size: 13px; padding: 1px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
   .slot { position: absolute; top: 548px; width: 122px; height: 100px; border-radius: 50%; cursor: pointer; }
   .slot.empty { background: radial-gradient(ellipse at 50% 60%, rgba(0,0,0,.18) 0 52%, transparent 54%); }
-  .slot.empty::after { content: '그릇 자리'; position: absolute; left: 0; right: 0; top: 38px; text-align: center; color: rgba(255,240,220,.45); font-size: 14px; }
+  .slot.empty::after { content: attr(data-empty); position: absolute; left: 0; right: 0; top: 38px; text-align: center; color: rgba(255,240,220,.45); font-size: 14px; }
   .slot.active .bowl { filter: drop-shadow(0 0 6px #ffd666) drop-shadow(0 0 2px #ffd666); }
   .slot .num { position: absolute; left: 6px; top: 0; background: rgba(28,16,8,.8); color: #f6ecd8; border-radius: 50%; width: 22px; height: 22px; text-align: center; font-size: 14px; line-height: 22px; z-index: 2; }
   .slot .state { position: absolute; left: 50%; transform: translateX(-50%); bottom: -10px; font-size: 12px; background: rgba(28,16,8,.82); color: #f6ecd8; padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
@@ -467,8 +493,21 @@
 // ================= 지역: 도쿄 골목 · 하카타 (전국 지도에서 옮기면 페이지를 다시 불러와 그 지역 가게로) =================
 const REGION_ID = (() => { try { return JSON.parse(localStorage.getItem('ramen2d-region')) === 'fukuoka' ? 'fukuoka' : 'tokyo'; } catch (e) { return 'tokyo'; } })();
 const HAKATA = REGION_ID === 'fukuoka', YOKO = false, SAPPO = false;
+// ================= 여러 언어 (한국어 · 일본어 · 영어) =================
+// 게임 글자는 한국어 원문을 열쇠로 tr('…')로 감쌈 → 고른 언어의 사전(LANG_DICT)에서 찾고, 없으면 한국어 그대로
+// 변수는 {이름} 자리에 (예: 「Day {n} 마감」에 n = 3)
+// 언어: 주소 ?lang=en 이 먼저(시험용), 없으면 저장된 설정
+const LANG = (() => { try { const v = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ramen2d-lang'); return ['ko', 'ja', 'en'].includes(v) ? v : 'ko'; } catch (e) { return 'ko'; } })();
+const LANG_DICT = { ko: {}, ja: {}, en: {} }; // js2d/lang/ja.js · en.js 가 채움
+function tr(ko, vars) {
+  let s = LANG === 'ko' ? ko : (LANG_DICT[LANG][ko] ?? ko);
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  return s;
+}
 let G = null;
 </script>
+<script src="js2d/lang/ja.js"></script>
+<script src="js2d/lang/en.js"></script>
 <script src="js2d/sound.js"></script>
 <script>
 // ================= 화면 맞추기 =================
@@ -493,82 +532,84 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ==
 // ================= 규칙 (3D판과 같은 값) =================
 const CFG = { dayLength: 210, noodle: { katame: [6, 15], futsu: [15, 24], yawa: [24, 33] }, patience: 170, tip: 300 };
 const RAMEN = {
-  tonkotsu: { name: '돈코츠', price: 1000, base: ['negi', 'kikurage', 'nori'] },
-  shoyu: { name: '쇼유', price: 900, base: ['negi', 'nori', 'menma'] },
-  miso: { name: '미소', price: 1100, base: ['negi', 'menma', 'corn'], broth: 'tonkotsu', miso: true },
+  tonkotsu: { name: tr('돈코츠'), price: 1000, base: ['negi', 'kikurage', 'nori'] },
+  shoyu: { name: tr('쇼유'), price: 900, base: ['negi', 'nori', 'menma'] },
+  miso: { name: tr('미소'), price: 1100, base: ['negi', 'menma', 'corn'], broth: 'tonkotsu', miso: true },
   // 츠케멘 = 삶은 면을 뒤 주방 싱크에서 찬물에 헹궈서 + 진한 돈코츠 육수 (3D판과 같은 규칙)
-  tsukemen: { name: '츠케멘', price: 1100, base: ['nori', 'menma'], broth: 'tonkotsu', rinse: true },
+  tsukemen: { name: tr('츠케멘'), price: 1100, base: ['nori', 'menma'], broth: 'tonkotsu', rinse: true },
   // 미소 버터콘 (삿포로식) = 미소 + 돈코츠 육수 + 웍에 볶은 야채(버터 한 조각 같이) + 콘
-  sapporo: { name: '미소 버터콘', price: 1200, base: ['negi', 'corn'], broth: 'tonkotsu', miso: true, wok: true },
+  sapporo: { name: tr('미소 버터콘'), price: 1200, base: ['negi', 'corn'], broth: 'tonkotsu', miso: true, wok: true },
 };
 const brothOf = r => RAMEN[r].broth ?? r;
-const FIRM = HAKATA ? { katame: '하리가네', futsu: '바리카타', yawa: '카타' } : { katame: '카타메', futsu: '보통', yawa: '야와라카메' };
-const FIRM_ALL = { raw: '덜 익음', ...FIRM, nobi: '불어 버림' };
+const FIRM = HAKATA ? { katame: tr('하리가네'), futsu: tr('바리카타'), yawa: tr('카타') } : { katame: tr('카타메'), futsu: tr('보통'), yawa: tr('야와라카메') };
+const FIRM_ALL = { raw: tr('덜 익음'), ...FIRM, nobi: tr('불어 버림') };
 const FIRM_IDX = { raw: -1, katame: 0, futsu: 1, yawa: 2, nobi: 3 };
 const FIRM_COLOR = { raw: '#cfc7b0', katame: '#f5dc7a', futsu: '#e9b544', yawa: '#d68f2a', nobi: '#8a5a2a' };
-const TOPPINGS = HAKATA ? { negi: '파', kikurage: '목이', nori: '김', ajitama: '아지타마', menma: '멘마', shoga: '베니쇼가' } : { negi: '파', kikurage: '목이', nori: '김', ajitama: '아지타마', menma: '멘마', corn: '콘' };
+const TOPPINGS = HAKATA ? { negi: tr('파'), kikurage: tr('목이'), nori: tr('김'), ajitama: tr('아지타마'), menma: tr('멘마'), shoga: tr('베니쇼가') } : { negi: tr('파'), kikurage: tr('목이'), nori: tr('김'), ajitama: tr('아지타마'), menma: tr('멘마'), corn: tr('콘') };
 const GRILL = [0.5, 0.72]; // 챠슈: 이 구간에서 손을 떼면 알맞게 구워짐 (상점 '숯불 그릴 손질'로 넓어짐)
 const WOKW = [0.5, 0.72]; // 웍 야채: 알맞게 볶이는 구간 (상점 '웍 화구 강화')
 // 상점: 번 돈으로 사는 가게 개선 (한 번 사면 계속) — 효과는 applyShop()에서 하루 시작마다 반영
 const SHOP = [
   // 첫 며칠 번 돈으로도 살 수 있는 작은 단장 (첫 업그레이드를 하루 이틀 만에)
-  { id: 'chair', img: 'chair', name: '푹신한 의자', desc: '앉은 자리가 편해서 손님이 10% 더 오래 기다려 줘요', price: 800 },
-  { id: 'chop', img: 'chopsticks', name: '좋은 젓가락', desc: '손님 기분이 좋아져서 만족한 손님 팁 +¥100', price: 1000 },
-  { id: 'noren', img: 'noren', name: '새 노렌', desc: '가게 앞이 환해져서 손님이 20% 더 오래 기다려 줘요', price: 2500 },
-  { id: 'grill', img: 'fire', name: '숯불 그릴 손질', desc: '챠슈가 알맞게 구워지는 초록 구간이 넓어져요', price: 2000 },
-  { id: 'timer', img: 'timer', name: '면 타이머', desc: '알맞게 익는 시간이 1.5배 길어지고, 바구니에 남은 초와 「딩!」 알림이 떠요', price: 2500 },
-  { id: 'bulk', img: 'crate', name: '재료 도매 거래', desc: '그릇마다 드는 재료비가 25% 줄어요', price: 3000 },
-  { id: 'bones', img: 'pot', name: '좋은 돈코츠 뼈', desc: '국물이 진해져서 모든 라멘 값 +¥100', price: 3500 },
-  { id: 'card', img: 'card', name: '단골 도장 카드', desc: '만족한 손님이 주는 팁 +¥200', price: 3500 },
-  { id: 'neko', img: 'cat', name: '마네키네코', desc: '복고양이가 손짓해서 손님이 더 자주 와요', price: 4500 },
-  { id: 'wok', img: 'wokfire', name: '웍 화구 강화', desc: '야채가 알맞게 볶이는 초록 구간이 넓어져요', price: 2000, from: 5 },
+  { id: 'chair', img: 'chair', name: tr('푹신한 의자'), desc: tr('앉은 자리가 편해서 손님이 10% 더 오래 기다려 줘요'), price: 800 },
+  { id: 'chop', img: 'chopsticks', name: tr('좋은 젓가락'), desc: tr('손님 기분이 좋아져서 만족한 손님 팁 +¥100'), price: 1000 },
+  { id: 'noren', img: 'noren', name: tr('새 노렌'), desc: tr('가게 앞이 환해져서 손님이 20% 더 오래 기다려 줘요'), price: 2500 },
+  { id: 'grill', img: 'fire', name: tr('숯불 그릴 손질'), desc: tr('챠슈가 알맞게 구워지는 초록 구간이 넓어져요'), price: 2000 },
+  { id: 'timer', img: 'timer', name: tr('면 타이머'), desc: tr('알맞게 익는 시간이 1.5배 길어지고, 바구니에 남은 초와 「딩!」 알림이 떠요'), price: 2500 },
+  { id: 'bulk', img: 'crate', name: tr('재료 도매 거래'), desc: tr('그릇마다 드는 재료비가 25% 줄어요'), price: 3000 },
+  { id: 'bones', img: 'pot', name: tr('좋은 돈코츠 뼈'), desc: tr('국물이 진해져서 모든 라멘 값 +¥100'), price: 3500 },
+  { id: 'card', img: 'card', name: tr('단골 도장 카드'), desc: tr('만족한 손님이 주는 팁 +¥200'), price: 3500 },
+  { id: 'neko', img: 'cat', name: tr('마네키네코'), desc: tr('복고양이가 손짓해서 손님이 더 자주 와요'), price: 4500 },
+  { id: 'wok', img: 'wokfire', name: tr('웍 화구 강화'), desc: tr('야채가 알맞게 볶이는 초록 구간이 넓어져요'), price: 2000, from: 5 },
 ];
 const BASE = { patience: 170, tip: 300, noodle: { katame: [6, 15], futsu: [15, 24], yawa: [24, 33] } };
 // 하카타: 아주 가는 면이라 몇 초 만에 익음 (3D판과 같은 값) — 굳기 이름도 하카타식
 if (HAKATA) BASE.noodle = { katame: [2, 6], futsu: [6, 10], yawa: [10, 15] };
 const NOODLE_TIMER = HAKATA ? { katame: [1.5, 7.5], futsu: [7.5, 13.5], yawa: [13.5, 20] } : { katame: [5, 18], futsu: [18, 31], yawa: [31, 44] }; // 알맞은 시간 약 1.5배
 if (HAKATA) { CFG.noodle = structuredClone(BASE.noodle); SHOP.splice(SHOP.findIndex(it => it.id === 'wok'), 1); }
-let UP = {}, PRICE_PLUS = 0, COST_RATE = 0.4, SPAWN_RATE = 1;
+let UP = {}, PRICE_PLUS = 0, COST_RATE = 0.4, SPAWN_RATE = 1, LB = { price: 0, patience: 0, tip: 0, grill: 0 }; // LB = 할아버지 편지로 받은 영구 비법
 function applyShop(owned = {}) {
   UP = owned;
-  CFG.patience = BASE.patience * (UP.noren ? 1.2 : 1) * (UP.chair ? 1.1 : 1);
-  CFG.tip = BASE.tip + (UP.card ? 200 : 0) + (UP.chop ? 100 : 0);
+  LB = letterBonus();
+  CFG.patience = BASE.patience * (UP.noren ? 1.2 : 1) * (UP.chair ? 1.1 : 1) * (1 + LB.patience);
+  CFG.tip = BASE.tip + (UP.card ? 200 : 0) + (UP.chop ? 100 : 0) + LB.tip;
   CFG.noodle = structuredClone(UP.timer ? NOODLE_TIMER : BASE.noodle);
-  [GRILL[0], GRILL[1]] = UP.grill ? [0.44, 0.8] : [0.5, 0.72];
+  [GRILL[0], GRILL[1]] = UP.grill ? [0.44 - LB.grill, 0.8 + LB.grill] : [0.5 - LB.grill, 0.72 + LB.grill];
   [WOKW[0], WOKW[1]] = UP.wok ? [0.44, 0.8] : [0.5, 0.72];
   PRICE_PLUS = UP.bones ? 100 : 0; COST_RATE = UP.bulk ? 0.3 : 0.4; SPAWN_RATE = UP.neko ? 0.85 : 1;
   const ok = $('grillOk'); if (ok) ok.style.cssText = `left:${GRILL[0] / 1.15 * 100}%;width:${(GRILL[1] - GRILL[0]) / 1.15 * 100}%`;
 }
 // 날짜마다 열리는 메뉴·토핑
 const DAYS = [
-  { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori', 'menma'], note: '첫 영업! 돈코츠 라멘만 팔아요.' },
-  { menu: ['tonkotsu', 'shoyu'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama'], note: '쇼유 라멘과 아지타마가 메뉴에 올랐어요.' },
-  { menu: ['tonkotsu', 'shoyu', 'miso'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: '미소 라멘 시작! 미소는 육수를 붓기 전에 그릇에 넣어요.' },
-  { menu: ['tonkotsu', 'shoyu', 'miso', 'tsukemen'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: '츠케멘 시작! 삶은 면을 뒤 주방 싱크에서 찬물에 헹군 뒤 돈코츠 육수 그릇에 담아요.' },
-  { menu: ['tonkotsu', 'shoyu', 'miso', 'tsukemen', 'sapporo'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: '미소 버터콘 시작! 뒤 주방 웍을 꾹 눌러 야채를 볶고(초록에서 떼기), 미소 라멘 위에 올려요. 버터는 같이 올라가요.' },
+  { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori', 'menma'], note: tr('첫 영업! 돈코츠 라멘만 팔아요.') },
+  { menu: ['tonkotsu', 'shoyu'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama'], note: tr('쇼유 라멘과 아지타마가 메뉴에 올랐어요.') },
+  { menu: ['tonkotsu', 'shoyu', 'miso'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: tr('미소 라멘 시작! 미소는 육수를 붓기 전에 그릇에 넣어요.') },
+  { menu: ['tonkotsu', 'shoyu', 'miso', 'tsukemen'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: tr('츠케멘 시작! 삶은 면을 뒤 주방 싱크에서 찬물에 헹군 뒤 돈코츠 육수 그릇에 담아요.') },
+  { menu: ['tonkotsu', 'shoyu', 'miso', 'tsukemen', 'sapporo'], tops: ['negi', 'kikurage', 'nori', 'menma', 'ajitama', 'corn'], note: tr('미소 버터콘 시작! 뒤 주방 웍을 꾹 눌러 야채를 볶고(초록에서 떼기), 미소 라멘 위에 올려요. 버터는 같이 올라가요.') },
 ];
 // 하카타 가게: 하카타 돈코츠 한 가지를 파고듦 · 카에다마(면 추가) · 급한 손님(번개 표시)
 if (HAKATA) {
-  RAMEN.tonkotsu.name = '하카타 돈코츠'; RAMEN.tonkotsu.base = ['negi', 'kikurage'];
+  RAMEN.tonkotsu.name = tr('하카타 돈코츠'); RAMEN.tonkotsu.base = ['negi', 'kikurage'];
   DAYS.splice(0, DAYS.length,
-    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori'], note: '하카타에 새 가게를 열었어요! 면이 아주 가늘어서 몇 초 만에 익어요. 굳기는 하리가네(아주 단단) · 바리카타 · 카타. 면을 넣었으면 솥 앞에서 기다렸다가 바로 건져요.' },
-    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori'], kae: true, note: '카에다마 시작! 다 먹어 가는 손님이 「카에다마!」를 외치면, 면만 삶아서 들고 그 손님을 눌러 건네요. 한 덩이 ¥150.' },
-    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori', 'shoga'], kae: true, note: '새 토핑 베니쇼가(붉은 생강 절임)! 오른쪽 아래 통에 있어요. 하카타 사람들은 돈코츠에 꼭 올려 먹어요.' },
-    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori', 'shoga', 'ajitama'], kae: true, hurry: true, note: '야타이 러시! 머리 위에 <img class="ei" src="img/icons2d/bolt.png" alt="">가 뜬 급한 손님은 금방 지쳐요. 빨리 만족스럽게 내면 빠름 보너스 ¥150!' },
-    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori', 'shoga', 'ajitama', 'menma'], kae: true, hurry: true, note: '멘마도 들어왔어요. 이제 하카타의 밤을 마음껏 즐겨요!' });
+    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori'], note: tr('하카타에 새 가게를 열었어요! 면이 아주 가늘어서 몇 초 만에 익어요. 굳기는 하리가네(아주 단단) · 바리카타 · 카타. 면을 넣었으면 솥 앞에서 기다렸다가 바로 건져요.') },
+    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori'], kae: true, note: tr('카에다마 시작! 다 먹어 가는 손님이 「카에다마!」를 외치면, 면만 삶아서 들고 그 손님을 눌러 건네요. 한 덩이 ¥150.') },
+    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori', 'shoga'], kae: true, note: tr('새 토핑 베니쇼가(붉은 생강 절임)! 오른쪽 아래 통에 있어요. 하카타 사람들은 돈코츠에 꼭 올려 먹어요.') },
+    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori', 'shoga', 'ajitama'], kae: true, hurry: true, note: tr('야타이 러시! 머리 위에 <img class="ei" src="img/icons2d/bolt.png" alt="">가 뜬 급한 손님은 금방 지쳐요. 빨리 만족스럽게 내면 빠름 보너스 ¥150!') },
+    { menu: ['tonkotsu'], tops: ['negi', 'kikurage', 'nori', 'shoga', 'ajitama', 'menma'], kae: true, hurry: true, note: tr('멘마도 들어왔어요. 이제 하카타의 밤을 마음껏 즐겨요!') });
 }
-const REGION_NAME = HAKATA ? '하카타 나카스' : '도쿄 골목';
+const REGION_NAME = HAKATA ? tr('하카타 나카스') : tr('도쿄 골목');
 const vk = key => (HAKATA && HK_VOICE.has(key) ? key + '_hk' : key); // 하카타 사투리 음성
-const APP_VERSION = '2D v0.10', APP_DATE = '11/29'; // 베타에 올릴 때마다 올리기
+const APP_VERSION = '2D v0.11', APP_DATE = '11/29'; // 베타에 올릴 때마다 올리기
 const openDay = f => { const i = DAYS.findIndex(f); return i < 0 ? null : i + 1; }; // 이 가게에서 처음 쓰는 날 (없으면 null)
-const lockSay = (name, day) => toast(day ? `${josa(name, '은', '는')} Day ${day}부터 써요` : `${josa(name, '은', '는')} ${HAKATA ? '하카타 가게' : '이 가게'}에선 안 써요`);
+const lockSay = (name, day) => toast(day ? `${tr('{0} Day {1}부터 써요', { 0: josa(name, tr('은'), tr('는')), 1: day })}` : `${tr('{0} {1}에선 안 써요', { 0: josa(name, tr('은'), tr('는')), 1: HAKATA ? tr('하카타 가게') : tr('이 가게') })}`);
 const dayCfg = () => DAYS[Math.min(G.day, DAYS.length) - 1];
 function firmOf(t) { const N = CFG.noodle; return t < N.katame[0] ? 'raw' : t < N.katame[1] ? 'katame' : t < N.futsu[1] ? 'futsu' : t < N.yawa[1] ? 'yawa' : 'nobi'; }
 const firmWith = (N, t) => t < N.katame[0] ? 'raw' : t < N.katame[1] ? 'katame' : t < N.futsu[1] ? 'futsu' : t < N.yawa[1] ? 'yawa' : 'nobi'; // 단장 전 기준 비교용
 const firmPenalty = (want, got) => got === 'raw' || got === 'nobi' ? 2 : Math.abs(FIRM_IDX[want] - FIRM_IDX[got]);
-const KIND_NAME = { salaryman: '회사원', man: '청년', woman: '단발머리 손님', student: '학생', grandpa: '할아버지 손님', grandma: '할머니 손님' };
-const custName = c => c.name ?? KIND_NAME[c.kind] ?? '손님';
-const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c % 28 ? a : b); };
+const KIND_NAME = { salaryman: tr('회사원'), man: tr('청년'), woman: tr('단발머리 손님'), student: tr('학생'), grandpa: tr('할아버지 손님'), grandma: tr('할머니 손님') };
+const custName = c => c.name ?? KIND_NAME[c.kind] ?? tr('손님');
+const josaRo = w => { if (LANG !== 'ko') return w; const c = w.charCodeAt(w.length - 1) - 0xac00, j = c >= 0 ? c % 28 : 0; return w + (j && j !== 8 ? '으로' : '로'); }; // 보통으로 · 카타메로 · 바리카타로
+const josa = (w, a, b) => { if (LANG !== 'ko') return w;  const c = w.charCodeAt(w.length - 1) - 0xac00; return w + (c >= 0 && c % 28 ? a : b); };
 
 // ================= 손님 그림 (영상에서 뽑은 움직임 묶음) =================
 // line = 그림(384칸) 안에서 탁자 윗선 높이 → 게임 화면 카운터 윗면(y 418)에 맞춤
@@ -586,15 +627,15 @@ for (const [k, vs] of Object.entries(CLIP_VARIANTS)) for (const v of vs) for (co
 }
 // 정지 그림 손님 27명 (Higgsfield 손님 그림 3장에서 잘라냄 · 기다림/먹기 두 장 · 420칸 안 탁자선 높이)
 const PEOPLE = [
-  ['a_office', '직장인 여성', 'f', 360], ['a_worker', '공사장 아저씨', 'm', 360], ['a_college', '대학생', 'f', 360],
-  ['a_punk', '펑크 청년', 'm', 360], ['a_uncle', '동네 아저씨', 'm', 360], ['a_schoolgirl', '여고생', 'f', 360],
-  ['a_tourist', '외국인 관광객', 'm', 360], ['a_perm', '파마 아주머니', 'f', 360], ['a_dad', '젊은 아빠', 'm', 360],
-  ['b_capman', '모자 쓴 할아버지', 'om', 340], ['b_delivery', '택배 기사', 'm', 340], ['b_nurse', '간호사', 'f', 340],
-  ['b_boss', '부장님', 'm', 340], ['b_artist', '화가', 'f', 340], ['b_sporty', '운동하는 청년', 'm', 340],
-  ['b_gyaru', '갸루', 'f', 340], ['b_tired', '야근한 회사원', 'm', 340], ['b_twintail', '트윈테일 소녀', 'f', 340],
-  ['c_police', '경찰관', 'm', 349], ['c_fisher', '어부 할아버지', 'om', 349], ['c_kimono', '기모노 할머니', 'of', 349],
-  ['c_boy', '초등학생', 'st', 352], ['c_redhead', '빨간 머리 관광객', 'f', 352], ['c_rocker', '록 뮤지션', 'm', 352],
-  ['c_glasses', '안경 쓴 회사원', 'f', 354], ['c_chef', '옆 가게 요리사', 'm', 354], ['c_taxi', '택시 기사', 'm', 354],
+  ['a_office', tr('직장인 여성'), 'f', 360], ['a_worker', tr('공사장 아저씨'), 'm', 360], ['a_college', tr('대학생'), 'f', 360],
+  ['a_punk', tr('펑크 청년'), 'm', 360], ['a_uncle', tr('동네 아저씨'), 'm', 360], ['a_schoolgirl', tr('여고생'), 'f', 360],
+  ['a_tourist', tr('외국인 관광객'), 'm', 360], ['a_perm', tr('파마 아주머니'), 'f', 360], ['a_dad', tr('젊은 아빠'), 'm', 360],
+  ['b_capman', tr('모자 쓴 할아버지'), 'om', 340], ['b_delivery', tr('택배 기사'), 'm', 340], ['b_nurse', tr('간호사'), 'f', 340],
+  ['b_boss', tr('부장님'), 'm', 340], ['b_artist', tr('화가'), 'f', 340], ['b_sporty', tr('운동하는 청년'), 'm', 340],
+  ['b_gyaru', tr('갸루'), 'f', 340], ['b_tired', tr('야근한 회사원'), 'm', 340], ['b_twintail', tr('트윈테일 소녀'), 'f', 340],
+  ['c_police', tr('경찰관'), 'm', 349], ['c_fisher', tr('어부 할아버지'), 'om', 349], ['c_kimono', tr('기모노 할머니'), 'of', 349],
+  ['c_boy', tr('초등학생'), 'st', 352], ['c_redhead', tr('빨간 머리 관광객'), 'f', 352], ['c_rocker', tr('록 뮤지션'), 'm', 352],
+  ['c_glasses', tr('안경 쓴 회사원'), 'f', 354], ['c_chef', tr('옆 가게 요리사'), 'm', 354], ['c_taxi', tr('택시 기사'), 'm', 354],
 ].map(([id, name, vv, line]) => ({ id, name, vv, line, female: vv === 'f' || vv === 'of' || id === 'a_schoolgirl' || id === 'b_twintail', old: vv === 'om' || vv === 'of' }));
 const STILL = {};
 const KINDS = {
@@ -662,7 +703,7 @@ const TP_POS = { chashu: [[86, 8], [92, 24], [70, 30]], nori: [12, 2], negi: [58
 // 츠케멘 쟁반: 헹군 면(접시, 토핑·챠슈는 면 위) + 진한 츠케지루(작은 그릇)가 따로 나감
 const TRAY_POS = { chashu: [[40, 30], [52, 40], [30, 44]], nori: [20, 30], negi: [106, 54], kikurage: [62, 36], menma: [58, 54], ajitama: [26, 52], corn: [42, 60], shoga: [42, 58] };
 function trayHtml(b) {
-  let h = `<img class="trayimg" src="img/icons/tray_tsukemen.png" alt=""><span class="tag">츠케멘</span>`; // Higgsfield 그림: 검은 쟁반 + 면 접시 + 츠케지루
+  let h = `<img class="trayimg" src="img/icons/tray_tsukemen.png" alt=""><span class="tag">${tr('츠케멘')}</span>`; // Higgsfield 그림: 검은 쟁반 + 면 접시 + 츠케지루
   b.chashu.forEach((q, i) => { const [x, y] = TRAY_POS.chashu[i] ?? TRAY_POS.chashu[0]; h += `<img class="tp chashu sm" src="img/icons/chashu1.png" style="left:${x}px;top:${y}px;filter:${q === 'raw' ? 'saturate(.5) brightness(1.25)' : q === 'burnt' ? 'brightness(.45)' : 'none'}" alt="">`; });
   for (const k of Object.keys(TOPPINGS)) if (b.top.has(k)) { const [x, y] = TRAY_POS[k]; h += `<img class="tp sm" src="img/icons/${k}.png" style="left:${x}px;top:${y}px" alt="">`; }
   return h;
@@ -679,18 +720,18 @@ function bowlHtml(b) {
   return h;
 }
 function bowlState(b) { // 그릇 아래 짧은 안내 (다음에 할 일)
-  if (!b.broth) return b.miso ? '미소 → 육수 붓기' : '육수 붓기';
-  if (b.noodles == null) return `${RAMEN[b.kind()].name} → 면 넣기`;
-  if (b.kind() === 'tsukemen') return `츠케멘 · 면 ${FIRM_ALL[firmOf(b.noodles)]}${b.chashu.length ? ` · 챠슈${b.chashu.length}` : ''}`;
-  return `면 ${FIRM_ALL[firmOf(b.noodles)]}${b.chashu.length ? ` · 챠슈${b.chashu.length}` : ''}`;
+  if (!b.broth) return b.miso ? tr('미소 → 육수 붓기') : tr('육수 붓기');
+  if (b.noodles == null) return `${tr('{0} → 면 넣기', { 0: RAMEN[b.kind()].name })}`;
+  if (b.kind() === 'tsukemen') return `${tr('츠케멘 · 면 {0}{1}', { 0: FIRM_ALL[firmOf(b.noodles)], 1: b.chashu.length ? ` ${tr('· 챠슈{0}', { 0: b.chashu.length })}` : '' })}`;
+  return `${tr('면 {0}{1}', { 0: FIRM_ALL[firmOf(b.noodles)], 1: b.chashu.length ? ` ${tr('· 챠슈{0}', { 0: b.chashu.length })}` : '' })}`;
 }
 function renderSlots() {
   const S = $('slots'); S.innerHTML = '';
   G.bowls.forEach((b, i) => {
     const el = document.createElement('div');
-    el.className = 'slot' + (b ? '' : ' empty') + (G.active === i && b ? ' active' : '');
+    el.className = 'slot' + (b ? '' : ' empty') + (G.active === i && b ? ' active' : ''); el.dataset.empty = tr('그릇 자리');
     el.style.left = (424 + i * 124) + 'px';
-    el.title = `그릇 ${i + 1} — 누르면 고르기, 고른 그릇을 한 번 더 누르면 들기 (키: ${'QWE'[i]})`;
+    el.title = `${tr('그릇 {0} — 누르면 고르기, 고른 그릇을 한 번 더 누르면 들기 (키: {1})', { 0: i + 1, 1: 'QWE'[i] })}`;
     el.innerHTML = `<span class="num">${'QWE'[i]}</span>` + (b ? `<div class="bowl">${bowlHtml(b)}</div><span class="state">${bowlState(b)}</span>` : '');
     el.onclick = () => clickSlot(i);
     S.appendChild(el);
@@ -709,7 +750,7 @@ function renderTray() {
     el.className = 'hot bin' + (i < 0 ? ' locked' : ''); el.dataset.k = k;
     el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
     el.innerHTML = (k === 'shoga' ? '<div class="shogaPile"></div>' : '') + (i < 0 ? `<span class="lbl">${TOPPINGS[k]}</span>` : `<span class="key">${i + 1}</span><span class="lbl">${TOPPINGS[k]}</span>`);
-    el.title = i < 0 ? `${TOPPINGS[k]} — 아직 메뉴에 없어요` : `${TOPPINGS[k]} 올리기 (${i + 1})`;
+    el.title = i < 0 ? `${tr('{0} — 아직 메뉴에 없어요', { 0: TOPPINGS[k] })}` : `${tr('{0} 올리기 ({1})', { 0: TOPPINGS[k], 1: i + 1 })}`;
     el.onclick = i >= 0 ? () => addTopping(k) : () => lockSay(TOPPINGS[k], openDay(d => d.tops.includes(k)));
     T.appendChild(el);
   }
@@ -722,10 +763,10 @@ const BASKET_POS = [[14, 604], [90, 604], [166, 604], [242, 604]]; // 싱크대 
 const TEBO_SPOTS = [[268, 370, 50, 118], [320, 378, 48, 110], [386, 368, 48, 120], [432, 372, 50, 116]];
 // 앞으로 열릴 자리 (그림에는 이미 있음): 헹굼 싱크 · 웍 · 교자 철판 · 밥솥
 const STATIONS = [
-  { id: 'sink', name: '헹굼 싱크 (츠케멘)', rect: [10, 496, 240, 100] },
-  { id: 'wok', name: '웍 (미소 버터콘)', rect: [786, 418, 190, 96] },
-  { id: 'gyoza', name: '교자 철판', rect: [990, 410, 175, 82] },
-  { id: 'rice', name: '밥솥', rect: [1060, 290, 196, 176] },
+  { id: 'sink', name: tr('헹굼 싱크 (츠케멘)'), rect: [10, 496, 240, 100] },
+  { id: 'wok', name: tr('웍 (미소 버터콘)'), rect: [786, 418, 190, 96] },
+  { id: 'gyoza', name: tr('교자 철판'), rect: [990, 410, 175, 82] },
+  { id: 'rice', name: tr('밥솥'), rect: [1060, 290, 196, 176] },
 ];
 const stationOpen = id => id === 'sink' ? dayCfg().menu.includes('tsukemen') : id === 'wok' ? dayCfg().menu.some(r => RAMEN[r].wok) : false; // 지역·날짜가 되면 열림
 function buildBack() {
@@ -736,12 +777,12 @@ function buildBack() {
     el.innerHTML = `<div class="ring"></div><span class="no">${i + 1}</span><img class="nood" src="img/icons/noodles.png" alt=""><span class="t"></span>`;
     el.onclick = () => clickBasket(i); bk.el = el; B.appendChild(el);
     const [tx, ty, tw, th] = TEBO_SPOTS[i], sp = document.createElement('div'); sp.className = 'tebo';
-    sp.style.cssText = `left:${tx}px;top:${ty}px;width:${tw}px;height:${th}px`; sp.innerHTML = `<b>${i + 1}</b>`; sp.title = `테보 ${i + 1}`;
+    sp.style.cssText = `left:${tx}px;top:${ty}px;width:${tw}px;height:${th}px`; sp.innerHTML = `<b>${i + 1}</b>`; sp.title = `${tr('테보 {0}', { 0: i + 1 })}`;
     sp.onclick = () => clickBasket(i); sp.onmouseenter = () => el.classList.add('hl'); sp.onmouseleave = () => el.classList.remove('hl'); B.appendChild(sp);
   });
-  const lbl = document.createElement('div'); lbl.className = 'spot'; lbl.style.cssText = 'left:330px;top:612px;width:290px;text-align:center;cursor:default'; lbl.innerHTML = '<span class="lbl" style="position:static;transform:none;font-size:13px">면 솥 · 테보를 눌러 넣기 / 다시 눌러 건지기</span>'; B.appendChild(lbl);
+  const lbl = document.createElement('div'); lbl.className = 'spot'; lbl.style.cssText = 'left:330px;top:612px;width:290px;text-align:center;cursor:default'; lbl.innerHTML = tr('<span class="lbl" style="position:static;transform:none;font-size:13px">면 솥 · 테보를 눌러 넣기 / 다시 눌러 건지기</span>'); B.appendChild(lbl);
   // 육수 솥
-  const pots = [['tonkotsu', '돈코츠 육수', 562], ['shoyu', '쇼유 육수', 708]]; // 가스 화구 위 육수 솥 2개 (해면기 바로 옆)
+  const pots = [['tonkotsu', tr('돈코츠 육수'), 562], ['shoyu', tr('쇼유 육수'), 708]]; // 가스 화구 위 육수 솥 2개 (해면기 바로 옆)
   for (const [k, name, x] of pots) {
     const el = document.createElement('div'); el.className = 'spot pot'; el.dataset.k = k;
     el.style.left = (x - 62) + 'px'; el.style.top = '372px';
@@ -751,12 +792,12 @@ function buildBack() {
   for (const st of STATIONS) {
     const [x, y, w, h] = st.rect, el = document.createElement('div'), open = stationOpen(st.id);
     el.className = 'station' + (open ? '' : ' locked'); el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
-    el.innerHTML = `<span class="lbl">${st.name}</span>`; el.title = open ? st.name : `${st.name} — 나중에 열려요`;
-    el.onclick = () => { if (!open) return toast(`${josa(st.name.replace(/ \(.*\)/, ''), '은', '는')} 나중에 열려요`); if (st.id === 'sink') rinseNoodles(); };
+    el.innerHTML = `<span class="lbl">${st.name}</span>`; el.title = open ? st.name : `${tr('{0} — 나중에 열려요', { 0: st.name })}`;
+    el.onclick = () => { if (!open) return toast(`${tr('{0} 나중에 열려요', { 0: josa(st.name.replace(/ \(.*\)/, ''), tr('은'), tr('는')) })}`); if (st.id === 'sink') rinseNoodles(); };
     if (open) el.classList.add('open');
     if (open && st.id === 'wok') { // 웍: 꾹 누르고 있다가 초록 구간에서 떼기 (챠슈 그릴과 같은 방식)
       el.id = 'wokSpot'; el.onclick = null;
-      el.innerHTML = `<div class="gauge wokg"><div class="ok" style="left:${WOKW[0] / 1.15 * 100}%;width:${(WOKW[1] - WOKW[0]) / 1.15 * 100}%"></div><div class="needle" id="wokNeedle" style="left:0"></div></div><span class="lbl">웍 — 꾹 눌렀다 초록에서 떼기</span>`;
+      el.innerHTML = `<div class="gauge wokg"><div class="ok" style="left:${WOKW[0] / 1.15 * 100}%;width:${(WOKW[1] - WOKW[0]) / 1.15 * 100}%"></div><div class="needle" id="wokNeedle" style="left:0"></div></div><span class="lbl">${tr('웍 — 꾹 눌렀다 초록에서 떼기')}</span>`;
       el.onpointerdown = e => { e.preventDefault(); wokStart(); };
       const anim = document.createElement('div'); anim.id = 'wokAnim';
       anim.innerHTML = '<canvas width="298" height="253" style="width:100%;height:100%"></canvas>';
@@ -786,9 +827,9 @@ function newDay() {
   tutHide();
   buildBack(); renderSlots(); renderTray(); setHand(null); setView(false); renderDecor();
   const lv = dayCfg();
-  $('misoJar').classList.toggle('locked', !lv.menu.some(r => RAMEN[r].miso)); $('misoJar').querySelector('.lbl').textContent = lv.menu.includes('miso') ? '미소 (육수 전에)' : '미소';
+  $('misoJar').classList.toggle('locked', !lv.menu.some(r => RAMEN[r].miso)); $('misoJar').querySelector('.lbl').textContent = lv.menu.includes('miso') ? tr('미소 (육수 전에)') : tr('미소');
   markFresh(lv, G.day > 1 ? DAYS[Math.min(G.day - 1, DAYS.length) - 1] : null);
-  document.querySelectorAll('.pot').forEach(p => { const on = lv.menu.some(r => brothOf(r) === p.dataset.k); p.classList.toggle('locked', !on); p.querySelector('.t').textContent = p.dataset.k === 'shoyu' ? '쇼유 육수' : '돈코츠 육수'; });
+  document.querySelectorAll('.pot').forEach(p => { const on = lv.menu.some(r => brothOf(r) === p.dataset.k); p.classList.toggle('locked', !on); p.querySelector('.t').textContent = p.dataset.k === 'shoyu' ? tr('쇼유 육수') : tr('돈코츠 육수'); });
 }
 
 // 오늘 처음 열린 자리 표시 (어제 설정과 비교) — 한 번 누르면 쪽지가 사라짐
@@ -796,11 +837,11 @@ function markFresh(lv, prev) {
   document.querySelectorAll('.fresh').forEach(el => el.classList.remove('fresh'));
   if (!prev || prev === lv) return;
   const had = f => prev.menu.some(f), has = f => lv.menu.some(f), list = [];
-  for (const k of lv.tops) if (!prev.tops.includes(k)) list.push([document.querySelector(`#tray .bin[data-k="${k}"]`), '새 토핑!']);
-  for (const p of document.querySelectorAll('.pot')) if (has(r => brothOf(r) === p.dataset.k) && !had(r => brothOf(r) === p.dataset.k)) list.push([p, '새 육수!']);
-  if (has(r => RAMEN[r].miso) && !had(r => RAMEN[r].miso)) list.push([$('misoJar'), '새로 생겼어요!']);
-  if (has(r => RAMEN[r].rinse) && !had(r => RAMEN[r].rinse)) list.push([document.querySelector('#backSpots .station.open:not(#wokSpot)'), '새로 생겼어요!']);
-  if (has(r => RAMEN[r].wok) && !had(r => RAMEN[r].wok)) list.push([$('wokSpot'), '새로 생겼어요!']);
+  for (const k of lv.tops) if (!prev.tops.includes(k)) list.push([document.querySelector(`#tray .bin[data-k="${k}"]`), tr('새 토핑!')]);
+  for (const p of document.querySelectorAll('.pot')) if (has(r => brothOf(r) === p.dataset.k) && !had(r => brothOf(r) === p.dataset.k)) list.push([p, tr('새 육수!')]);
+  if (has(r => RAMEN[r].miso) && !had(r => RAMEN[r].miso)) list.push([$('misoJar'), tr('새로 생겼어요!')]);
+  if (has(r => RAMEN[r].rinse) && !had(r => RAMEN[r].rinse)) list.push([document.querySelector('#backSpots .station.open:not(#wokSpot)'), tr('새로 생겼어요!')]);
+  if (has(r => RAMEN[r].wok) && !had(r => RAMEN[r].wok)) list.push([$('wokSpot'), tr('새로 생겼어요!')]);
   for (const [el, txt] of list) if (el) { el.dataset.new = txt; el.classList.add('fresh'); el.addEventListener('pointerdown', () => el.classList.remove('fresh'), { once: true }); }
 }
 
@@ -817,7 +858,7 @@ function renderDecor() {
   for (const [v, host, after] of [['F', '#vFront', '#vFront .bg'], ['B', '#vBack', '#vBack .kitchen']]) {
     let box = document.querySelector(`${host} .decor`);
     if (!box) { box = document.createElement('div'); box.className = 'decor'; document.querySelector(after).after(box); }
-    box.innerHTML = DECOR.filter(d => d.v === v && UP[d.id]).map(d => `<img src="img/icons2d/${d.img}.png" alt="" title="${SHOP.find(x => x.id === d.id)?.name ?? ''}" style="${d.css}" class="${d.id}">`).join('');
+    box.innerHTML = (v === 'F' && LB.photo ? '<div class="photo" title="' + tr('할아버지 사진') + '"><img src="img/chars2d/gp_master.png" alt=""></div>' : '') + DECOR.filter(d => d.v === v && UP[d.id]).map(d => `<img src="img/icons2d/${d.img}.png" alt="" title="${SHOP.find(x => x.id === d.id)?.name ?? ''}" style="${d.css}" class="${d.id}">`).join('');
   }
 }
 
@@ -829,7 +870,7 @@ function setHand(h) {
   im.classList.toggle('hidden', !h); tx.classList.toggle('hidden', !h);
   if (!h) return;
   im.src = `img/icons/${HAND_ICON[h.type]}.png`;
-  tx.innerHTML = '손: ' + ({ noodles: () => `삶은 면 — ${FIRM_ALL[firmOf(h.t)]}${h.rinsed ? ' <img class="ei" src="img/icons2d/drop.png" alt="">헹굼' : ''}`, broth: () => `${RAMEN[h.ramen].name} 육수 (국자)`, wok: () => `웍 야채 + 버터 — ${{ raw: '덜 볶임', good: '알맞게 볶임', burnt: '탐' }[h.q]}`, chashu: () => `챠슈 — ${{ raw: '덜 구워짐', good: '알맞게 구워짐', burnt: '탐' }[h.q]}`, bowl: () => '라멘 그릇 → 손님을 눌러서 내기' })[h.type]();
+  tx.innerHTML = tr('손: ') + ({ noodles: () => `${tr('삶은 면 — {0}{1}', { 0: FIRM_ALL[firmOf(h.t)], 1: h.rinsed ? tr(' <img class="ei" src="img/icons2d/drop.png" alt="">헹굼') : '' })}`, broth: () => `${tr('{0} 육수 (국자)', { 0: RAMEN[h.ramen].name })}`, wok: () => `${tr('웍 야채 + 버터 — {0}', { 0: { raw: tr('덜 볶임'), good: tr('알맞게 볶임'), burnt: tr('탐') }[h.q] })}`, chashu: () => `${tr('챠슈 — {0}', { 0: { raw: tr('덜 구워짐'), good: tr('알맞게 구워짐'), burnt: tr('탐') }[h.q] })}`, bowl: () => tr('라멘 그릇 → 손님을 눌러서 내기') })[h.type]();
   document.querySelectorAll('.seatHit').forEach((el, i) => el.classList.toggle('serveable', h.type === 'bowl' && G.seats[i]?.state === 'waiting' || h.type === 'noodles' && G.seats[i]?.state === 'kaedama'));
 }
 addEventListener('pointermove', e => { const r = wrap.getBoundingClientRect(); const h = $('hand'); h.style.left = (e.clientX - r.left) / SCALE + 'px'; h.style.top = (e.clientY - r.top) / SCALE + 'px'; });
@@ -838,15 +879,15 @@ function dropHand() {
   const h = G.hand;
   if (!h) { // 빈손: 선택한 그릇(잘못 만든 것)을 버리기 — 실수 방지로 두 번 눌러야 함
     const b = activeBowl();
-    if (!b) return toast('버릴 그릇을 먼저 골라요 (그릇을 누르거나 Q W E)', 'warn');
-    if (performance.now() - trashArm > 2500) { trashArm = performance.now(); return toast(`한 번 더 누르면 그릇 ${G.active + 1}을 버려요`, 'warn'); }
+    if (!b) return toast(tr('버릴 그릇을 먼저 골라요 (그릇을 누르거나 Q W E)'), 'warn');
+    if (performance.now() - trashArm > 2500) { trashArm = performance.now(); return toast(`${tr('한 번 더 누르면 그릇 {0}을 버려요', { 0: G.active + 1 })}`, 'warn'); }
     trashArm = 0; G.bowls[G.active] = null; G.active = null; G.lastAdd = null;
-    if (b.broth || b.noodles != null) { G.cost += 300; toast('그릇을 버렸어요 (재료비 −¥300)', 'warn'); } else toast('빈 그릇을 치웠어요');
+    if (b.broth || b.noodles != null) { G.cost += 300; toast(tr('그릇을 버렸어요 (재료비 −¥300)'), 'warn'); } else toast(tr('빈 그릇을 치웠어요'));
     renderSlots(); Sound.trash(); return;
   }
-  if (h.type === 'bowl') { G.cost += 300; toast('들고 있던 그릇을 버렸어요 (재료비 −¥300)', 'warn'); }
-  else if (h.type === 'noodles') toast('면을 버렸어요', 'warn');
-  else if (h.type === 'chashu') toast('챠슈를 버렸어요', 'warn');
+  if (h.type === 'bowl') { G.cost += 300; toast(tr('들고 있던 그릇을 버렸어요 (재료비 −¥300)'), 'warn'); }
+  else if (h.type === 'noodles') toast(tr('면을 버렸어요'), 'warn');
+  else if (h.type === 'chashu') toast(tr('챠슈를 버렸어요'), 'warn');
   setHand(null); Sound.trash();
   document.querySelectorAll('.seatHit').forEach(el => el.classList.remove('serveable'));
 }
@@ -855,12 +896,12 @@ function noteAdd(b, type, key) { G.lastAdd = type === 'broth' || type === 'noodl
 function undoBowl() {
   const e = G.lastAdd, b = e?.b;
   const still = e && G.bowls.includes(b) && ({ top: () => b.top.has(e.key), chashu: () => b.chashu.length > 0, miso: () => b.miso && !b.broth, wok: () => !!b.wok })[e.type]();
-  if (!still) return toast('되돌리기는 방금 넣은 토핑·챠슈·미소 하나만 돼요 (육수·면은 그릇 버리기)', 'warn');
+  if (!still) return toast(tr('되돌리기는 방금 넣은 토핑·챠슈·미소 하나만 돼요 (육수·면은 그릇 버리기)'), 'warn');
   G.lastAdd = null;
-  if (e.type === 'top') { b.top.delete(e.key); toast(`${josa(TOPPINGS[e.key], '을', '를')} 뺐어요`); }
-  if (e.type === 'chashu') { b.chashu.pop(); toast('챠슈를 뺐어요'); }
-  if (e.type === 'miso') { b.miso = false; toast('미소를 뺐어요'); }
-  if (e.type === 'wok') { b.wok = null; toast('웍 야채를 뺐어요'); }
+  if (e.type === 'top') { b.top.delete(e.key); toast(`${tr('{0} 뺐어요', { 0: josa(TOPPINGS[e.key], tr('을'), tr('를')) })}`); }
+  if (e.type === 'chashu') { b.chashu.pop(); toast(tr('챠슈를 뺐어요')); }
+  if (e.type === 'miso') { b.miso = false; toast(tr('미소를 뺐어요')); }
+  if (e.type === 'wok') { b.wok = null; toast(tr('웍 야채를 뺐어요')); }
   G.active = G.bowls.indexOf(b); renderSlots(); Sound.trash();
 }
 
@@ -878,7 +919,7 @@ function toppingTarget() { const a = activeBowl(); if (a?.ready()) return a; ret
 function placeBowl() {
   if (G.hand) return;
   const i = G.bowls.indexOf(null);
-  if (i < 0) return toast('그릇 자리가 꽉 찼어요', 'warn');
+  if (i < 0) return toast(tr('그릇 자리가 꽉 찼어요'), 'warn');
   G.bowls[i] = new Bowl(); G.active = i; renderSlots(); Sound.place();
 }
 function clickSlot(i) {
@@ -888,41 +929,41 @@ function clickSlot(i) {
     if (G.active !== i) { G.active = i; renderSlots(); Sound.pick(); return; }
     G.bowls[i] = null; G.active = null; setHand({ type: 'bowl', bowl: b }); renderSlots(); Sound.pick(); return; // 이미 고른 그릇을 한 번 더 누르면 집어 듦
   }
-  if (h.type === 'broth') { if (b.broth) return toast('육수는 이미 들어 있어요 — 잘못 부었으면 그릇 버리기(Esc 두 번)', 'warn'); b.broth = h.ramen; b.temp = 92; Sound.pour(); noteAdd(b, 'broth'); }
-  else if (h.type === 'noodles') { if (!b.broth) return toast('육수를 먼저 부어요', 'warn'); if (b.noodles != null) return toast('면은 이미 들어 있어요', 'warn'); b.noodles = h.t; b.rinsed = !!h.rinsed; Sound.splash(); noteAdd(b, 'noodles'); }
-  else if (h.type === 'wok') { if (!b.ready()) return toast('웍 야채는 육수와 면을 넣은 다음에 올려요', 'warn'); if (b.wok) return toast('이 그릇엔 이미 야채를 올렸어요', 'warn'); b.wok = h.q; noteAdd(b, 'wok'); }
-  else if (h.type === 'chashu') { if (!b.ready()) return toast('챠슈는 육수와 면을 넣은 다음에 올려요', 'warn'); if (b.chashu.length >= 3) return toast('챠슈는 3장까지만', 'warn'); b.chashu.push(h.q); noteAdd(b, 'chashu'); }
+  if (h.type === 'broth') { if (b.broth) return toast(tr('육수는 이미 들어 있어요 — 잘못 부었으면 그릇 버리기(Esc 두 번)'), 'warn'); b.broth = h.ramen; b.temp = 92; Sound.pour(); noteAdd(b, 'broth'); }
+  else if (h.type === 'noodles') { if (!b.broth) return toast(tr('육수를 먼저 부어요'), 'warn'); if (b.noodles != null) return toast(tr('면은 이미 들어 있어요'), 'warn'); b.noodles = h.t; b.rinsed = !!h.rinsed; Sound.splash(); noteAdd(b, 'noodles'); }
+  else if (h.type === 'wok') { if (!b.ready()) return toast(tr('웍 야채는 육수와 면을 넣은 다음에 올려요'), 'warn'); if (b.wok) return toast(tr('이 그릇엔 이미 야채를 올렸어요'), 'warn'); b.wok = h.q; noteAdd(b, 'wok'); }
+  else if (h.type === 'chashu') { if (!b.ready()) return toast(tr('챠슈는 육수와 면을 넣은 다음에 올려요'), 'warn'); if (b.chashu.length >= 3) return toast(tr('챠슈는 3장까지만'), 'warn'); b.chashu.push(h.q); noteAdd(b, 'chashu'); }
   else return;
   setHand(null); G.active = i; renderSlots(); Sound.place();
 }
 function addTopping(k) {
   if (G.hand?.type === 'bowl' && G.hand.bowl.ready()) putBackHeldBowl(); // 들고 있던 그릇은 내려놓고 바로 올림
   const b = toppingTarget();
-  if (!b) return toast('토핑은 육수와 면을 넣은 그릇에 올려요', 'warn');
-  if (b.top.has(k)) { b.top.delete(k); toast(`${josa(TOPPINGS[k], '을', '를')} 뺐어요`); if (G.lastAdd?.key === k) G.lastAdd = null; } else { b.top.add(k); Sound.place(); noteAdd(b, 'top', k); }
+  if (!b) return toast(tr('토핑은 육수와 면을 넣은 그릇에 올려요'), 'warn');
+  if (b.top.has(k)) { b.top.delete(k); toast(`${tr('{0} 뺐어요', { 0: josa(TOPPINGS[k], tr('을'), tr('를')) })}`); if (G.lastAdd?.key === k) G.lastAdd = null; } else { b.top.add(k); Sound.place(); noteAdd(b, 'top', k); }
   G.active = G.bowls.indexOf(b); renderSlots();
 }
 function addMiso() {
   const a = activeBowl(), b = a && !a.broth && !a.miso ? a : G.bowls.find(x => x && !x.broth && !x.miso);
-  if (!b) return toast(a?.miso ? '미소는 이미 넣었어요' : '미소는 육수를 붓기 전에 넣어요 — 빈 그릇을 먼저 놓으세요', 'warn');
+  if (!b) return toast(a?.miso ? tr('미소는 이미 넣었어요') : tr('미소는 육수를 붓기 전에 넣어요 — 빈 그릇을 먼저 놓으세요'), 'warn');
   b.miso = true; noteAdd(b, 'miso'); G.active = G.bowls.indexOf(b); renderSlots(); Sound.place();
 }
 function rinseNoodles() { // 츠케멘: 삶은 면을 찬물에 헹굼 (헹군 면을 돈코츠 육수에 담으면 츠케멘)
   const h = G.hand;
-  if (h?.type !== 'noodles') return toast('삶은 면을 들고 싱크를 누르면 찬물에 헹궈요 (츠케멘용)', 'warn');
-  if (h.rinsed) return toast('이미 헹궜어요', 'warn');
+  if (h?.type !== 'noodles') return toast(tr('삶은 면을 들고 싱크를 누르면 찬물에 헹궈요 (츠케멘용)'), 'warn');
+  if (h.rinsed) return toast(tr('이미 헹궜어요'), 'warn');
   h.rinsed = true; setHand(h); Sound.splash(); setTimeout(() => Sound.pour(), 150);
-  const fx = document.createElement('div'); fx.className = 'rinseFx'; fx.innerHTML = '<img class="ei" src="img/icons2d/drop.png" alt=""> 찬물에 헹궜어요!'; $('backSpots').appendChild(fx); setTimeout(() => fx.remove(), 1200);
-  if (!G.seats.some(c => c?.state === 'waiting' && c.order.ramen === 'tsukemen')) toast('지금은 츠케멘 주문이 없어요 — 헹군 면은 츠케멘에만 써요', 'warn');
+  const fx = document.createElement('div'); fx.className = 'rinseFx'; fx.innerHTML = tr('<img class="ei" src="img/icons2d/drop.png" alt=""> 찬물에 헹궜어요!'); $('backSpots').appendChild(fx); setTimeout(() => fx.remove(), 1200);
+  if (!G.seats.some(c => c?.state === 'waiting' && c.order.ramen === 'tsukemen')) toast(tr('지금은 츠케멘 주문이 없어요 — 헹군 면은 츠케멘에만 써요'), 'warn');
 }
 function clickBasket(i) {
   const bk = G.baskets[i];
-  if (G.hand) return toast('손에 든 걸 먼저 내려놓아요', 'warn');
+  if (G.hand) return toast(tr('손에 든 걸 먼저 내려놓아요'), 'warn');
   if (!bk.cooking) { bk.cooking = true; bk.t = 0; bk.last = null; Sound.splash(); return; }
   bk.cooking = false; setHand({ type: 'noodles', t: bk.t }); Sound.splash();
 }
 function clickBroth(k) {
-  if (G.hand) return toast('손에 든 걸 먼저 내려놓아요', 'warn');
+  if (G.hand) return toast(tr('손에 든 걸 먼저 내려놓아요'), 'warn');
   setHand({ type: 'broth', ramen: k }); Sound.pour();
 }
 // 웍 볶는 영상(힉스필드 Seedance → 45장 묶음): 배경 그림의 웍 자리에 그대로 겹쳐 재생, 가장자리는 흐리게
@@ -945,7 +986,7 @@ function startWokAnim(cv) {
 }
 function wokStart() {
   if (!G?.running || G.wok.on) return;
-  if (G.hand) return toast('손에 든 걸 먼저 내려놓아요', 'warn');
+  if (G.hand) return toast(tr('손에 든 걸 먼저 내려놓아요'), 'warn');
   G.wok.on = true; G.wok.t = 0; Sound.setSizzle(true); $('wokSpot')?.classList.add('on'); $('wokAnim')?.classList.add('on');
 }
 function wokEnd() {
@@ -954,7 +995,7 @@ function wokEnd() {
   const q = t < WOKW[0] ? 'raw' : t <= WOKW[1] ? 'good' : 'burnt';
   if (UP.wok && q === 'good' && (t < 0.5 || t > 0.72)) G.fx.wok++;
   setHand({ type: 'wok', q }); // 볶은 야채를 들고 앞으로 가서 그릇을 누르면 올라감 (버터 한 조각 같이)
-  if (q === 'good') { Sound.pick(); toast('<img class="ei" src="img/icons2d/wok.png" alt=""> 알맞게 볶았어요! 그릇에 올려요'); } else { Sound.normal(); toast(q === 'raw' ? '야채가 덜 볶였어요' : '야채가 탔어요', 'warn'); }
+  if (q === 'good') { Sound.pick(); toast(tr('<img class="ei" src="img/icons2d/wok.png" alt=""> 알맞게 볶았어요! 그릇에 올려요')); } else { Sound.normal(); toast(q === 'raw' ? tr('야채가 덜 볶였어요') : tr('야채가 탔어요'), 'warn'); }
 }
 function grillStart() { if (G?.running && G.hand?.type === 'bowl') putBackHeldBowl(); if (G?.running && !G.hand && !G.grill.on) { G.grill.on = true; G.grill.t = 0; Sound.setSizzle(true); } }
 function grillEnd() {
@@ -964,17 +1005,17 @@ function grillEnd() {
   if (UP.grill && q === 'good' && (t < 0.5 || t > 0.72)) G.fx.grill++;
   const b = toppingTarget();
   if (b && b.chashu.length < 3) { b.chashu.push(q); noteAdd(b, 'chashu'); renderSlots(); } else setHand({ type: 'chashu', q });
-  if (q === 'good') Sound.pick(); else { Sound.normal(); toast(q === 'raw' ? '챠슈가 덜 구워졌어요' : '챠슈가 탔어요', 'warn'); }
+  if (q === 'good') Sound.pick(); else { Sound.normal(); toast(q === 'raw' ? tr('챠슈가 덜 구워졌어요') : tr('챠슈가 탔어요'), 'warn'); }
 }
 function clickSeat(i) {
   const c = G.seats[i], h = G.hand;
   if (!c) return;
   if (c.state === 'kaedama') {
     if (h?.type === 'noodles') return serveKae(c, h);
-    return toast(h?.type === 'bowl' ? '카에다마는 그릇 없이 면만 건네요 — 면을 건져 들고 눌러요' : `뒤 주방에서 면을 삶아 건진 뒤(${FIRM[c.kae.firm]}) 이 손님을 눌러요`, 'warn');
+    return toast(h?.type === 'bowl' ? tr('카에다마는 그릇 없이 면만 건네요 — 면을 건져 들고 눌러요') : `${tr('뒤 주방에서 면을 삶아 건진 뒤({0}) 이 손님을 눌러요', { 0: FIRM[c.kae.firm] })}`, 'warn');
   }
-  if (h?.type !== 'bowl') { if (c.state === 'waiting') say(c, `${RAMEN[c.order.ramen].name}, 면 ${FIRM[c.order.firm]}로 부탁해요`); return; }
-  if (c.state !== 'waiting') return toast('이 손님은 이미 받았어요', 'warn');
+  if (h?.type !== 'bowl') { if (c.state === 'waiting') say(c, `${tr('{0}, 면 {1} 부탁해요', { 0: RAMEN[c.order.ramen].name, 1: josaRo(FIRM[c.order.firm]) })}`); return; }
+  if (c.state !== 'waiting') return toast(tr('이 손님은 이미 받았어요'), 'warn');
   serve(c, h.bowl); setHand(null);
   document.querySelectorAll('.seatHit').forEach(el => el.classList.remove('serveable'));
 }
@@ -983,9 +1024,9 @@ function serveKae(c, h) { // 카에다마 건네기: 면 굳기만 봄
   const f = firmOf(h.t), ok = firmPenalty(c.kae.firm, f) === 0;
   setHand(null); seatsEl[c.seat].tk.classList.add('hidden');
   G.money += 150; G.earned += 150; G.cost += 40; G.kae = (G.kae ?? 0) + 1;
-  toast(`+¥150 카에다마${ok ? '' : ` (${FIRM_ALL[f]}…)`}`, 'good');
-  if (ok) { say(c, '<img class="ei" src="img/icons2d/yum.png" alt=""> 우마카~! (맛있다!)', 'happy'); Sound.happy(); Sound.line(vk('umai'), 'うまい！', c.voice); }
-  else { say(c, `<img class="ei" src="img/icons2d/neutral.png" alt=""> ${FIRM[c.kae.firm]} 부탁했는데 ${FIRM_ALL[f]}…`); Sound.normal(); G.issues[`카에다마 면이 ${FIRM_ALL[f]}`] = (G.issues[`카에다마 면이 ${FIRM_ALL[f]}`] ?? 0) + 1; }
+  toast(`${tr('+¥150 카에다마{0}', { 0: ok ? '' : ` (${FIRM_ALL[f]}…)` })}`, 'good');
+  if (ok) { say(c, tr('<img class="ei" src="img/icons2d/yum.png" alt=""> 우마카~! (맛있다!)'), 'happy'); Sound.happy(); Sound.line(vk('umai'), 'うまい！', c.voice); }
+  else { say(c, `<img class="ei" src="img/icons2d/neutral.png" alt=""> ${tr('{0} 부탁했는데 {1}…', { 0: FIRM[c.kae.firm], 1: FIRM_ALL[f] })}`); Sound.normal(); G.issues[`${tr('카에다마 면이 {0}', { 0: FIRM_ALL[f] })}`] = (G.issues[`${tr('카에다마 면이 {0}', { 0: FIRM_ALL[f] })}`] ?? 0) + 1; }
   c.state = 'eating'; c.eatT = rand(6, 9); c.kaeN = (c.kaeN ?? 0) + 1;
   if (ok && c.kaeN === 1 && Math.random() < 0.3) c.kaeAt = c.eatT * 0.5; // 니카에다마(두 번째)
   dex2Kae();
@@ -1028,17 +1069,44 @@ function spawnCustomer() {
   const hurry = !!dayCfg().hurry && Math.random() < 0.3, pat = CFG.patience * (hurry ? 0.6 : 1) * (G.day === 1 && !HAKATA ? 1.4 : 1); // 하카타 급한 손님(번개 표시): 빨리 지치지만 빨리 만족시키면 보너스
   const c = { id: G.nextId++, seat, kind, v: look.v ?? null, still: look.still ?? null, name: look.P?.name, state: 'arrive', t: 0, alpha: 0, order: makeOrder(), patience: pat, max: pat, hurry, voice: customerVoice(kind, look.P), frame: 0, clipT: 0, clip: null, prev: null, shake: 0 };
   if (G.tut && G.tut.cid == null) { G.tut.cid = c.id; c.order = { ramen: 'tonkotsu', firm: 'katame', chashu: 1, top: new Set(RAMEN.tonkotsu.base), wok: false }; } // 안내용 첫 주문: 돈코츠 · 카타메 · 챠슈 1장 · 기본 토핑
+  const RG = regOf(c), lvNow = RG ? regLevel(regRec(c).n) : 0;
+  if (RG && lvNow >= 2 && !G.tut && dayCfg().menu.includes(RG.usual[0]) && Math.random() < 0.5) { // 「늘 먹던 걸로」
+    const [ramen, firm] = RG.usual, on = dayCfg().tops;
+    c.order = { ramen, firm, chashu: 1, top: new Set(RAMEN[ramen].base.filter(k => on.includes(k))), wok: !!RAMEN[ramen].wok }; c.usual = true;
+  }
   G.seats[seat] = c;
   Sound.door(); Sound.line('irasshaimase', 'いらっしゃいませ！', SHOP_VOICE);
   return true;
 }
-function say(c, text, mood = '') {
+// ================= 골목 단골 (도쿄) — 3 · 7 · 15번 오면 단계가 오르고 사연을 한 줄씩 들려줌 =================
+const REG_STEPS = [3, 7, 15];
+const REG_LV = () => [tr('단골'), tr('오랜 단골'), tr('가족 같은 단골')];
+const REGULARS = {
+  salaryman: { name: () => tr('다나카 씨'), usual: ['tonkotsu', 'katame'], story: () => [tr('다나카예요. 회사가 바로 저 모퉁이라서요. 할아버님 계실 때부터 점심은 여기였어요.'), tr('요즘 회사 일이 힘들어서… 그래도 여기 국물 마시면 오후를 버틸 수 있어요.'), tr('저 승진했어요! 제일 먼저 사장님께 말하고 싶었어요.')] },
+  grandma: { name: () => tr('요시에 할머니'), usual: ['shoyu', 'yawa'], story: () => [tr('어머, 네가 그 양반 손자구나? 눈매가 꼭 닮았네.'), tr('네 할아버지가 처음 가게 열던 날, 내가 첫 손님이었단다.'), tr('국물에서 그 사람 맛이 나네. 이제 이 골목 라멘집은 네 거야.')] },
+  student: { name: () => tr('하루토'), usual: ['miso', 'futsu'], story: () => [tr('하루토예요. 학원 끝나고 오는 거라 늘 배고파요!'), tr('시험 망쳤어요… 그래도 여기 오면 기분이 좀 나아져요.'), tr('합격했어요!! 사장님 라멘 덕분이에요. 대학 가도 꼭 올게요!')] },
+  woman: { name: () => tr('미사키 씨'), usual: ['shoyu', 'katame'], story: () => [tr('건너편 꽃집 미사키예요. 가게 앞에 꽃 한 송이 놓아 드려도 될까요?'), tr('할아버님이 가게 앞 화분에 늘 물을 주셨어요. 이제 사장님 차례예요.'), tr('저 꽃집 2호점 내요! 우리 둘 다 할아버님 같은 가게가 되면 좋겠어요.')] },
+  man: { name: () => tr('켄타'), usual: ['tsukemen', 'katame'], story: () => [tr('택배 일 하는 켄타예요. 이 골목 배달 끝나면 꼭 들러요.'), tr('할아버님이 저한테도 면 삶는 법을 가르쳐 주셨어요. 소식 들으면 알려 주세요.'), tr('저도 언젠가 제 가게 낼 거예요. 그때 사장님이 첫 손님 해 주세요!')] },
+  grandpa: { name: () => tr('도쿠 할아버지'), usual: ['tonkotsu', 'yawa'], story: () => [tr('내가 네 할아버지랑 장기 두던 도쿠다. 그 양반은 요즘 어디 있다고?'), tr('전국 여행이라니, 부럽구먼. 나는 이 라멘 한 그릇이면 충분해.'), tr('네 국물이 그 양반 국물을 따라잡았어. 편지 쓰거든 내가 그러더라고 전해라.')] },
+};
+const regOf = c => !HAKATA && !c.still && REGULARS[c.kind] ? REGULARS[c.kind] : null;
+const regLevel = n => REG_STEPS.filter(x => n >= x).length; // 0 = 아직, 1~3
+const regRec = c => DEX2.cust[c.kind] ?? { n: 0 };
+function regArrive(c) { // 단골이 올 때: 아직 못 들은 사연 한 줄 (단계마다 하나) — 들려줬으면 true
+  const RG = regOf(c); if (!RG) return false;
+  const R = regRec(c), lv = regLevel(R.n), told = R.told ?? 0;
+  if (told >= lv) { if (c.usual) { say(c, `<img class="ei" src="img/icons2d/order.png" alt=""> ${tr('늘 먹던 걸로요! ({0} · 면 {1})', { 0: RAMEN[c.order.ramen].name, 1: FIRM[c.order.firm] })}`); Sound.ding(); return true; } return false; }
+  R.told = told + 1; DEX2.cust[c.kind] = R; dex2Save();
+  say(c, `<b class="rname">${RG.name()} · ${REG_LV()[told]}</b><br>「${RG.story()[told]}」<br><small>${tr('{0} 라멘, 면 {1}요!', { 0: RAMEN[c.order.ramen].name, 1: josaRo(FIRM[c.order.firm]) })}</small>`, 'reg', 7000);
+  Sound.ding(); Sound.happy?.(); return true;
+}
+function say(c, text, mood = '', ms = 3600) {
   const S = seatsEl[c.seat];
   S.bubble?.remove();
   const el = document.createElement('div'); el.className = 'bubble ' + mood; el.innerHTML = text;
   el.style.left = (SEAT_X[c.seat] - 40) + 'px'; el.style.top = '76px';
   $('custLayer').appendChild(el); S.bubble = el;
-  clearTimeout(el._t); el._t = setTimeout(() => { el.remove(); if (S.bubble === el) S.bubble = null; }, 3600);
+  clearTimeout(el._t); el._t = setTimeout(() => { el.remove(); if (S.bubble === el) S.bubble = null; }, ms);
 }
 function ticketHtml(c) { // 주문표: 토핑은 그림 + 이름 (추가는 +초록, 뺀 건 줄 그음)
   const o = c.order, on = dayCfg().tops, base = RAMEN[o.ramen].base.filter(k => on.includes(k));
@@ -1046,27 +1114,28 @@ function ticketHtml(c) { // 주문표: 토핑은 그림 + 이름 (추가는 +초
   const want = on.filter(k => o.top.has(k)).map(k => base.includes(k) ? chip(k, '') : chip(k, 'add', '+'));
   const del = base.filter(k => !o.top.has(k)).map(k => chip(k, 'del'));
   const r = c.patience / c.max, col = r > 0.45 ? '#4caf50' : r > 0.15 ? '#e0b030' : '#d0402a';
-  if (c.state === 'kaedama') return `<b><img class="ei" src="img/icons2d/noodles.png" alt=""> 카에다마</b> · <span class="firm">면 ${FIRM[c.kae.firm]}</span> · 면만 추가<div class="tops"><span class="tp">삶은 면을 들고 이 손님을 눌러요</span></div><div class="bar"><i style="width:${Math.max(0, c.kpat / c.kmax) * 100}%;background:${c.kpat / c.kmax > 0.3 ? '#e0b030' : '#d0402a'}"></i></div>`;
-  return `${c.hurry ? '<span class="hurry"><img class="ei" src="img/icons2d/bolt.png" alt=""> 급해요</span>' : ''}<b>${RAMEN[o.ramen].name}</b>${RAMEN[o.ramen].rinse ? ' <span style="color:#2a6ea8"><img class="ei" src="img/icons2d/drop.png" alt="">헹굼</span>' : ''}${RAMEN[o.ramen].wok ? ' <span style="color:#c0602a"><img class="ei" src="img/icons2d/wok.png" alt="">웍+버터</span>' : ''} · <span class="firm">면 ${FIRM[o.firm]}</span> · ${o.chashu > 1 ? '<span class="add">챠슈 2장</span>' : '챠슈 1장'}<div class="tops">${want.join('') || '<span class="tp">토핑 없음</span>'}${del.length ? del.join('') : ''}</div><div class="bar"><i style="width:${Math.max(0, r * 100)}%;background:${col}"></i></div>`;
+  if (c.state === 'kaedama') return `<b><img class="ei" src="img/icons2d/noodles.png" alt=""> ${tr('카에다마</b> ·')} <span class="firm">${tr('면 {0}', { 0: FIRM[c.kae.firm] })}</span> ${tr('· 면만 추가')}<div class="tops"><span class="tp">${tr('삶은 면을 들고 이 손님을 눌러요')}</span></div><div class="bar"><i style="width:${Math.max(0, c.kpat / c.kmax) * 100}%;background:${c.kpat / c.kmax > 0.3 ? '#e0b030' : '#d0402a'}"></i></div>`;
+  const regLvNow = regOf(c) ? regLevel(regRec(c).n) : 0;
+  return `${regLvNow || c.usual ? `<div class="tktags">${regLvNow ? `<span class="regtag">${regOf(c).name()} · ${REG_LV()[regLvNow - 1]}</span>` : ''}${c.usual ? `<span class="usual">${tr('늘 먹던 걸로')}</span>` : ''}</div>` : ''}${c.hurry ? tr('<span class="hurry"><img class="ei" src="img/icons2d/bolt.png" alt=""> 급해요</span>') : ''}<b>${RAMEN[o.ramen].name}</b>${RAMEN[o.ramen].rinse ? tr(' <span style="color:#2a6ea8"><img class="ei" src="img/icons2d/drop.png" alt="">헹굼</span>') : ''}${RAMEN[o.ramen].wok ? tr(' <span style="color:#c0602a"><img class="ei" src="img/icons2d/wok.png" alt="">웍+버터</span>') : ''} · <span class="firm">${tr('면 {0}', { 0: FIRM[o.firm] })}</span> · ${o.chashu > 1 ? tr('<span class="add">챠슈 2장</span>') : tr('챠슈 1장')}<div class="tops">${want.join('') || tr('<span class="tp">토핑 없음</span>')}${del.length ? del.join('') : ''}</div><div class="bar"><i style="width:${Math.max(0, r * 100)}%;background:${col}"></i></div>`;
 }
 function evaluate(c, b) {
   const issues = []; let m = 0;
-  if (!b.broth) { issues.push('육수가 없어요!'); m += 3; }
-  else if (b.kind() !== c.order.ramen) { issues.push(`${RAMEN[c.order.ramen].name} 시켰는데 ${josa(RAMEN[b.kind()].name, '이에요', '예요')}!`); m += 3; }
-  if (b.noodles == null) { issues.push('면이 없어요!'); m += 3; }
-  else { const f = firmOf(b.noodles), d = firmPenalty(c.order.firm, f); if (d) { issues.push(`${FIRM[c.order.firm]} 주문인데 면이 ${FIRM_ALL[f]}`); m += d; } }
-  if (b.chashu.length !== c.order.chashu) { issues.push(`챠슈 ${c.order.chashu}장 주문인데 ${b.chashu.length}장`); m += 1; }
-  if (c.order.wok && !b.wok) { issues.push('볶은 야채가 빠졌어요'); m += 1; }
-  else if (c.order.wok && b.wok !== 'good') { issues.push(b.wok === 'raw' ? '야채가 덜 볶였어요' : '야채가 탔어요'); m += 1; }
-  else if (!c.order.wok && b.wok) { issues.push('이 라멘엔 볶은 야채를 안 올려요'); m += 1; }
-  if (b.chashu.some(q => q !== 'good')) { issues.push(b.chashu.includes('burnt') ? '챠슈가 탔어요' : '챠슈가 덜 구워졌어요'); m += 1; }
+  if (!b.broth) { issues.push(tr('육수가 없어요!')); m += 3; }
+  else if (b.kind() !== c.order.ramen) { issues.push(`${tr('{0} 시켰는데 {1}!', { 0: RAMEN[c.order.ramen].name, 1: josa(RAMEN[b.kind()].name, tr('이에요'), tr('예요')) })}`); m += 3; }
+  if (b.noodles == null) { issues.push(tr('면이 없어요!')); m += 3; }
+  else { const f = firmOf(b.noodles), d = firmPenalty(c.order.firm, f); if (d) { issues.push(`${tr('{0} 주문인데 면이 {1}', { 0: FIRM[c.order.firm], 1: FIRM_ALL[f] })}`); m += d; } }
+  if (b.chashu.length !== c.order.chashu) { issues.push(`${tr('챠슈 {0}장 주문인데 {1}장', { 0: c.order.chashu, 1: b.chashu.length })}`); m += 1; }
+  if (c.order.wok && !b.wok) { issues.push(tr('볶은 야채가 빠졌어요')); m += 1; }
+  else if (c.order.wok && b.wok !== 'good') { issues.push(b.wok === 'raw' ? tr('야채가 덜 볶였어요') : tr('야채가 탔어요')); m += 1; }
+  else if (!c.order.wok && b.wok) { issues.push(tr('이 라멘엔 볶은 야채를 안 올려요')); m += 1; }
+  if (b.chashu.some(q => q !== 'good')) { issues.push(b.chashu.includes('burnt') ? tr('챠슈가 탔어요') : tr('챠슈가 덜 구워졌어요')); m += 1; }
   for (const k of Object.keys(TOPPINGS)) {
     const want = c.order.top.has(k), has = b.top.has(k);
-    if (want && !has) { issues.push(`${josa(TOPPINGS[k], '이', '가')} 빠졌어요`); m += 1; }
-    if (!want && has) { issues.push(RAMEN[c.order.ramen].base.includes(k) ? `${TOPPINGS[k]} 빼 달라고 했는데…` : `${josa(TOPPINGS[k], '은', '는')} 안 시켰어요`); m += 1; }
+    if (want && !has) { issues.push(`${tr('{0} 빠졌어요', { 0: josa(TOPPINGS[k], tr('이'), tr('가')) })}`); m += 1; }
+    if (!want && has) { issues.push(RAMEN[c.order.ramen].base.includes(k) ? `${tr('{0} 빼 달라고 했는데…', { 0: TOPPINGS[k] })}` : `${tr('{0} 안 시켰어요', { 0: josa(TOPPINGS[k], tr('은'), tr('는')) })}`); m += 1; }
   }
   const r = c.patience / c.max, timeScore = r > 0.45 ? 3 : r > 0.15 ? 2 : 1;
-  if (timeScore < 3) issues.push(r > 0.15 ? '조금 늦었어요' : '너무 오래 기다렸어요');
+  if (timeScore < 3) issues.push(r > 0.15 ? tr('조금 늦었어요') : tr('너무 오래 기다렸어요'));
   const score = timeScore - m;
   return { res: m >= 3 ? 'angry' : score >= 3 ? 'happy' : score >= 1 ? 'normal' : 'angry', issues };
 }
@@ -1087,7 +1156,7 @@ function serve(c, bowl) {
   G.cost += Math.round(RAMEN[c.order.ramen].price * COST_RATE);
   shopEffect(c, bowl);
   seatsEl[c.seat].tk.classList.add('hidden');
-  if (res === 'happy') { c.comment = pick(['완벽해요! 맛있겠다!', '와, 이거지!', '냄새부터 최고예요!', '국물이 진짜 진하네요!', '또 올게요, 사장님!']); say(c, `<img class="ei" src="img/icons2d/happy.png" alt=""> ${c.comment}`, 'happy'); Sound.happy(); const k = pick(['itadakimasu', 'umai']); Sound.line(vk(k), k === 'umai' ? 'うまい！' : 'いただきます！', c.voice); }
+  if (res === 'happy') { c.comment = pick([tr('완벽해요! 맛있겠다!'), tr('와, 이거지!'), tr('냄새부터 최고예요!'), tr('국물이 진짜 진하네요!'), tr('또 올게요, 사장님!')]); say(c, `<img class="ei" src="img/icons2d/happy.png" alt=""> ${c.comment}`, 'happy'); Sound.happy(); const k = pick(['itadakimasu', 'umai']); Sound.line(vk(k), k === 'umai' ? 'うまい！' : 'いただきます！', c.voice); }
   else if (res === 'normal') { say(c, `<img class="ei" src="img/icons2d/neutral.png" alt=""> ${issues.slice(0, 2).join('<br>')}`); Sound.normal(); }
   else { say(c, `<img class="ei" src="img/icons2d/angry.png" alt=""> ${issues.slice(0, 2).join('<br>')}`, 'angry'); Sound.angry(); c.shake = 0.6; }
 }
@@ -1097,10 +1166,11 @@ function leave(c, res) {
   G.log.push({ name: custName(c), ramen: c.order.ramen, res: c.result, comment: c.comment });
   if (c.result !== 'angry') {
     const fast = c.hurry && c.result === 'happy' ? 150 : 0;
-    const pay = RAMEN[c.order.ramen].price + PRICE_PLUS + (c.result === 'happy' ? CFG.tip : 0) + fast;
-    G.fx.price += PRICE_PLUS; if (c.result === 'happy') G.fx.tip += CFG.tip - BASE.tip;
+    const usualBonus = c.usual && c.result === 'happy' ? 300 : 0; // 단골 「늘 먹던 걸로」를 제대로
+    const pay = RAMEN[c.order.ramen].price + PRICE_PLUS + LB.price + (c.result === 'happy' ? CFG.tip : 0) + fast + usualBonus;
+    G.fx.price += PRICE_PLUS; if (c.result === 'happy') G.fx.tip += CFG.tip - BASE.tip - LB.tip;
     G.money += pay; G.earned += pay;
-    toast(`+¥${pay.toLocaleString()}${fast ? ' (<img class="ei" src="img/icons2d/bolt.png" alt=""> 빠름 보너스 포함)' : c.result === 'happy' ? ' (팁 포함)' : ''}`, 'good');
+    toast(`+¥${pay.toLocaleString()}${usualBonus ? tr(' (늘 먹던 그 맛! 단골 팁 포함)') : fast ? tr(' (<img class="ei" src="img/icons2d/bolt.png" alt=""> 빠름 보너스 포함)') : c.result === 'happy' ? tr(' (팁 포함)') : ''}`, 'good');
     Sound.line(vk('gochisousama'), 'ごちそうさまでした！', c.voice);
     setTimeout(() => Sound.line('arigatou', 'ありがとうございました！', SHOP_VOICE), 900);
   }
@@ -1147,23 +1217,23 @@ function updateCustomers(dt) {
     c.t += dt;
     const S = seatsEl[i];
     if (c.state === 'waiting' || c.state === 'eating') c.alpha = 1;
-    if (c.state === 'arrive') { c.alpha = Math.min(1, c.t / 0.6); if (c.t > 1.2) { c.state = 'waiting'; c.t = 0; S.tk.classList.remove('hidden'); say(c, `<img class="ei" src="img/icons2d/order.png" alt=""> ${RAMEN[c.order.ramen].name} 라멘, 면 ${FIRM[c.order.firm]}로요!`); Sound.ding(); } }
+    if (c.state === 'arrive') { c.alpha = Math.min(1, c.t / 0.6); if (c.t > 1.2) { c.state = 'waiting'; c.t = 0; S.tk.classList.remove('hidden'); regArrive(c) || say(c, `<img class="ei" src="img/icons2d/order.png" alt=""> ${tr('{0} 라멘, 면 {1}요!', { 0: RAMEN[c.order.ramen].name, 1: josaRo(FIRM[c.order.firm]) })}`); Sound.ding(); } }
     else if (c.state === 'waiting') {
       if (c.id !== G.tut?.cid) c.patience -= dt; // 안내 받는 첫 손님은 느긋하게 기다려 줌
-      if (!c.warned && c.patience < c.max * 0.3) { c.warned = true; say(c, pick(['<img class="ei" src="img/icons2d/worried.png" alt=""> 아직인가요…?', '<img class="ei" src="img/icons2d/worried.png" alt=""> 배고파요…'])); }
-      if (c.patience <= 0) { say(c, '<img class="ei" src="img/icons2d/angry.png" alt=""> 너무 오래 기다렸어요!', 'angry'); Sound.angry(); c.shake = 0.6; c.state = 'angryLeave'; c.t = 0; c.result = 'angry'; }
+      if (!c.warned && c.patience < c.max * 0.3) { c.warned = true; say(c, pick([tr('<img class="ei" src="img/icons2d/worried.png" alt=""> 아직인가요…?'), tr('<img class="ei" src="img/icons2d/worried.png" alt=""> 배고파요…')])); }
+      if (c.patience <= 0) { say(c, tr('<img class="ei" src="img/icons2d/angry.png" alt=""> 너무 오래 기다렸어요!'), 'angry'); Sound.angry(); c.shake = 0.6; c.state = 'angryLeave'; c.t = 0; c.result = 'angry'; }
     } else if (c.state === 'eating') {
       c.eatT -= dt;
       if (c.kaeAt > 0 && c.eatT <= c.kaeAt) { // 카에다마: 면만 한 덩이 더
         c.kaeAt = -1; c.state = 'kaedama'; c.kae = { firm: Math.random() < 0.55 ? 'katame' : pick(['futsu', 'yawa']) }; c.kpat = c.kmax = 40;
         S.tk.classList.remove('hidden'); Sound.kaedama?.();
-        say(c, `<img class="ei" src="img/icons2d/noodles.png" alt=""> ${c.kaeN ? '모 히토타마! (한 덩이 더!)' : '카에다마 쵸-다이!'} ${FIRM[c.kae.firm]}로 타노무바이!`, 'kae');
+        say(c, `<img class="ei" src="img/icons2d/noodles.png" alt=""> ${tr('{0} {1} 타노무바이!', { 0: c.kaeN ? tr('모 히토타마! (한 덩이 더!)') : tr('카에다마 쵸-다이!'), 1: josaRo(FIRM[c.kae.firm]) })}`, 'kae');
         Sound.line(vk('kaedama_' + c.kae.firm), 'かえ玉！', c.voice);
         if (G.hand?.type === 'noodles') setHand(G.hand);
       } else if (c.eatT <= 0) leave(c);
     } else if (c.state === 'kaedama') {
       c.kpat -= dt;
-      if (c.kpat <= 0) { say(c, '<img class="ei" src="img/icons2d/worried.png" alt=""> 면은… 됐어요'); c.state = 'eating'; c.eatT = 3; S.tk.classList.add('hidden'); G.issues['카에다마를 못 냈어요'] = (G.issues['카에다마를 못 냈어요'] ?? 0) + 1; }
+      if (c.kpat <= 0) { say(c, tr('<img class="ei" src="img/icons2d/worried.png" alt=""> 면은… 됐어요')); c.state = 'eating'; c.eatT = 3; S.tk.classList.add('hidden'); G.issues[tr('카에다마를 못 냈어요')] = (G.issues[tr('카에다마를 못 냈어요')] ?? 0) + 1; }
     }
     else if (c.state === 'angryLeave') { if (c.t > 1.2) leave(c, 'angry'); }
     else if (c.state === 'leaving') { c.alpha = Math.max(0, 1 - c.t / 0.6); if (c.t > 0.7) { G.seats[i] = null; S.tk.classList.add('hidden'); } }
@@ -1176,29 +1246,29 @@ const clockTxt = t => { const m = Math.floor(660 + (t / CFG.dayLength) * 180); r
 function renderPanel() {
   const T = Math.min(G.time, CFG.dayLength), closed = G.time >= CFG.dayLength, late = !closed && CFG.dayLength - 25 - G.time < 20; // 손님이 그만 오기 20초 전부터 시계가 깜빡
   const pct = Math.round(T / CFG.dayLength * 200) / 2;
-  const h = `<span class="day">Day ${G.day}</span><span class="clk${late ? ' late' : ''}${closed ? ' closed' : ''}" title="영업 시간 (14:00 마감)"><b>${closed ? '마감 정리' : clockTxt(T)}</b><i><u style="width:${pct}%"></u></i></span><span><img src="img/icons2d/money.png" alt=""> ¥${G.money.toLocaleString()}</span><span class="mood"><span><img src="img/icons2d/happy.png" alt="만족">${G.res.happy}</span><span><img src="img/icons2d/neutral.png" alt="보통">${G.res.normal}</span><span><img src="img/icons2d/angry.png" alt="화남">${G.res.angry}</span></span>`;
+  const h = `<span class="day">Day ${G.day}</span><span class="clk${late ? ' late' : ''}${closed ? ' closed' : ''}" title="${tr('영업 시간 (14:00 마감)')}"><b>${closed ? tr('마감 정리') : clockTxt(T)}</b><i><u style="width:${pct}%"></u></i></span><span><img src="img/icons2d/money.png" alt=""> ¥${G.money.toLocaleString()}</span><span class="mood"><span><img src="img/icons2d/happy.png" alt="${tr('만족')}">${G.res.happy}</span><span><img src="img/icons2d/neutral.png" alt="${tr('보통')}">${G.res.normal}</span><span><img src="img/icons2d/angry.png" alt="${tr('화남')}">${G.res.angry}</span></span>`;
   if ($('panel')._h !== h) { $('panel').innerHTML = h; $('panel')._h = h; }
 }
-function basketText(bk) { return bk.cooking ? FIRM_ALL[firmOf(bk.t)] : '비었음'; }
+function basketText(bk) { return bk.cooking ? FIRM_ALL[firmOf(bk.t)] : tr('비었음'); }
 function timerDing(i, f) { // 면 타이머 알림: 바구니 위에 「딩! 카타메」 + 앞 화면 작은 알림
   const bk = G.baskets[i]; bk.pop = 1.2;
-  const fx = document.createElement('div'); fx.className = 'tpop'; fx.innerHTML = `<img src="img/icons2d/timer.png" alt="">딩! ${FIRM[f]}`;
+  const fx = document.createElement('div'); fx.className = 'tpop'; fx.innerHTML = `<img src="img/icons2d/timer.png" alt="">${tr('딩! {0}', { 0: FIRM[f] })}`;
   fx.style.left = (BASKET_POS[i][0] + 36) + 'px'; fx.style.top = (BASKET_POS[i][1] - 30) + 'px';
   $('backSpots').appendChild(fx); setTimeout(() => fx.remove(), 1300);
 }
 function timerLeft(t) { // 면 타이머: 지금 굳기가 끝나기까지 (덜 익었으면 카타메까지)
   const N = CFG.noodle, f = firmOf(t);
-  if (f === 'raw') return `${FIRM.katame}까지 ${Math.ceil(N.katame[0] - t)}초`;
-  if (f === 'nobi') return '불었어요!';
-  return `${Math.ceil(N[f][1] - t)}초 남음`;
+  if (f === 'raw') return `${tr('{0}까지 {1}초', { 0: FIRM.katame, 1: Math.ceil(N.katame[0] - t) })}`;
+  if (f === 'nobi') return tr('불었어요!');
+  return `${tr('{0}초 남음', { 0: Math.ceil(N[f][1] - t) })}`;
 }
 function renderBaskets() {
-  const mini = G.baskets.map((bk, i) => `<div class="${bk.pop > 0 ? 'ding' : ''}" style="${bk.cooking ? `background:${FIRM_COLOR[firmOf(bk.t)]};color:#2b211b` : ''}">면 ${i + 1}${UP.timer && bk.cooking ? ` · ${basketText(bk)}<br>${timerLeft(bk.t)}` : `<br>${basketText(bk)}`}</div>`).join('');
+  const mini = G.baskets.map((bk, i) => `<div class="${bk.pop > 0 ? 'ding' : ''}" style="${bk.cooking ? `background:${FIRM_COLOR[firmOf(bk.t)]};color:#2b211b` : ''}">${tr('면 {0}{1}', { 0: i + 1, 1: UP.timer && bk.cooking ? ` · ${basketText(bk)}<br>${timerLeft(bk.t)}` : `<br>${basketText(bk)}` })}</div>`).join('');
   if ($('miniFront')._h !== mini) { $('miniFront').innerHTML = mini; $('miniFront')._h = mini; }
   G.baskets.forEach(bk => {
     if (!bk.el) return;
     bk.el.classList.toggle('on', bk.cooking);
-    bk.el.querySelector('.t').textContent = bk.cooking ? (UP.timer ? `${basketText(bk)} · ${timerLeft(bk.t)}` : `${basketText(bk)} ${Math.floor(bk.t)}초`) : '비었음';
+    bk.el.querySelector('.t').textContent = bk.cooking ? (UP.timer ? `${basketText(bk)} · ${timerLeft(bk.t)}` : `${tr('{0} {1}초', { 0: basketText(bk), 1: Math.floor(bk.t) })}`) : tr('비었음');
     bk.el.classList.toggle('ding', bk.pop > 0);
     const p = Math.min(1, bk.t / CFG.noodle.yawa[1]) * 360, col = bk.cooking ? FIRM_COLOR[firmOf(bk.t)] : 'transparent';
     bk.el.querySelector('.ring').style.background = bk.cooking ? `conic-gradient(${col} ${p}deg, rgba(0,0,0,.25) ${p}deg)` : 'none';
@@ -1252,33 +1322,33 @@ function frame(now) {
 // 지금 상태를 보고 '다음에 누를 곳'을 고름 (순서를 틀리거나 그릇을 버려도 알맞은 단계로 돌아감)
 function tutStep() {
   const c = G.seats.find(x => x?.id === G.tut.cid);
-  if (!c || c.state === 'arrive') return G.tut.cid == null ? null : { t: '첫 손님이 들어와요…' };
+  if (!c || c.state === 'arrive') return G.tut.cid == null ? null : { t: tr('첫 손님이 들어와요…') };
   if (c.state !== 'waiting') return { done: true };
   const o = c.order, h = G.hand, b = G.bowls.find(x => x) ?? (h?.type === 'bowl' ? h.bowl : null);
-  const slot = () => $('slots').children[G.bowls.indexOf(b)], toBack = { el: $('toBack'), t: '<b>뒤 주방 ▶</b>으로 가요' + (FINE_POINTER ? ' (Space)' : '') }, toFront = { el: $('toFront'), t: '<b>◀ 손님 쪽으로</b> 돌아가요' + (FINE_POINTER ? ' (Space)' : '') };
+  const slot = () => $('slots').children[G.bowls.indexOf(b)], toBack = { el: $('toBack'), t: tr('<b>뒤 주방 ▶</b>으로 가요') + (FINE_POINTER ? ' (Space)' : '') }, toFront = { el: $('toFront'), t: tr('<b>◀ 손님 쪽으로</b> 돌아가요') + (FINE_POINTER ? ' (Space)' : '') };
   const S = (st, x) => ({ st, ...x });
-  if (h?.type === 'bowl') return S('마지막', G.back ? toFront : { el: seatsEl[c.seat].hit, t: '그릇을 들었어요! <b>손님</b>을 눌러 라멘을 내요', below: true });
+  if (h?.type === 'bowl') return S(tr('마지막'), G.back ? toFront : { el: seatsEl[c.seat].hit, t: tr('그릇을 들었어요! <b>손님</b>을 눌러 라멘을 내요'), below: true });
   if (h && h.type !== 'broth' && h.type !== 'noodles' && h.type !== 'chashu' || h?.type === 'broth' && b?.broth || h?.type === 'noodles' && b?.noodles != null || h?.type === 'chashu' && !b?.ready() || h && !b || h?.type === 'noodles' && !b.broth)
-    return S('잠깐', { el: $(G.back ? 'trashB' : 'trashF'), t: '지금 손에 든 건 필요 없어요. <b>버리기</b>를 눌러 내려놓아요' });
-  if (!b) return S('1 / 7', G.back ? toFront : { el: $('stack'), t: '주문표를 보세요: <b>돈코츠 · 면 카타메 · 챠슈 1장</b>. 먼저 왼쪽 <b>빈 그릇</b>을 눌러 작업대에 놓아요' });
-  if (h?.type === 'broth') return S('2 / 7', G.back ? { ...toFront, t: '육수를 떴어요. ' + toFront.t } : { el: slot(), t: '<b>그릇</b>을 눌러 육수를 부어요' });
-  if (!b.broth) return S('2 / 7', G.back ? { el: document.querySelector('.pot[data-k="tonkotsu"]'), t: '<b>돈코츠 육수</b> 솥을 눌러 국자로 떠요' } : { ...toBack, t: '육수는 뒤 주방에 있어요. ' + toBack.t });
-  if (h?.type === 'noodles') return S('4 / 7', G.back ? { ...toFront, t: '면을 건졌어요. ' + toFront.t } : { el: slot(), t: '<b>그릇</b>을 눌러 면을 넣어요' });
+    return S(tr('잠깐'), { el: $(G.back ? 'trashB' : 'trashF'), t: tr('지금 손에 든 건 필요 없어요. <b>버리기</b>를 눌러 내려놓아요') });
+  if (!b) return S('1 / 7', G.back ? toFront : { el: $('stack'), t: tr('주문표를 보세요: <b>돈코츠 · 면 카타메 · 챠슈 1장</b>. 먼저 왼쪽 <b>빈 그릇</b>을 눌러 작업대에 놓아요') });
+  if (h?.type === 'broth') return S('2 / 7', G.back ? { ...toFront, t: tr('육수를 떴어요. ') + toFront.t } : { el: slot(), t: tr('<b>그릇</b>을 눌러 육수를 부어요') });
+  if (!b.broth) return S('2 / 7', G.back ? { el: document.querySelector('.pot[data-k="tonkotsu"]'), t: tr('<b>돈코츠 육수</b> 솥을 눌러 국자로 떠요') } : { ...toBack, t: tr('육수는 뒤 주방에 있어요. ') + toBack.t });
+  if (h?.type === 'noodles') return S('4 / 7', G.back ? { ...toFront, t: tr('면을 건졌어요. ') + toFront.t } : { el: slot(), t: tr('<b>그릇</b>을 눌러 면을 넣어요') });
   if (b.noodles == null) {
     const i = G.baskets.findIndex(k => k.cooking);
-    if (!G.back) return S(i < 0 ? '3 / 7' : '4 / 7', { ...toBack, t: (i < 0 ? '이제 면을 삶아요. ' : '면이 익고 있어요. ') + toBack.t });
-    if (i < 0) return S('3 / 7', { el: G.baskets[0].el, t: '<b>면 바구니 1</b>을 눌러 면을 삶기 시작해요' });
+    if (!G.back) return S(i < 0 ? '3 / 7' : '4 / 7', { ...toBack, t: (i < 0 ? tr('이제 면을 삶아요. ') : tr('면이 익고 있어요. ')) + toBack.t });
+    if (i < 0) return S('3 / 7', { el: G.baskets[0].el, t: tr('<b>면 바구니 1</b>을 눌러 면을 삶기 시작해요') });
     const f = firmOf(G.baskets[i].t);
-    return S('4 / 7', { el: G.baskets[i].el, t: f === 'raw' ? `면이 익는 중… 동그라미가 <b>노란색(카타메)</b>으로 바뀌면 다시 눌러 건져요` : f === 'katame' ? '지금이에요! <b>카타메</b>가 됐어요. 바구니를 눌러 건져요' : `조금 지났어요 (${FIRM_ALL[f]}). 얼른 눌러 건져요` });
+    return S('4 / 7', { el: G.baskets[i].el, t: f === 'raw' ? `${tr('면이 익는 중… 동그라미가 <b>노란색(카타메)</b>으로 바뀌면 다시 눌러 건져요')}` : f === 'katame' ? tr('지금이에요! <b>카타메</b>가 됐어요. 바구니를 눌러 건져요') : `${tr('조금 지났어요 ({0}). 얼른 눌러 건져요', { 0: FIRM_ALL[f] })}` });
   }
-  if (h?.type === 'chashu') return S('5 / 7', G.back ? toFront : { el: slot(), t: '<b>그릇</b>을 눌러 챠슈를 올려요' });
-  if (G.back) return S('5 / 7', { ...toFront, t: '육수와 면이 들어갔어요! ' + toFront.t });
-  if (b.chashu.length < o.chashu) return S('5 / 7', { el: $('grill'), t: G.grill.on ? '그대로 꾹… 바늘이 <b>초록 칸</b>에 오면 손을 떼요!' : '오른쪽 <b>그릴</b>을 <b>꾹 누르고 있다가</b>, 바늘이 초록 칸에 오면 떼요' });
+  if (h?.type === 'chashu') return S('5 / 7', G.back ? toFront : { el: slot(), t: tr('<b>그릇</b>을 눌러 챠슈를 올려요') });
+  if (G.back) return S('5 / 7', { ...toFront, t: tr('육수와 면이 들어갔어요! ') + toFront.t });
+  if (b.chashu.length < o.chashu) return S('5 / 7', { el: $('grill'), t: G.grill.on ? tr('그대로 꾹… 바늘이 <b>초록 칸</b>에 오면 손을 떼요!') : tr('오른쪽 <b>그릴</b>을 <b>꾹 누르고 있다가</b>, 바늘이 초록 칸에 오면 떼요') });
   const miss = dayCfg().tops.find(k => o.top.has(k) && !b.top.has(k)), extra = Object.keys(TOPPINGS).find(k => !o.top.has(k) && b.top.has(k));
   const bin = k => document.querySelector(`#tray .bin[data-k="${k}"]`);
-  if (extra) return S('6 / 7', { el: bin(extra), t: `<b>${TOPPINGS[extra]}</b>는 주문에 없어요. 통을 한 번 더 누르면 빠져요` });
-  if (miss) return S('6 / 7', { el: bin(miss), t: `토핑: ${dayCfg().tops.filter(k => o.top.has(k)).map(k => b.top.has(k) ? `<s>${TOPPINGS[k]}</s>` : `<b>${TOPPINGS[k]}</b>`).join(' · ')} — 통을 누르면 바로 그릇에 올라가요` });
-  return S('7 / 7', { el: slot(), t: G.active === G.bowls.indexOf(b) ? '다 됐어요! <b>그릇을 한 번 더</b> 눌러 들어요' : '다 됐어요! <b>그릇</b>을 눌러 골라요', below: true });
+  if (extra) return S('6 / 7', { el: bin(extra), t: `${tr('<b>{0}</b>는 주문에 없어요. 통을 한 번 더 누르면 빠져요', { 0: TOPPINGS[extra] })}` });
+  if (miss) return S('6 / 7', { el: bin(miss), t: `${tr('토핑: {0} — 통을 누르면 바로 그릇에 올라가요', { 0: dayCfg().tops.filter(k => o.top.has(k)).map(k => b.top.has(k) ? `<s>${TOPPINGS[k]}</s>` : `<b>${TOPPINGS[k]}</b>`).join(' · ') })}` });
+  return S('7 / 7', { el: slot(), t: G.active === G.bowls.indexOf(b) ? tr('다 됐어요! <b>그릇을 한 번 더</b> 눌러 들어요') : tr('다 됐어요! <b>그릇</b>을 눌러 골라요'), below: true });
 }
 function tutTick() {
   if (G.tut.doneAt) { if (performance.now() - G.tut.doneAt > 5000) { G.tut = null; G.nextSpawn = G.time + 5; tutHide(); } return; }
@@ -1286,10 +1356,10 @@ function tutTick() {
   if (!s) return;
   if (s.done) {
     G.tut.doneAt = performance.now(); G.tut.cid = null; // 시계가 다시 감
-    co.className = 'done'; co.innerHTML = '<span class="st">잘했어요!</span>첫 그릇 완성 <img class="ei" src="img/icons2d/party.png" alt=""> 이제 손님이 차례로 와요. 주문표를 보고 같은 순서로 만들어요. <b>시계가 다시 가요!</b>';
+    co.className = 'done'; co.innerHTML = tr('<span class="st">잘했어요!</span>첫 그릇 완성 <img class="ei" src="img/icons2d/party.png" alt=""> 이제 손님이 차례로 와요. 주문표를 보고 같은 순서로 만들어요. <b>시계가 다시 가요!</b>');
     ring.classList.add('hidden'); return;
   }
-  const html = `${s.st ? `<span class="st">할아버지 노트 · ${s.st}</span>` : ''}${s.t}`;
+  const html = `${s.st ? `<span class="st">${tr('할아버지 노트 · {0}', { 0: s.st })}</span>` : ''}${s.t}`;
   if (co._h !== html) { co.innerHTML = html; co._h = html; co.classList.remove('hidden', 'done'); }
   co.classList.toggle('up', G.back);
   if (!s.el) return ring.classList.add('hidden');
@@ -1301,14 +1371,14 @@ function tutHide() { $('coach').classList.add('hidden'); $('coach')._h = ''; $('
 
 // ================= 시작 · 마감 =================
 const FINE_POINTER = matchMedia('(pointer: fine)').matches; // 마우스·키보드 기기 (폰에선 단축키 설명 안 보임)
-const HOW_TO = '① <b>빈 그릇</b>을 놓고 → ② <b>뒤 주방</b>에서 육수를 떠 와 붓고 → ③ 바구니에서 <b>면</b>을 건져 넣고<br>④ 작업대 오른쪽 그릴에서 <b>챠슈</b>를 굽고 <b>토핑</b>을 올린 뒤 → ⑤ 그릇을 두 번 눌러 들고 <b>손님</b>을 눌러 내요';
+const HOW_TO = tr('① <b>빈 그릇</b>을 놓고 → ② <b>뒤 주방</b>에서 육수를 떠 와 붓고 → ③ 바구니에서 <b>면</b>을 건져 넣고<br>④ 작업대 오른쪽 그릴에서 <b>챠슈</b>를 굽고 <b>토핑</b>을 올린 뒤 → ⑤ 그릇을 두 번 눌러 들고 <b>손님</b>을 눌러 내요');
 function showStart() {
   const lv = dayCfg();
   $('over').classList.remove('hidden');
-  $('over').innerHTML = `<div class="paperWrap"><div class="card paper"><div class="jp">人生らーめん</div><h1>Day ${G.day}</h1><p>${lv.note}<br>메뉴: ${lv.menu.map(r => RAMEN[r].name).join(' · ')}</p>
-    ${G.day === 1 && !HAKATA ? `<p class="how">첫 손님 한 그릇은 <b>할아버지 노트</b>가 화면 위에서 한 단계씩 알려 줘요.<br>노란 테두리가 반짝이는 곳을 누르면 돼요. 배우는 동안은 시간이 멈춰요.</p>` : G.day === 1 ? `<p class="how">${HOW_TO}</p>` : `<details style="text-align:left;margin:0 0 12px"><summary style="cursor:pointer;color:#8a6a4a;font-size:15px">만드는 순서 다시 보기</summary><p class="how">${HOW_TO}</p></details>`}
-    <button class="btn green" id="go">영업 시작</button>
-    ${FINE_POINTER ? '<div class="keys">Space 앞/뒤 · 앞에서 1~6 토핑 · 뒤에서 1~4 면 테보 · Q W E 그릇 고르기(한 번 더 누르면 들기) · Z 되돌리기 · R 면 헹구기(츠케멘) · Esc 버리기(빈손이면 두 번 → 고른 그릇)</div>' : ''}</div></div>`;
+  $('over').innerHTML = `<div class="paperWrap"><div class="card paper"><div class="jp">人生らーめん</div><h1>Day ${G.day}</h1><p>${tr('{0}<br>메뉴: {1}', { 0: lv.note, 1: lv.menu.map(r => RAMEN[r].name).join(' · ') })}</p>
+    ${G.day === 1 && !HAKATA ? `<p class="how">${tr('첫 손님 한 그릇은 <b>할아버지 노트</b>가 화면 위에서 한 단계씩 알려 줘요.<br>노란 테두리가 반짝이는 곳을 누르면 돼요. 배우는 동안은 시간이 멈춰요.')}</p>` : G.day === 1 ? `<p class="how">${HOW_TO}</p>` : `<details style="text-align:left;margin:0 0 12px"><summary style="cursor:pointer;color:#8a6a4a;font-size:15px">${tr('만드는 순서 다시 보기')}</summary><p class="how">${HOW_TO}</p></details>`}
+    <button class="btn green" id="go">${tr('영업 시작')}</button>
+    ${FINE_POINTER ? tr('<div class="keys">Space 앞/뒤 · 앞에서 1~6 토핑 · 뒤에서 1~4 면 테보 · Q W E 그릇 고르기(한 번 더 누르면 들기) · Z 되돌리기 · R 면 헹구기(츠케멘) · Esc 버리기(빈손이면 두 번 → 고른 그릇)</div>') : ''}</div></div>`;
   $('go').onclick = () => { $('over').classList.add('hidden'); Sound.init(); VoiceFiles.decode(); G.running = true; Sound.line('irasshaimase', 'いらっしゃいませ！', SHOP_VOICE); };
 }
 // 제목 화면: 가게 앞에 손님 둘이 앉아 있고(하나는 먹고, 하나는 기다림) 위에 간판
@@ -1330,13 +1400,13 @@ function showTitle() {
     <div class="shade"></div>
     <div class="side">
       <div class="jp">人生らーめん</div>
-      <div class="kr"><span class="seal">人生</span><h1>인생라멘</h1></div>
-      <p class="sub">할아버지가 남긴 골목 라멘집, 그리고 비어 있는 마지막 한 장</p>
-      <div class="note"><div class="q">「너만의 <b>인생 라멘</b>을<br>찾아라.」</div><div class="by">— 할아버지의 비법 노트, 마지막 장</div></div>
-      <div class="menu" id="tMenu"><div class="load"><div class="lt" id="tLoadTxt">가게 문 여는 중…</div><div class="lbar"><i id="tLoadBar"></i></div></div></div>
+      <div class="kr"><span class="seal">人生</span><h1>${tr('인생라멘')}</h1></div>
+      <p class="sub">${tr('할아버지가 맡긴 골목 라멘집, 그리고 비어 있는 마지막 한 장')}</p>
+      <div class="note"><div class="q">${tr('「너만의 <b>인생 라멘</b>을<br>찾아라.」')}</div><div class="by">${tr('— 할아버지의 비법 노트, 마지막 장')}</div></div>
+      <div class="menu" id="tMenu"><div class="load"><div class="lt" id="tLoadTxt">${tr('가게 문 여는 중…')}</div><div class="lbar"><i id="tLoadBar"></i></div></div></div>
     </div>
-    <div class="tap">${FINE_POINTER ? '마우스로 누르고 · 키보드 단축키도 돼요' : '화면을 눌러서 해요 · 가로로 보면 더 커요'}</div>
-    <div class="ver">그림 Higgsfield · 목소리 VOICEVOX<br>${APP_VERSION} · ${APP_DATE}</div>`;
+    <div class="tap">${FINE_POINTER ? tr('마우스로 누르고 · 키보드 단축키도 돼요') : tr('화면을 눌러서 해요 · 가로로 보면 더 커요')}</div>
+    <div class="ver">${tr('그림 Higgsfield · 목소리 VOICEVOX<br>{0} · {1}', { 0: APP_VERSION, 1: APP_DATE })}</div>`;
 }
 // 가게 홈: 영업 전 준비 화면 — 오늘 영업 · 할아버지 노트 · 상점 · 전국 지도
 function showHome() {
@@ -1347,41 +1417,42 @@ function showHome() {
   $('stage').classList.add('titling');
   const H = $('home'); H.classList.remove('hidden', 'out');
   const TAGX = [581, 624, 667, 711, 753], newR = prev ? lv.menu.filter(r => !prev.menu.includes(r)) : lv.menu;
-  const tags = lv.menu.map((r, i) => `<div class="tag ${isNew && newR.includes(r) ? 'new' : ''}" style="left:${TAGX[i] - 14}px;top:${r === 'sapporo' ? 94 : 100}px">${r === 'sapporo' ? '버터콘' : HAKATA ? '돈코츠' : RAMEN[r].name}</div><div class="tag pr" style="left:${TAGX[i] - 14}px;top:206px">${RAMEN[r].price + (PRICE_PLUS || 0)}</div>`).join('');
+  const tags = lv.menu.map((r, i) => `<div class="tag ${isNew && newR.includes(r) ? 'new' : ''}" style="left:${TAGX[i] - 14}px;top:${r === 'sapporo' ? 94 : 100}px">${r === 'sapporo' ? tr('버터콘') : HAKATA ? tr('돈코츠') : RAMEN[r].name}</div><div class="tag pr" style="left:${TAGX[i] - 14}px;top:206px">${RAMEN[r].price + (PRICE_PLUS || 0)}</div>`).join('');
   const canBuy = SHOP.some(it => !save.owned[it.id] && save.money >= it.price && save.day >= (it.from ?? 1));
-  const yday = save.last ? `<p class="y">어제 <b class="st">${starTxt(save.last.stars)}</b><br>손님 ${save.last.guests}명 · ¥${save.last.profit.toLocaleString()}</p>${save.best ? `<p class="y">최고 ¥${save.best.toLocaleString()}</p>` : ''}`
-    : save.day > 1 ? '<p class="y">어제 기록은<br>노트에 못 적었어요</p>' : (HAKATA ? '<p class="y">하카타 새 가게에서<br>맞는 첫 아침</p>' : '<p class="y">할아버지 가게에서<br>맞는 첫 아침</p>');
+  const yday = save.last ? `<p class="y">${tr('어제')} <b class="st">${tr('{0}</b><br>손님 {1}명 · ¥{2}', { 0: starTxt(save.last.stars), 1: save.last.guests, 2: save.last.profit.toLocaleString() })}</p>${save.best ? `<p class="y">${tr('최고 ¥{0}', { 0: save.best.toLocaleString() })}</p>` : ''}`
+    : save.day > 1 ? tr('<p class="y">어제 기록은<br>노트에 못 적었어요</p>') : (HAKATA ? tr('<p class="y">하카타 새 가게에서<br>맞는 첫 아침</p>') : tr('<p class="y">할아버지 가게에서<br>맞는 첫 아침</p>'));
   H.innerHTML = `<div class="shade"></div>${tags}
-    <div class="board"><div class="hd"><span class="seal">人生</span><div><b>Day ${save.day}</b><span>${REGION_NAME}<br>영업 준비 중</span></div></div>
-      <p>¥${save.money.toLocaleString()}</p><p>평판 ${avg ? `<b class="st">${starTxt(avg)}</b>` : '아직 없음'}</p>${save.guests ? `<p>누적 손님 ${save.guests}명</p>` : ''}<hr>${yday}<div class="ln"></div><div class="chalk"></div></div>
-    <button class="hs door" id="hOpen" aria-label="오늘 영업">${isNew ? '<span class="dot">NEW</span>' : ''}<span class="tg">오늘 영업 시작 <small>노렌 걸기</small></span></button>
-    <div class="fuda">準備中<small>준비 중</small></div>
-    <button class="hs" id="hNotes" style="left:300px;top:292px;width:120px;height:120px" aria-label="할아버지 노트">${DEX2.fresh.length ? '<span class="dot">NEW</span>' : ''}<img src="img/icons2d/note.png" alt=""><span class="tg">할아버지 노트 <small>${dex2Totals().all.join('/')}쪽</small></span></button>
-    <button class="hs" id="hShop" style="left:880px;top:300px;width:112px;height:112px" aria-label="가게 단장">${canBuy ? '<span class="dot">!</span>' : ''}<img src="img/icons2d/build.png" alt=""><span class="tg">가게 단장 <small>${Object.keys(save.owned).length}/${SHOP.length}${canBuy ? ' · <span class="can">살 수 있어요</span>' : ''}</small></span></button>
-    <button class="hs" id="hMap" style="left:846px;top:66px;width:150px;height:112px;transform:rotate(3deg)" aria-label="전국 지도">${hakataOpen() && !hakataVisited() ? '<span class="dot">NEW</span>' : ''}<img src="img/icons2d/map.png" alt="" style="filter:sepia(.4) drop-shadow(0 4px 4px rgba(0,0,0,.5))"><span class="tg" style="top:auto;bottom:100%;transform:translate(-50%,-4px) rotate(-2deg)">전국 지도 <small>${hakataOpen() && !hakataVisited() ? '<span class="can">하카타 열림!</span>' : HAKATA ? '지금 하카타' : hakataVisited() ? '가게 2곳' : `하카타까지 ★${Math.min(tokyoStars(), HK_NEED)}/${HK_NEED}`}</small></span></button>
-    <div class="hint ${isNew && lv.note.length > 40 ? 'long' : ''}">${isNew ? lv.note : '빨간 노렌을 눌러 가게 문을 열어요'}</div>
-    <button class="toTitle" id="hTitle">◀ 처음 화면</button>`;
+    <div class="board"><div class="hd"><span class="seal">人生</span><div><b>Day ${save.day}</b><span>${tr('{0}<br>영업 준비 중', { 0: REGION_NAME })}</span></div></div>
+      <p>¥${save.money.toLocaleString()}</p><p>${tr('평판 {0}', { 0: avg ? `<b class="st">${starTxt(avg)}</b>` : tr('아직 없음') })}</p>${save.guests ? `<p>${tr('누적 손님 {0}명', { 0: save.guests })}</p>` : ''}<hr>${yday}<div class="ln"></div><div class="chalk"></div></div>
+    <button class="hs door" id="hOpen" aria-label="${tr('오늘 영업')}">${isNew ? '<span class="dot">NEW</span>' : ''}<span class="tg">${tr('오늘 영업 시작 <small>노렌 걸기</small>')}</span></button>
+    <div class="fuda">${tr('準備中<small>준비 중</small>')}</div>
+    <button class="hs" id="hNotes" style="left:300px;top:292px;width:120px;height:120px" aria-label="${tr('할아버지 노트')}">${DEX2.fresh.length ? '<span class="dot">NEW</span>' : ''}<img src="img/icons2d/note.png" alt=""><span class="tg">${tr('할아버지 노트 <small>{0}쪽</small>', { 0: dex2Totals().all.join('/') })}</span></button>
+    <button class="hs" id="hShop" style="left:880px;top:300px;width:112px;height:112px" aria-label="${tr('가게 단장')}">${canBuy ? '<span class="dot">!</span>' : ''}<img src="img/icons2d/build.png" alt=""><span class="tg">${tr('가게 단장 <small>{0}/{1}{2}</small>', { 0: Object.keys(save.owned).length, 1: SHOP.length, 2: canBuy ? tr(' · <span class="can">살 수 있어요</span>') : '' })}</span></button>
+    <button class="hs" id="hMap" style="left:846px;top:66px;width:150px;height:112px;transform:rotate(3deg)" aria-label="${tr('전국 지도')}">${hakataOpen() && !hakataVisited() ? '<span class="dot">NEW</span>' : ''}<img src="img/icons2d/map.png" alt="" style="filter:sepia(.4) drop-shadow(0 4px 4px rgba(0,0,0,.5))"><span class="tg" style="top:auto;bottom:100%;transform:translate(-50%,-4px) rotate(-2deg)">${tr('전국 지도 <small>{0}</small>', { 0: hakataOpen() && !hakataVisited() ? tr('<span class="can">하카타 열림!</span>') : HAKATA ? tr('지금 하카타') : hakataVisited() ? tr('가게 2곳') : `${tr('하카타까지 ★{0}/{1}', { 0: Math.min(tokyoStars(), HK_NEED), 1: HK_NEED })}` })}</span></button>
+    <div class="hint ${isNew && lv.note.length > 40 ? 'long' : ''}">${isNew ? lv.note : tr('빨간 노렌을 눌러 가게 문을 열어요')}</div>
+    <button class="toTitle" id="hTitle">${tr('◀ 처음 화면')}</button>`;
   const close = () => { H.classList.add('out'); setTimeout(() => H.classList.add('hidden'), 400); $('stage').classList.remove('titling'); };
   $('hOpen').onclick = () => { close(); showStart(); };
   $('hShop').onclick = () => showShop();
   $('hNotes').onclick = () => showNotes();
   $('hMap').onclick = () => showMap();
   $('hTitle').onclick = () => { close(); newDay(); showTitle(); titleGuests(titleLooks()); titleMenu(); };
+  checkLetters();
 }
 // ================= 전국 지도 (힉스필드로 그린 일본 지도 그림 img/bg2d/japan_map.jpg 위에 핀): 도쿄 골목 → 하카타, 요코하마·삿포로는 곧 =================
 const MAP_W = 1200, MAP_H = 896; // 지도 그림 좌표 (그림 크기와 같은 비율)
 const MAP_REG = {
-  tokyo: { name: '도쿄 골목', icon: 'lantern', at: [680, 577], tag: [0, 1], img: 'tokyo', desc: '할아버지가 남긴 골목 라멘집. 돈코츠·쇼유·미소·츠케멘·미소 버터콘까지, 모든 것의 시작.' },
-  fukuoka: { name: '하카타', icon: 'pig', at: [273, 684], tag: [0, 1], img: 'fukuoka', desc: '아주 가는 면이 몇 초 만에 익어요. 「카에다마!」(면 추가) 손님이 많고, 급한 손님에게 빨리 내면 보너스. 베니쇼가도 있어요.' },
-  yokohama: { name: '요코하마', icon: 'anchor', at: [845, 700], city: [671, 593], tag: [0, 1], img: 'yokohama', desc: '굵은 면의 이에케 라멘. 곧 열려요.', soon: true },
-  sapporo: { name: '삿포로', icon: 'snow', at: [740, 186], tag: [0, -1], img: 'sapporo', desc: '눈 오는 날의 미소 라멘. 곧 열려요.', soon: true },
+  tokyo: { name: tr('도쿄 골목'), icon: 'lantern', at: [680, 577], tag: [0, 1], img: 'tokyo', desc: tr('할아버지가 맡긴 골목 라멘집. 돈코츠·쇼유·미소·츠케멘·미소 버터콘까지, 모든 것의 시작.') },
+  fukuoka: { name: tr('하카타'), icon: 'pig', at: [273, 684], tag: [0, 1], img: 'fukuoka', desc: tr('아주 가는 면이 몇 초 만에 익어요. 「카에다마!」(면 추가) 손님이 많고, 급한 손님에게 빨리 내면 보너스. 베니쇼가도 있어요.') },
+  yokohama: { name: tr('요코하마'), icon: 'anchor', at: [845, 700], city: [671, 593], tag: [0, 1], img: 'yokohama', desc: tr('굵은 면의 이에케 라멘. 곧 열려요.'), soon: true },
+  sapporo: { name: tr('삿포로'), icon: 'snow', at: [740, 186], tag: [0, -1], img: 'sapporo', desc: tr('눈 오는 날의 미소 라멘. 곧 열려요.'), soon: true },
 };
 let mapPick = REGION_ID;
 const regOpen = r => r === 'tokyo' || (r === 'fukuoka' && hakataOpen());
 function showMap() {
   const H = $('home'); H.querySelector('.shop')?.remove();
   const el = document.createElement('div'); el.className = 'shop notes';
-  el.innerHTML = `<div class="sbox book paper map"><div class="shd"><b><img class="ei" src="img/icons2d/map.png" alt=""> 전국 지도</b><span>할아버지가 다니던 라멘 길</span><button class="x" id="mClose">✕</button></div><div class="mwrap"><div class="mbox" id="mBox"></div><div class="rinfo" id="mInfo"></div></div></div>`;
+  el.innerHTML = `<div class="sbox book paper map"><div class="shd"><b><img class="ei" src="img/icons2d/map.png" alt=""> ${tr('전국 지도</b>')}<span>${tr('할아버지가 다니던 라멘 길')}</span><button class="x" id="mClose">✕</button></div><div class="mwrap"><div class="mbox" id="mBox"></div><div class="rinfo" id="mInfo"></div></div></div>`;
   H.appendChild(el);
   const close = () => { el.remove(); showHome(); };
   $('mClose').onclick = close; el.onclick = e => { if (e.target === el) close(); };
@@ -1400,7 +1471,7 @@ function renderMap() {
       + `<g class="mk" style="transform-origin:${x}px ${y}px"><path d="M${x},${y} C${x - 7},${y - 16} ${x - 24},${y - 26} ${x - 24},${y - 46} A24,24 0 1 1 ${x + 24},${y - 46} C${x + 24},${y - 26} ${x + 7},${y - 16} ${x},${y}Z" class="body"/>`
       + `<circle cx="${x}" cy="${y - 46}" r="16" class="face"/><image href="img/icons2d/${R.soon || off ? 'lock' : R.icon}.png" x="${x - 14}" y="${y - 60}" width="28" height="28"/></g>`
       + `<g class="plate"><rect x="${x - w / 2}" y="${y + ty}" width="${w}" height="40" rx="6"/><text x="${x}" y="${y + ty + 29}" text-anchor="middle" class="nm">${R.name}</text></g>`
-      + (here ? `<g class="me"><rect x="${x + 18}" y="${y - 92}" width="78" height="28" rx="14"/><text x="${x + 57}" y="${y - 72}" text-anchor="middle">내 가게</text></g>` : '')
+      + (here ? `<g class="me"><rect x="${x + 18}" y="${y - 92}" width="78" height="28" rx="14"/><text x="${x + 57}" y="${y - 72}" text-anchor="middle">${tr('내 가게')}</text></g>` : '')
       + `</g></g>`;
   }).join('');
   $('mBox').innerHTML = `<svg viewBox="0 0 ${MAP_W} ${MAP_H}" preserveAspectRatio="xMidYMid slice" id="jpSvg"><image href="img/bg2d/japan_map.jpg" x="0" y="0" width="${MAP_W}" height="${MAP_H}" preserveAspectRatio="none"/>`
@@ -1408,15 +1479,15 @@ function renderMap() {
   document.querySelectorAll('#jpSvg .pin').forEach(g => g.onclick = () => { mapPick = g.dataset.r; Sound.knob?.(); renderMap(); });
   const r = mapPick, R = MAP_REG[r], here = r === REGION_ID, open = regOpen(r), T = tokyoSave();
   let html = `<img src="img/dex/reg_${R.img}.jpg" alt="" class="${open || here ? '' : 'off'}"><h3><img class="ei" src="img/icons2d/${R.icon}.png" alt=""> ${R.name}</h3>`;
-  html += `<span class="st">${here ? '<img class="ei" src="img/icons2d/pin.png" alt=""> 지금 내 가게가 있는 곳' : R.soon ? '<img class="ei" src="img/icons2d/barrier.png" alt=""> 곧 열려요' : open ? (r === 'fukuoka' && !hakataVisited() ? '<img class="ei" src="img/icons2d/sparkle.png" alt=""> 진출할 수 있어요!' : '내 가게가 있는 곳') : '<img class="ei" src="img/icons2d/lock.png" alt=""> 아직 못 가요'}</span><p>${R.desc}</p>`;
-  if (r === 'fukuoka' && !open) html += `<div class="need">${T.day > 5 ? '<b>✓</b>' : '<i>○</i>'} 도쿄에서 Day 5 마치기 (지금 Day ${T.day})<br>${tokyoStars() >= HK_NEED ? '<b>✓</b>' : '<i>○</i>'} 도쿄에서 별 모으기 ★${tokyoStars()} / ${HK_NEED}</div>`;
-  if (r === 'fukuoka' && open && !hakataVisited()) html += `<div class="need">하카타 가게는 할아버지 옛 친구가 빌려준 밑천 <b>¥${HK_START.toLocaleString()}</b>으로 시작해요. 도쿄 가게와 돈은 그대로 남아 있어요.</div>`;
-  if (!here && open) html += `<button class="go" id="mGo">${r === 'tokyo' ? '<img class="ei" src="img/icons2d/train.png" alt=""> 도쿄로 돌아가기' : hakataVisited() ? '<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타로 가기' : '<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타 진출하기'}</button>`;
+  html += `<span class="st">${here ? tr('<img class="ei" src="img/icons2d/pin.png" alt=""> 지금 내 가게가 있는 곳') : R.soon ? tr('<img class="ei" src="img/icons2d/barrier.png" alt=""> 곧 열려요') : open ? (r === 'fukuoka' && !hakataVisited() ? tr('<img class="ei" src="img/icons2d/sparkle.png" alt=""> 진출할 수 있어요!') : tr('내 가게가 있는 곳')) : tr('<img class="ei" src="img/icons2d/lock.png" alt=""> 아직 못 가요')}</span><p>${R.desc}</p>`;
+  if (r === 'fukuoka' && !open) html += `<div class="need">${tr('{0} 도쿄에서 Day 5 마치기 (지금 Day {1})<br>{2} 도쿄에서 별 모으기 ★{3} / {4}', { 0: T.day > 5 ? '<b>✓</b>' : '<i>○</i>', 1: T.day, 2: tokyoStars() >= HK_NEED ? '<b>✓</b>' : '<i>○</i>', 3: tokyoStars(), 4: HK_NEED })}</div>`;
+  if (r === 'fukuoka' && open && !hakataVisited()) html += `<div class="need">${tr('하카타 가게는 할아버지 옛 친구가 빌려준 밑천 <b>¥{0}</b>으로 시작해요. 도쿄 가게와 돈은 그대로 남아 있어요.', { 0: HK_START.toLocaleString() })}</div>`;
+  if (!here && open) html += `<button class="go" id="mGo">${r === 'tokyo' ? tr('<img class="ei" src="img/icons2d/train.png" alt=""> 도쿄로 돌아가기') : hakataVisited() ? tr('<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타로 가기') : tr('<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타 진출하기')}</button>`;
   $('mInfo').innerHTML = html;
   $('mGo')?.addEventListener('click', () => travelTo(r));
 }
 function travelTo(r) { // 지도 위로 점선이 그려지고 비행기가 날아간 뒤 그 지역 가게로 (페이지를 다시 불러옴)
-  const btn = $('mGo'); btn.disabled = true; btn.textContent = '가는 중…';
+  const btn = $('mGo'); btn.disabled = true; btn.textContent = tr('가는 중…');
   const [x0, y0] = MAP_REG[REGION_ID].at, [x1, y1] = MAP_REG[r].at;
   const path = $('travelPath'); path.setAttribute('d', `M${x0},${y0} Q${(x0 + x1) / 2},${Math.min(y0, y1) - 120 - Math.abs(x1 - x0) * 0.2} ${x1},${y1}`);
   const len = path.getTotalLength(); path.style.strokeDasharray = '14 12'; path.style.opacity = 1;
@@ -1437,55 +1508,56 @@ function travelTo(r) { // 지도 위로 점선이 그려지고 비행기가 날�
 }
 // ================= 할아버지 노트 = 도감 (비법 · 라멘 · 재료 · 손님 · 도장) — 3D판과 같은 그림(img/dex) =================
 const NOTE2 = [ // [그림, 장, 제목, 본문, 열리는 조건, 확인(저장)]
-  ['tokyo', '1장 · 도쿄', '「기본」', '좋은 육수, 정직한 면, 그리고 손님의 얼굴.\n한 그릇에 그 사람의 하루를 담아라.', 'Day 5 영업을 마치면 열려요', () => tokyoSave().day > 5],
-  ['fukuoka', '2장 · 하카타', '「속도」', '하카타 사람들은 기다리지 않는다.\n면은 가늘게, 손은 빠르게. 「카에다마!」 소리에는 웃으며 한 덩이 더.', '도쿄에서 Day 5를 마치고 별 15개를 모아 하카타에 가면 열려요', () => hakataVisited()],
-  ['yokohama', '3장 · 요코하마', '「손님의 취향」', '', '전국 지도에서 요코하마에 가면 열려요', () => false],
-  ['sapporo', '4장 · 삿포로', '「불」', '', '전국 지도에서 삿포로에 가면 열려요', () => false],
-  ['last', '마지막 장', '「인생 라멘」', '', '마지막 장은 비어 있다… 네가 채울 차례다', () => false],
+  ['tokyo', tr('1장 · 도쿄'), tr('「기본」'), tr('좋은 육수, 정직한 면, 그리고 손님의 얼굴.\n한 그릇에 그 사람의 하루를 담아라.'), tr('Day 5 영업을 마치면 열려요'), () => tokyoSave().day > 5],
+  ['fukuoka', tr('2장 · 하카타'), tr('「속도」'), tr('하카타 사람들은 기다리지 않는다.\n면은 가늘게, 손은 빠르게. 「카에다마!」 소리에는 웃으며 한 덩이 더.'), tr('도쿄에서 Day 5를 마치고 별 15개를 모아 하카타에 가면 열려요'), () => hakataVisited()],
+  ['yokohama', tr('3장 · 요코하마'), tr('「손님의 취향」'), '', tr('전국 지도에서 요코하마에 가면 열려요'), () => false],
+  ['sapporo', tr('4장 · 삿포로'), tr('「불」'), '', tr('전국 지도에서 삿포로에 가면 열려요'), () => false],
+  ['last', tr('마지막 장'), tr('「인생 라멘」'), '', tr('마지막 장은 비어 있다… 네가 채울 차례다'), () => false],
 ];
 const DEX2_RAMEN = {
-  tonkotsu: ['ramen_tonkotsu', '돼지뼈를 오래 고아 낸 뽀얀 국물. 진하지만 뒷맛은 깔끔하게.', '돈코츠'], shoyu: ['ramen_shoyu', '간장 타레의 향이 생명. 도쿄 사람들의 오래된 친구.'],
-  miso: ['ramen_miso', '된장 한 숟갈이 국물을 포근하게 감싼다. 추운 날엔 이것.'], tsukemen: ['ramen_tsukemen', '찬물에 헹군 쫄깃한 면을 진한 국물에 찍어 먹는다.'],
-  hakata: ['ramen_tonkotsu', '아주 가는 면을 몇 초 만에. 국물은 더 진하게, 손은 더 빠르게.', '하카타 돈코츠'],
-  sapporo: ['ramen_miso', '센 불에 볶은 야채와 버터 한 조각, 톡톡 터지는 콘. 삿포로의 맛.'],
+  tonkotsu: ['ramen_tonkotsu', tr('돼지뼈를 오래 고아 낸 뽀얀 국물. 진하지만 뒷맛은 깔끔하게.'), tr('돈코츠')], shoyu: ['ramen_shoyu', tr('간장 타레의 향이 생명. 도쿄 사람들의 오래된 친구.')],
+  miso: ['ramen_miso', tr('된장 한 숟갈이 국물을 포근하게 감싼다. 추운 날엔 이것.')], tsukemen: ['ramen_tsukemen', tr('찬물에 헹군 쫄깃한 면을 진한 국물에 찍어 먹는다.')],
+  hakata: ['ramen_tonkotsu', tr('아주 가는 면을 몇 초 만에. 국물은 더 진하게, 손은 더 빠르게.'), tr('하카타 돈코츠')],
+  sapporo: ['ramen_miso', tr('센 불에 볶은 야채와 버터 한 조각, 톡톡 터지는 콘. 삿포로의 맛.')],
 };
 const DEX2_TOP = {
-  chashu: ['챠슈', '라멘의 얼굴. 숯불에 구워 향을 입혀라.'], negi: ['파', '파는 아끼지 마라. 국물의 향을 살려 준다.'], kikurage: ['목이버섯', '오독오독 씹히는 맛. 돈코츠와 단짝.'],
-  nori: ['김', '그릇 가장자리에 세워서. 국물에 적셔 먹는 맛.'], menma: ['멘마', '달짝지근하게 졸인 죽순. 쇼유 라멘의 단골.'], ajitama: ['아지타마고', '노른자는 반숙으로, 하룻밤 간장에 재워라.'],
-  corn: ['콘', '톡톡 터지는 단맛. 미소에 버터와 함께.'], shoga: ['베니쇼가', '붉은 생강 절임. 진한 돈코츠에 새콤하게 한 줄기.'], butter: ['버터', '뜨거운 국물 위에서 천천히 녹는 한 조각.'],
+  chashu: [tr('챠슈'), tr('라멘의 얼굴. 숯불에 구워 향을 입혀라.')], negi: [tr('파'), tr('파는 아끼지 마라. 국물의 향을 살려 준다.')], kikurage: [tr('목이버섯'), tr('오독오독 씹히는 맛. 돈코츠와 단짝.')],
+  nori: [tr('김'), tr('그릇 가장자리에 세워서. 국물에 적셔 먹는 맛.')], menma: [tr('멘마'), tr('달짝지근하게 졸인 죽순. 쇼유 라멘의 단골.')], ajitama: [tr('아지타마고'), tr('노른자는 반숙으로, 하룻밤 간장에 재워라.')],
+  corn: [tr('콘'), tr('톡톡 터지는 단맛. 미소에 버터와 함께.')], shoga: [tr('베니쇼가'), tr('붉은 생강 절임. 진한 돈코츠에 새콤하게 한 줄기.')], butter: [tr('버터'), tr('뜨거운 국물 위에서 천천히 녹는 한 조각.')],
 };
-const KIND_DESC = { salaryman: '야근 끝에 들르는 한 그릇. 빨리, 그리고 든든하게.', man: '편한 차림의 단골 후보. 맛있으면 친구를 데려온다.', woman: '깔끔한 맛을 좋아한다. 토핑을 꼼꼼히 본다.',
-  student: '용돈을 모아 오는 손님. 양이 많으면 눈이 반짝인다.', grandpa: '옛날 맛을 기억하는 손님. 면은 조금 부드럽게.', grandma: '천천히, 따뜻하게. 국물을 끝까지 마신다.' };
+const KIND_DESC = { salaryman: tr('야근 끝에 들르는 한 그릇. 빨리, 그리고 든든하게.'), man: tr('편한 차림의 단골 후보. 맛있으면 친구를 데려온다.'), woman: tr('깔끔한 맛을 좋아한다. 토핑을 꼼꼼히 본다.'),
+  student: tr('용돈을 모아 오는 손님. 양이 많으면 눈이 반짝인다.'), grandpa: tr('옛날 맛을 기억하는 손님. 면은 조금 부드럽게.'), grandma: tr('천천히, 따뜻하게. 국물을 끝까지 마신다.') };
 const STAMP2 = [ // [아이콘, 이름, 조건, 확인(기록, 저장)]
-  ['bowl', '첫 한 그릇', '라멘을 처음으로 내다', X => X.bowls >= 1], ['fire', '라멘 100그릇', '라멘 100그릇을 내다', X => X.bowls >= 100],
-  ['happy', '100명의 미소', '손님 100명을 만족시키다', X => X.happy >= 100], ['chopsticks', '라멘 5종', '다섯 가지 라멘을 모두 만들어 보다', (X, D) => Object.keys(DEX2_RAMEN).every(k => D.seen['r:' + k])],
-  ['egg', '토핑 박사', '모든 재료를 써 보다', (X, D) => Object.keys(DEX2_TOP).every(k => D.seen['t:' + k])], ['money', '대박 난 날', '하루 매출 ¥15,000', X => X.bestSales >= 15000],
-  ['medal', '화난 손님 0', '손님 5명 이상, 화난 손님 없이 하루 영업', X => X.perfect >= 1], ['glowstar', '별 다섯 개', '하루 별점 ★★★★★', X => X.fiveStar >= 1],
-  ['eyes', '골목의 얼굴들', '서로 다른 손님 20명을 만나다', (X, D) => Object.keys(D.cust).length >= 20], ['build', '가게 단장 끝', '상점 물건을 모두 설치하다', (X, D, S) => SHOP.every(it => S.owned[it.id])],
-  ['book', '노트 1장', '할아버지 노트 1장을 열다', (X, D, S) => NOTE2[0][5](S)],
-  ['noodles', '한 덩이 더!', '하카타에서 카에다마를 10번 내다', X => (X.kae ?? 0) >= 10], ['plane', '하카타 진출', '전국 지도에서 하카타로 가게를 옮기다', () => hakataVisited()],
+  ['bowl', tr('첫 한 그릇'), tr('라멘을 처음으로 내다'), X => X.bowls >= 1], ['fire', tr('라멘 100그릇'), tr('라멘 100그릇을 내다'), X => X.bowls >= 100],
+  ['happy', tr('100명의 미소'), tr('손님 100명을 만족시키다'), X => X.happy >= 100], ['chopsticks', tr('라멘 5종'), tr('다섯 가지 라멘을 모두 만들어 보다'), (X, D) => Object.keys(DEX2_RAMEN).every(k => D.seen['r:' + k])],
+  ['egg', tr('토핑 박사'), tr('모든 재료를 써 보다'), (X, D) => Object.keys(DEX2_TOP).every(k => D.seen['t:' + k])], ['money', tr('대박 난 날'), tr('하루 매출 ¥15,000'), X => X.bestSales >= 15000],
+  ['medal', tr('화난 손님 0'), tr('손님 5명 이상, 화난 손님 없이 하루 영업'), X => X.perfect >= 1], ['glowstar', tr('별 다섯 개'), tr('하루 별점 ★★★★★'), X => X.fiveStar >= 1],
+  ['eyes', tr('골목의 얼굴들'), tr('서로 다른 손님 20명을 만나다'), (X, D) => Object.keys(D.cust).length >= 20], ['build', tr('가게 단장 끝'), tr('상점 물건을 모두 설치하다'), (X, D, S) => SHOP.every(it => S.owned[it.id])],
+  ['book', tr('노트 1장'), tr('할아버지 노트 1장을 열다'), (X, D, S) => NOTE2[0][5](S)],
+  ['noodles', tr('한 덩이 더!'), tr('하카타에서 카에다마를 10번 내다'), X => (X.kae ?? 0) >= 10], ['plane', tr('하카타 진출'), tr('전국 지도에서 하카타로 가게를 옮기다'), () => hakataVisited()],
 ];
 const DEX2 = (() => { const d = store.get('ramen2d-dex', {}); return { seen: {}, cnt: {}, cust: {}, fresh: [], ...d }; })();
 const dex2Save = () => store.set('ramen2d-dex', DEX2);
 function dex2Mark(key, name) { // 처음이면 노트에 새 쪽
   if (DEX2.seen[key]) return;
   DEX2.seen[key] = 1; DEX2.fresh.push(key); if (G) (G.dexNew ??= []).push(name);
-  toast(`<img class="ei" src="img/icons2d/note.png" alt=""> 노트에 새 쪽 — <b>${name}</b>`, 'good');
+  toast(`<img class="ei" src="img/icons2d/note.png" alt=""> ${tr('노트에 새 쪽 — <b>{0}</b>', { 0: name })}`, 'good');
 }
 function dex2Check() {
   const S = loadSave(), X = DEX2.cnt;
-  for (const [ic, name, , ok] of STAMP2) if (!DEX2.seen['s:' + ic] && ok(X, DEX2, S)) { DEX2.seen['s:' + ic] = 1; DEX2.fresh.push('s:' + ic); if (G) (G.dexNew ??= []).push(`<img class="ei" src="img/stamps2d/${ic}.png" alt=""> ` + name); toast(`<img class="ei" src="img/stamps2d/${ic}.png" alt=""> 도장 획득 — <b>${name}</b>`, 'good'); Sound.ding?.(); }
+  for (const [ic, name, , ok] of STAMP2) if (!DEX2.seen['s:' + ic] && ok(X, DEX2, S)) { DEX2.seen['s:' + ic] = 1; DEX2.fresh.push('s:' + ic); if (G) (G.dexNew ??= []).push(`<img class="ei" src="img/stamps2d/${ic}.png" alt=""> ` + name); toast(`<img class="ei" src="img/stamps2d/${ic}.png" alt=""> ${tr('도장 획득 — <b>{0}</b>', { 0: name })}`, 'good'); Sound.ding?.(); }
 }
 function dex2Served(c, b, res) { // 라멘을 낼 때마다: 라멘 · 재료 · 손님
   const X = DEX2.cnt; X.bowls = (X.bowls ?? 0) + 1; if (res === 'happy') X.happy = (X.happy ?? 0) + 1;
   const rk = HAKATA && b.broth && b.kind() === 'tonkotsu' ? 'hakata' : b.broth ? b.kind() : null;
   if (res !== 'angry' && rk && DEX2_RAMEN[rk]) dex2Mark('r:' + rk, DEX2_RAMEN[rk][2] ?? RAMEN[rk].name);
   for (const t of b.top) if (DEX2_TOP[t]) dex2Mark('t:' + t, DEX2_TOP[t][0]);
-  if (b.chashu.length) dex2Mark('t:chashu', '챠슈');
-  if (b.wok) dex2Mark('t:butter', '버터');
+  if (b.chashu.length) dex2Mark('t:chashu', tr('챠슈'));
+  if (b.wok) dex2Mark('t:butter', tr('버터'));
   const key = c.still ?? c.kind, C = DEX2.cust[key] ?? (DEX2.cust[key] = { n: 0, first: G.day, fav: {} });
   if (!C.n) dex2Mark('c:' + key, custName(c));
   C.n++; C.fav[c.order.ramen] = (C.fav[c.order.ramen] ?? 0) + 1;
+  if (regOf(c) && REG_STEPS.includes(C.n)) { const L = regLevel(C.n); toast(`<img class="ei" src="img/icons2d/happy.png" alt=""> ${tr('{0}의 {1}이 됐어요! 다음에 오면 이야기를 들려줄 거예요', { 0: regOf(c).name(), 1: REG_LV()[L - 1] })}`, 'good'); (G.dexNew ??= []).push(`<img class="ei" src="img/icons2d/happy.png" alt=""> ${regOf(c).name()} · ${REG_LV()[L - 1]}`); }
   dex2Check(); dex2Save();
 }
 function dex2Kae() { DEX2.cnt.kae = (DEX2.cnt.kae ?? 0) + 1; dex2Check(); dex2Save(); }
@@ -1516,13 +1588,20 @@ function showNotes(tab = 'notes') {
   let body = '';
   if (tab === 'notes') body = '<div class="pages">' + NOTE2.map(([r, ch, title, text, how, ok]) => { const open = ok(S);
     return `<div class="dpage ${open ? '' : 'locked'}"><img src="img/dex/reg_${r}.jpg" alt="" loading="lazy"><div><h3>${ch} ${open ? title : '<img class="ei" src="img/icons2d/lock.png" alt="">'}</h3><p>${open ? text.replaceAll('\n', '<br>') : how}</p></div></div>`; }).join('') + '</div>';
-  else if (tab === 'ramen') body = '<div class="dgrid">' + Object.entries(DEX2_RAMEN).map(([k, [im, t, nm]]) => card(`img/dex/${im}.png`, nm ?? RAMEN[k].name, t, D['r:' + k], 'r:' + k, '', '아직 끓여 보지 못한 라멘')).join('') + '</div>';
-  else if (tab === 'top') body = '<div class="dgrid">' + Object.entries(DEX2_TOP).map(([k, [n, t]]) => card(`img/icons/${k === 'chashu' ? 'chashu1' : k}.png`, n, t, D['t:' + k], 't:' + k, '', '아직 올려 보지 못한 재료')).join('') + '</div>';
+  else if (tab === 'ramen') body = '<div class="dgrid">' + Object.entries(DEX2_RAMEN).map(([k, [im, t, nm]]) => card(`img/dex/${im}.png`, nm ?? RAMEN[k].name, t, D['r:' + k], 'r:' + k, '', tr('아직 끓여 보지 못한 라멘'))).join('') + '</div>';
+  else if (tab === 'top') body = '<div class="dgrid">' + Object.entries(DEX2_TOP).map(([k, [n, t]]) => card(`img/icons/${k === 'chashu' ? 'chashu1' : k}.png`, n, t, D['t:' + k], 't:' + k, '', tr('아직 올려 보지 못한 재료'))).join('') + '</div>';
   else if (tab === 'cust') body = '<div class="dgrid cust">' + custList().map(c => { const C = DEX2.cust[c.key], fav = C ? Object.entries(C.fav).sort((a, b) => b[1] - a[1])[0] : null;
-    return card(c.img, c.name, c.desc ?? (fav ? `좋아하는 라멘: ${RAMEN[fav[0]].name}` : ''), C?.n, 'c:' + c.key, C?.n ? `<em>Day ${C.first}에 처음 · ${C.n}번 방문</em>` : '', '아직 만나지 못한 손님'); }).join('') + '</div>';
+    const RG = !HAKATA && REGULARS[c.key], lv = RG && C ? regLevel(C.n) : 0;
+    if (RG && C?.n) return card(c.img, lv ? RG.name() : c.name, (C.told ? RG.story().slice(0, C.told).map(t => `「${t}」`).join('<br>') : '') || (fav ? tr('좋아하는 라멘: {0}', { 0: RAMEN[fav[0]].name }) : ''), C.n, 'c:' + c.key,
+      `<em>${lv ? `<span class="lv lv${lv}">${REG_LV()[lv - 1]}</span> ` : ''}${tr('{0}번 방문', { 0: C.n })}${lv < 3 ? ' · ' + tr('다음 단계까지 {0}번', { 0: REG_STEPS[lv] - C.n }) : ''}</em>`, '');
+    return card(c.img, c.name, c.desc ?? (fav ? `${tr('좋아하는 라멘: {0}', { 0: RAMEN[fav[0]].name })}` : ''), C?.n, 'c:' + c.key, C?.n ? `${tr('<em>Day {0}에 처음 · {1}번 방문</em>', { 0: C.first, 1: C.n })}` : '', tr('아직 만나지 못한 손님')); }).join('') + '</div>';
+  else if (tab === 'letters') body = '<div class="pages letters">' + `<div class="dpage letter"><img src="img/chars2d/gp_master.png" alt=""><div><h3>${tr('가게를 맡기며')}</h3><p>${INTRO.map(P => P.t()).join(' ')}</p></div></div>` + LETTERS.map((L, i) => i < lettersGot()
+      ? `<div class="dpage letter" data-i="${i}"><img src="${letterImg(L)}" alt=""><div><h3>${L.title()}</h3><p>${L.text()}</p><p class="gift">${tr('함께 온 것: {0}', { 0: L.rt() })}</p></div></div>`
+      : `<div class="dpage letter locked"><img src="${letterImg(L)}" alt=""><div><h3><img class="ei" src="img/icons2d/lock.png" alt=""> ${tr('편지 {0}', { 0: i + 1 })}</h3><p>${tr('노트가 {0}쪽이 되면 도착해요 (지금 {1}쪽)', { 0: L.need, 1: T.all[0] })}</p></div></div>`).join('') + '</div>';
   else body = '<div class="dgrid stamp">' + STAMP2.map(([ic, n, how]) => card(`img/stamps2d/${ic}.png`, n, how, D['s:' + ic], 's:' + ic, '', how)).join('') + '</div>';
-  const tabs = [['notes', '비법'], ['ramen', '라멘'], ['top', '재료'], ['cust', '손님'], ['stamp', '도장']];
-  el.innerHTML = `<div class="sbox book paper"><div class="shd"><b><img class="ei" src="img/icons2d/note.png" alt=""> 할아버지의 비법 노트</b><span>${T.all[0]} / ${T.all[1]} 쪽</span><button class="x" id="nClose">✕</button></div>
+  const tabs = [['notes', tr('비법')], ['letters', tr('편지')], ['ramen', tr('라멘')], ['top', tr('재료')], ['cust', tr('손님')], ['stamp', tr('도장')]];
+  T.letters = [lettersGot() + 1, LETTERS.length + 1]; // 편지는 쪽 수에 안 셈 (처음 편지 포함)
+  el.innerHTML = `<div class="sbox book paper"><div class="shd"><b><img class="ei" src="img/icons2d/note.png" alt=""> ${tr('할아버지의 비법 노트</b>')}<span>${tr('{0} / {1} 쪽', { 0: T.all[0], 1: T.all[1] })}</span><button class="x" id="nClose">✕</button></div>
     <div class="ntabs">${tabs.map(([k, n]) => `<button data-t="${k}" class="${k === tab ? 'on' : ''}">${n} <small>${T[k][0]}/${T[k][1]}</small>${[...fresh].some(f => (k === 'notes' ? false : f.startsWith({ ramen: 'r:', top: 't:', cust: 'c:', stamp: 's:' }[k]))) ? '<i></i>' : ''}</button>`).join('')}</div>
     <div class="nbody">${body}</div></div>`;
   H.appendChild(el);
@@ -1536,10 +1615,10 @@ function showShop() { // 가게 단장(상점): 가게 홈 위에 뜨는 종이 
   const save = loadSave(), H = $('home');
   H.querySelector('.shop')?.remove();
   const el = document.createElement('div'); el.className = 'shop';
-  el.innerHTML = `<div class="sbox paper fix"><div class="shd"><b><img class="ei" src="img/icons2d/build.png" alt=""> 가게 단장</b><span>고치면 내일 영업부터 바로 효과가 나요</span><span class="money"><img src="img/icons2d/money.png" alt=""> ¥${save.money.toLocaleString()}</span><button class="x" id="sClose">✕</button></div>
+  el.innerHTML = `<div class="sbox paper fix"><div class="shd"><b><img class="ei" src="img/icons2d/build.png" alt=""> ${tr('가게 단장</b>')}<span>${tr('고치면 내일 영업부터 바로 효과가 나요')}</span><span class="money"><img src="img/icons2d/money.png" alt=""> ¥${save.money.toLocaleString()}</span><button class="x" id="sClose">✕</button></div>
     <div class="items">${SHOP.map(it => { const own = save.owned[it.id], lock = save.day < (it.from ?? 1), poor = save.money < it.price;
       return `<div class="item ${own ? 'own' : ''}"><div class="ic"><img src="img/icons2d/${it.img}.png" alt=""></div><div class="tx"><b>${it.name}</b><small>${it.desc}</small></div>
-        ${own ? '<span class="st ok">설치 끝 ✓</span>' : lock ? `<span class="st">Day ${it.from}부터</span>` : `<button class="buy" data-id="${it.id}" ${poor ? 'disabled' : ''}>¥${it.price.toLocaleString()}${poor ? '<small>돈이 모자라요</small>' : ''}</button>`}</div>`; }).join('')}</div></div>`;
+        ${own ? tr('<span class="st ok">설치 끝 ✓</span>') : lock ? `<span class="st">${tr('Day {0}부터', { 0: it.from })}</span>` : `<button class="buy" data-id="${it.id}" ${poor ? 'disabled' : ''}>¥${it.price.toLocaleString()}${poor ? tr('<small>돈이 모자라요</small>') : ''}</button>`}</div>`; }).join('')}</div></div>`;
   H.appendChild(el);
   $('sClose').onclick = () => { el.remove(); showHome(); };
   el.onclick = e => { if (e.target === el) { el.remove(); showHome(); } };
@@ -1547,11 +1626,11 @@ function showShop() { // 가게 단장(상점): 가게 홈 위에 뜨는 종이 
     const it = SHOP.find(x => x.id === b.dataset.id), sv = loadSave();
     if (sv.owned[it.id] || sv.money < it.price) return;
     store.set(SAVE_KEY, { ...sv, money: sv.money - it.price, owned: { ...sv.owned, [it.id]: true } });
-    Sound.init(); Sound.happy?.(); toast(`<img class="ei" src="img/icons2d/${it.img}.png" alt=""> ${it.name} 설치 완료! 내일 영업부터 효과가 나요`, 'good');
+    Sound.init(); Sound.happy?.(); toast(`<img class="ei" src="img/icons2d/${it.img}.png" alt=""> ${tr('{0} 설치 완료! 내일 영업부터 효과가 나요', { 0: it.name })}`, 'good');
     showShop();
   });
 }
-const LOAD_LINES = ['가게 문 여는 중…', '육수 끓이는 중…', '면 삶을 물 올리는 중…', '챠슈 써는 중…', '손님 맞을 준비 중…'];
+const LOAD_LINES = [tr('가게 문 여는 중…'), tr('육수 끓이는 중…'), tr('면 삶을 물 올리는 중…'), tr('챠슈 써는 중…'), tr('손님 맞을 준비 중…')];
 function titleProgress(p) {
   const bar = $('tLoadBar'), tx = $('tLoadTxt'); if (!bar) return;
   bar.style.width = Math.round(p * 100) + '%';
@@ -1559,15 +1638,88 @@ function titleProgress(p) {
 }
 function titleMenu() { // 다 불러온 뒤: 이어하기 / 처음부터 · 가게 문 열기
   const save = loadSave(), cont = save.day > 1, T = $('title');
-  $('tMenu').innerHTML = cont ? `<button class="btn green" id="tContinue">이어하기<small>${HAKATA ? '하카타 · ' : ''}Day ${save.day} · ¥${save.money.toLocaleString()}</small></button><button class="sub2" id="tReset">처음부터 하기</button>`
-    : `<button class="btn" id="tNew">가게 문 열기<small>할아버지의 가게, 오늘부터 내가</small></button>`;
+  $('tMenu').innerHTML = cont ? `<button class="btn green" id="tContinue">${tr('이어하기<small>{0}Day {1} · ¥{2}</small>', { 0: HAKATA ? tr('하카타 · ') : '', 1: save.day, 2: save.money.toLocaleString() })}</button><button class="sub2" id="tReset">${tr('처음부터 하기')}</button>`
+    : `<button class="btn" id="tNew">${tr('가게 문 열기<small>할아버지의 가게, 오늘부터 내가</small>')}</button>`;
   const go = () => { Sound.init(); Sound.wake?.(); T.classList.add('out'); setTimeout(() => T.classList.add('hidden'), 500); G.title = false; newDay(); showHome(); };
+  const goNew = () => { // 처음 시작: 할아버지의 편지를 읽고 가게로 (하카타는 바로)
+    if (HAKATA) return go();
+    Sound.init(); Sound.wake?.(); T.classList.add('out'); setTimeout(() => T.classList.add('hidden'), 500); G.title = false;
+    showIntro(() => { newDay(); showHome(); });
+  };
   let arrive = null; try { arrive = sessionStorage.getItem('ramen2d-arrive'); sessionStorage.removeItem('ramen2d-arrive'); } catch (e) { /* 저장 불가 */ }
-  if (arrive) { go(); toast(arrive === 'fukuoka-new' ? '<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타에 도착! <img class="ei" src="img/icons2d/note.png" alt=""> 노트 2장 「속도」가 열렸어요' : arrive === 'fukuoka' ? '<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타 가게로 왔어요' : '<img class="ei" src="img/icons2d/train.png" alt=""> 도쿄 골목 가게로 돌아왔어요', 'good'); return; }
+  if (arrive) { go(); toast(arrive === 'fukuoka-new' ? tr('<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타에 도착! <img class="ei" src="img/icons2d/note.png" alt=""> 노트 2장 「속도」가 열렸어요') : arrive === 'fukuoka' ? tr('<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타 가게로 왔어요') : tr('<img class="ei" src="img/icons2d/train.png" alt=""> 도쿄 골목 가게로 돌아왔어요'), 'good'); return; }
   if (cont) {
     $('tContinue').onclick = go;
-    $('tReset').onclick = e => { const b = e.currentTarget; if (!b.classList.contains('warn')) { b.classList.add('warn'); b.textContent = '정말요? 기록이 지워져요 — 한 번 더 누르면 Day 1부터'; return; } store.set(SAVE_KEY, { ...SAVE0, ...(HAKATA ? { money: HK_START } : {}) }); go(); };
-  } else $('tNew').onclick = go;
+    $('tReset').onclick = e => { const b = e.currentTarget; if (!b.classList.contains('warn')) { b.classList.add('warn'); b.textContent = tr('정말요? 기록이 지워져요 — 한 번 더 누르면 Day 1부터'); return; } store.set(SAVE_KEY, { ...SAVE0, ...(HAKATA ? { money: HK_START } : {}) }); goNew(); };
+  } else $('tNew').onclick = goNew;
+}
+// ================= 할아버지의 편지 8통 (노트 쪽 수가 차면 도착 · 보상) =================
+// 할아버지가 도쿄역 → 하카타 → 요코하마 → 삿포로를 지나 돌아오는 길 — 기획서 「성장과 보상」
+const LETTERS = [
+  { need: 5, img: 'gp_travel', title: () => tr('첫 번째 편지 · 도쿄역에서'), text: () => tr('기차를 기다리며 쓴다. 벌써 노트를 몇 쪽 채웠다니, 역시 내 손자다.<br>떠나기 전에 계산대 서랍 맨 아래에 비상금을 넣어 두었다. 급할 때 쓰거라.'), r: { money: 1000 }, rt: () => tr('비상금 ¥1,000') },
+  { need: 12, img: 'gp_master', title: () => tr('두 번째 편지 · 기찻길 위에서'), text: () => tr('창밖을 보다가 우리 가게 국물이 생각났다.<br>국물은 끓이는 게 아니라 <b>고는</b> 거다. 불을 조금 낮추고 기다려라. 손님은 그 차이를 안다.'), r: { price: 50 }, rt: () => tr('비법 「고는 국물」 — 모든 라멘 값 +¥50') },
+  { need: 20, img: 'gp_yatai', title: () => tr('세 번째 편지 · 하카타 야타이에서'), text: () => tr('하카타에 왔다. 나카스 강가 야타이에서 이 편지를 쓴다.<br>여기 사람들은 기다리지 않아. 그래도 웃으며 기다려 주는 손님이 있다면, 그건 가게가 <b>따뜻해서</b>다.'), r: { patience: 0.08 }, rt: () => tr('비법 「따뜻한 가게」 — 손님이 8% 더 기다려 줘요') },
+  { need: 30, img: 'gp_yatai', title: () => tr('네 번째 편지 · 옛 친구'), text: () => tr('하카타에서 옛 친구 겐을 만났다. 젊을 때 같이 면을 삶던 녀석이지.<br>네 이야기를 했더니, 언젠가 네가 오면 가게 자리를 빌려주겠다더라. 밑천에 보태라고 조금 보낸다.'), r: { money: 3000 }, rt: () => tr('할아버지의 용돈 ¥3,000') },
+  { need: 40, img: 'gp_travel', title: () => tr('다섯 번째 편지 · 요코하마 바닷가'), text: () => tr('요코하마는 바람이 짜다. 여기 라멘은 손님이 면 굳기도, 기름도, 간도 다 고른단다.<br>손님의 말을 <b>먼저 들어라</b>. 들어 주는 가게에 팁이 모인다.'), r: { tip: 100 }, rt: () => tr('비법 「먼저 듣기」 — 만족한 손님 팁 +¥100') },
+  { need: 50, img: 'gp_master', title: () => tr('여섯 번째 편지 · 오래된 사진'), text: () => tr('짐을 정리하다가 가게를 처음 연 날 찍은 사진이 나왔다. 그때 나도 너만큼 서툴렀지.<br>가게 벽에 걸어 두거라. 힘든 날엔 이 얼굴을 보고 웃어라.'), r: { money: 2000, photo: true }, rt: () => tr('할아버지 사진 액자 + ¥2,000') },
+  { need: 60, img: 'gp_travel', title: () => tr('일곱 번째 편지 · 삿포로의 눈'), text: () => tr('삿포로는 눈이 펑펑 온다. 추운 날 라멘은 불맛이 반이다.<br>불은 마음을 따른다. 서두르지 말고, 고기가 부르는 <b>소리</b>를 들어라.'), r: { grill: 0.04 }, rt: () => tr('비법 「불의 소리」 — 챠슈가 알맞게 구워지는 구간이 넓어져요') },
+  { need: 66, img: 'gp_taste', title: () => tr('마지막 편지 · 돌아가는 길'), text: () => tr('노트가 다 찼다는 소식을 들었다. 이제 돌아갈 때가 됐구나.<br>마지막 장은 네 몫이다. 네 라멘을 정하거든 불러 다오. 제일 먼저 달려가마.'), r: { last: true }, rt: () => tr('노트 마지막 장 「인생 라멘」이 기다려요') },
+];
+const lettersGot = () => store.get('ramen2d-letters', { got: 0 }).got; // 도쿄·하카타 함께 (노트처럼)
+function letterBonus() {
+  const b = { price: 0, patience: 0, tip: 0, grill: 0, photo: false };
+  for (const L of LETTERS.slice(0, lettersGot())) { b.price += L.r.price ?? 0; b.patience += L.r.patience ?? 0; b.tip += L.r.tip ?? 0; b.grill += L.r.grill ?? 0; if (L.r.photo) b.photo = true; }
+  return b;
+}
+const letterImg = L => `img/chars2d/${L.img}.${L.img === 'gp_yatai' ? 'jpg' : 'png'}`;
+// 가게로 돌아왔을 때: 노트 쪽 수가 다음 편지 기준을 넘었으면 편지가 도착 (여러 통이면 차례로)
+function checkLetters() {
+  const i = lettersGot(), L = LETTERS[i];
+  if (!L || dex2Totals().all[0] < L.need || $('home').classList.contains('hidden')) return;
+  setTimeout(() => showLetter(i, true), 500);
+}
+function showLetter(i, arriving) {
+  const L = LETTERS[i], O = $('over');
+  O.classList.remove('hidden'); O.classList.add('intro');
+  O.innerHTML = `<div class="paperWrap"><div class="card paper letter">
+    <div class="pic"><img src="${letterImg(L)}" alt=""${L.img === 'gp_yatai' ? ' class="scene"' : ''}></div>
+    <div class="txt"><div class="jp">${arriving ? tr('할아버지의 편지가 왔어요!') : '祖父の手紙'}</div><h2>${L.title()}</h2><p>${L.text()}</p>
+      <div class="gift"><img class="ei" src="img/icons2d/sparkle.png" alt=""> ${tr('함께 온 것: {0}', { 0: L.rt() })}</div>
+      <div class="foot"><span class="dots">${tr('편지 {0} / {1}', { 0: i + 1, 1: LETTERS.length })}</span><button class="btn green" id="lNext">${arriving ? tr('받기') : tr('닫기')}</button></div></div></div></div>`;
+  $('lNext').onclick = () => {
+    O.classList.remove('intro'); O.classList.add('hidden'); O.innerHTML = '';
+    if (!arriving) return;
+    store.set('ramen2d-letters', { got: i + 1 });
+    if (L.r.money) { const sv = loadSave(); store.set(SAVE_KEY, { ...sv, money: sv.money + L.r.money }); }
+    applyShop(loadSave().owned); renderDecor(); Sound.happy?.();
+    toast(`<img class="ei" src="img/icons2d/note.png" alt=""> ${tr('노트 「편지」에 꽂아 두었어요')}`, 'good');
+    showHome(); // 돈·사진 반영, 다음 편지도 있으면 이어서
+  };
+}
+
+// ================= 할아버지의 편지 (처음 시작) =================
+// 할아버지는 가게와 비법 노트를 손자에게 맡기고 전국 라멘 여행을 떠났다 — 기획서 「이야기」
+const INTRO = [
+  { img: 'gp_master', t: () => tr('손자야, 잘 지내지?<br>이 편지를 읽고 있다면, 가게 열쇠는 이제 네 손에 있겠구나.') },
+  { img: 'gp_travel', t: () => tr('나는 젊은 시절 라멘을 배운 곳들을 다시 걸어 보려고 길을 떠난다.<br>하카타, 요코하마, 삿포로… 가는 곳마다 편지를 보내마.') },
+  { img: 'son_letter', t: () => tr('가게와 함께 내 <b>비법 노트</b>를 두고 간다.<br>손님 한 사람 한 사람의 얼굴을 잘 보거라. 노트를 채우다 보면 네 라멘이 보일 게다.') },
+  { img: 'son_ladle', t: () => tr('노트의 마지막 장은 비워 두었다.<br><b>너만의 인생 라멘</b>을 찾거든, 그때 꼭 한 그릇 대접해 다오.'), sign: true },
+];
+function showIntro(done) {
+  let page = 0;
+  const O = $('over'); O.classList.remove('hidden'); O.classList.add('intro');
+  const draw = () => {
+    const P = INTRO[page], last = page === INTRO.length - 1;
+    O.innerHTML = `<div class="paperWrap"><div class="card paper letter"><button class="skip" id="lSkip">${tr('건너뛰기')}</button>
+      <div class="pic"><img src="img/chars2d/${P.img}.png" alt=""></div>
+      <div class="txt"><div class="jp">祖父の手紙</div><h2>${tr('할아버지의 편지')}</h2><p>${P.t()}</p>${P.sign ? `<p class="sign">${tr('— 여행길에서, 할아버지가')}</p>` : ''}
+        <div class="foot"><span class="dots">${INTRO.map((_, i) => `<i class="${i === page ? 'on' : ''}"></i>`).join('')}</span><button class="btn green" id="lNext">${last ? tr('가게 문 열기') : tr('다음 ▶')}</button></div></div></div></div>`;
+    $('lNext').onclick = next; $('lSkip').onclick = finish;
+  };
+  const next = () => { if (page < INTRO.length - 1) { page++; draw(); Sound.pick?.(); } else finish(); };
+  const key = e => { if (['Space', 'Enter', 'ArrowRight'].includes(e.code)) { e.preventDefault(); next(); } else if (e.code === 'Escape') finish(); };
+  function finish() { removeEventListener('keydown', key); O.classList.remove('intro'); O.classList.add('hidden'); O.innerHTML = ''; done(); }
+  addEventListener('keydown', key); draw();
 }
 function dayStars(r) { // 오늘 별점(1~5): 만족 1점 · 보통 0.5점 · 화남 0점의 평균
   const n = r.happy + r.normal + r.angry; if (!n) return 0;
@@ -1576,16 +1728,16 @@ function dayStars(r) { // 오늘 별점(1~5): 만족 1점 · 보통 0.5점 · �
 function fxHtml(guests) { // 마감 결산: 오늘 가게 단장이 해 준 일
   if (!Object.keys(UP).length) return '';
   const F = G.fx, I = n => `<img class="ei" src="img/icons2d/${n}.png" alt="">`, L = [], names = (...a) => a.filter(Boolean).join(' · ');
-  if (UP.noren || UP.chair) L.push([UP.noren ? 'noren' : 'chair', `${names(UP.noren && '새 노렌', UP.chair && '푹신한 의자')} 덕분에 늦지 않게 받은 손님 <b>${F.wait}명</b>`]);
-  if (UP.timer) L.push(['timer', `면 타이머 덕분에 딱 맞게 삶은 면 <b>${F.noodle}그릇</b>`]);
-  if (UP.grill) L.push(['fire', `손질한 그릴 덕분에 알맞게 구운 챠슈 <b>${F.grill}장</b>`]);
-  if (UP.wok) L.push(['wokfire', `센 웍 불 덕분에 알맞게 볶은 야채 <b>${F.wok}번</b>`]);
-  if (UP.bones) L.push(['pot', `좋은 뼈 국물값 <b>+¥${F.price.toLocaleString()}</b>`]);
-  if (UP.card || UP.chop) L.push([UP.card ? 'card' : 'chopsticks', `${names(UP.card && '도장 카드', UP.chop && '좋은 젓가락')} 덕분에 받은 팁 <b>+¥${F.tip.toLocaleString()}</b>`]);
-  if (UP.bulk) L.push(['crate', `도매 거래로 아낀 재료비 <b>¥${F.cost.toLocaleString()}</b>`]);
-  if (UP.neko) L.push(['cat', `복고양이가 불러온 손님 약 <b>${Math.round(guests * 0.15)}명</b>`]);
+  if (UP.noren || UP.chair) L.push([UP.noren ? 'noren' : 'chair', `${tr('{0} 덕분에 늦지 않게 받은 손님 <b>{1}명</b>', { 0: names(UP.noren && tr('새 노렌'), UP.chair && tr('푹신한 의자')), 1: F.wait })}`]);
+  if (UP.timer) L.push(['timer', `${tr('면 타이머 덕분에 딱 맞게 삶은 면 <b>{0}그릇</b>', { 0: F.noodle })}`]);
+  if (UP.grill) L.push(['fire', `${tr('손질한 그릴 덕분에 알맞게 구운 챠슈 <b>{0}장</b>', { 0: F.grill })}`]);
+  if (UP.wok) L.push(['wokfire', `${tr('센 웍 불 덕분에 알맞게 볶은 야채 <b>{0}번</b>', { 0: F.wok })}`]);
+  if (UP.bones) L.push(['pot', `${tr('좋은 뼈 국물값 <b>+¥{0}</b>', { 0: F.price.toLocaleString() })}`]);
+  if (UP.card || UP.chop) L.push([UP.card ? 'card' : 'chopsticks', `${tr('{0} 덕분에 받은 팁 <b>+¥{1}</b>', { 0: names(UP.card && tr('도장 카드'), UP.chop && tr('좋은 젓가락')), 1: F.tip.toLocaleString() })}`]);
+  if (UP.bulk) L.push(['crate', `${tr('도매 거래로 아낀 재료비 <b>¥{0}</b>', { 0: F.cost.toLocaleString() })}`]);
+  if (UP.neko) L.push(['cat', `${tr('복고양이가 불러온 손님 약 <b>{0}명</b>', { 0: Math.round(guests * 0.15) })}`]);
   const won = F.price + F.tip + (UP.bulk ? F.cost : 0);
-  return `<div class="fxbox"><div class="h">${I('build')} 가게 단장이 한 일${won ? ` · 오늘 <b>+¥${won.toLocaleString()}</b>` : ''}</div>${L.map(([ic, t]) => `<div class="r">${I(ic)} ${t}</div>`).join('')}</div>`;
+  return `<div class="fxbox"><div class="h">${tr('{0} 가게 단장이 한 일{1}', { 0: I('build'), 1: won ? ` ${tr('· 오늘 <b>+¥{0}</b>', { 0: won.toLocaleString() })}` : '' })}</div>${L.map(([ic, t]) => `<div class="r">${I(ic)} ${t}</div>`).join('')}</div>`;
 }
 function endDay() {
   if (G.ended) return; G.ended = true; G.running = false; tutHide(); Sound.setBoil(0); Sound.setSizzle(false);
@@ -1598,25 +1750,25 @@ function endDay() {
   dex2DayEnd(guests, stars);
   const voices = G.log.filter(l => l.comment).slice(-2), worst = Object.entries(G.issues).sort((a, b) => b[1] - a[1])[0];
   $('over').classList.remove('hidden');
-  $('over').innerHTML = `<div class="paperWrap"><div class="card result paper"><div class="jp">本日の営業終了</div><h1>Day ${G.day} 마감</h1>
-    <div class="stars" aria-label="별 ${stars}개">${[1, 2, 3, 4, 5].map(i => `<span class="${i <= stars ? 'on' : ''}" style="animation-delay:${0.25 + i * 0.18}s">★</span>`).join('')}</div>
-    <div class="rline">${['', '손님들이 많이 아쉬워했어요', '조금 더 신경 써 봐요', '괜찮은 하루였어요', '손님들이 아주 만족했어요!', `${HAKATA ? '나카스' : '골목'}에 소문이 났어요! 최고의 하루!`][stars] || '오늘은 손님이 없었어요'}</div>
+  $('over').innerHTML = `<div class="paperWrap"><div class="card result paper"><div class="jp">本日の営業終了</div><h1>${tr('Day {0} 마감', { 0: G.day })}</h1>
+    <div class="stars" aria-label="${tr('별 {0}개', { 0: stars })}">${[1, 2, 3, 4, 5].map(i => `<span class="${i <= stars ? 'on' : ''}" style="animation-delay:${0.25 + i * 0.18}s">★</span>`).join('')}</div>
+    <div class="rline">${['', tr('손님들이 많이 아쉬워했어요'), tr('조금 더 신경 써 봐요'), tr('괜찮은 하루였어요'), tr('손님들이 아주 만족했어요!'), `${tr('{0}에 소문이 났어요! 최고의 하루!', { 0: HAKATA ? tr('나카스') : tr('골목') })}`][stars] || tr('오늘은 손님이 없었어요')}</div>
     <div class="cols">
-      <div class="col"><div class="h">손님 ${guests}명</div>
-        <div class="row"><span><img src="img/icons2d/happy.png" alt=""> 만족</span><b>${G.res.happy}</b></div><div class="row"><span><img src="img/icons2d/neutral.png" alt=""> 보통</span><b>${G.res.normal}</b></div><div class="row"><span><img src="img/icons2d/angry.png" alt=""> 화남</span><b>${G.res.angry}</b></div></div>
-      <div class="col"><div class="h">오늘 장부</div>
-        <div class="row"><span>매출</span><b>¥${G.earned.toLocaleString()}</b></div><div class="row"><span>재료비</span><b>−¥${G.cost.toLocaleString()}</b></div>
-        <div class="row big"><span>오늘 번 돈</span><b class="count" data-to="${profit}">¥0</b></div>
-        <div class="row dim"><span>가진 돈</span><b>¥${nextSave.money.toLocaleString()}</b></div></div>
+      <div class="col"><div class="h">${tr('손님 {0}명', { 0: guests })}</div>
+        <div class="row"><span><img src="img/icons2d/happy.png" alt=""> ${tr('만족')}</span><b>${G.res.happy}</b></div><div class="row"><span><img src="img/icons2d/neutral.png" alt=""> ${tr('보통')}</span><b>${G.res.normal}</b></div><div class="row"><span><img src="img/icons2d/angry.png" alt=""> ${tr('화남')}</span><b>${G.res.angry}</b></div></div>
+      <div class="col"><div class="h">${tr('오늘 장부')}</div>
+        <div class="row"><span>${tr('매출')}</span><b>¥${G.earned.toLocaleString()}</b></div><div class="row"><span>${tr('재료비')}</span><b>−¥${G.cost.toLocaleString()}</b></div>
+        <div class="row big"><span>${tr('오늘 번 돈')}</span><b class="count" data-to="${profit}">¥0</b></div>
+        <div class="row dim"><span>${tr('가진 돈')}</span><b>¥${nextSave.money.toLocaleString()}</b></div></div>
     </div>
-    ${voices.length || worst ? `<div class="voices">${voices.map(v => `<div class="v good"><img class="ei" src="img/icons2d/happy.png" alt=""> <b>${v.name}</b> 「${v.comment}」</div>`).join('')}${worst ? `<div class="v tip"><img class="ei" src="img/icons2d/order.png" alt=""> 오늘 가장 많았던 실수: <b>${worst[0]}</b> (${worst[1]}번)</div>` : ''}</div>` : ''}
+    ${voices.length || worst ? `<div class="voices">${voices.map(v => `<div class="v good"><img class="ei" src="img/icons2d/happy.png" alt=""> <b>${v.name}</b> 「${v.comment}」</div>`).join('')}${worst ? `<div class="v tip"><img class="ei" src="img/icons2d/order.png" alt=""> ${tr('오늘 가장 많았던 실수: <b>{0}</b> ({1}번)', { 0: worst[0], 1: worst[1] })}</div>` : ''}</div>` : ''}
     ${fxHtml(guests)}
-    ${newMenu.length || newTops.length ? `<div class="unlock"><img class="ei" src="img/icons2d/sparkle.png" alt=""> 내일부터 ${[...newMenu.map(r => RAMEN[r].name + ' 라멘'), ...newTops.map(k => TOPPINGS[k])].join(' · ')} 시작!</div>` : ''}
-    ${!HAKATA && !hkWas && hakataOpen() ? '<div class="unlock best"><img class="ei" src="img/icons2d/map.png" alt=""> 하카타 가는 길이 열렸어요! 가게의 전국 지도를 눌러 보세요</div>' : ''}
-    ${G.kae ? `<div class="unlock"><img class="ei" src="img/icons2d/noodles.png" alt=""> 카에다마 ${G.kae}번 (¥${(G.kae * 150).toLocaleString()})</div>` : ''}
-    ${profit > save.best && G.day > 1 ? '<div class="unlock best"><img class="ei" src="img/icons2d/trophy.png" alt=""> 하루 최고 수익 기록!</div>' : ''}
-    ${G.dexNew?.length ? `<div class="unlock note"><img class="ei" src="img/icons2d/note.png" alt=""> 노트에 새로 적힌 쪽 ${G.dexNew.length}개 — ${G.dexNew.slice(0, 4).join(' · ')}${G.dexNew.length > 4 ? ' …' : ''}</div>` : ''}
-    <button class="btn green" id="next">가게로 돌아가기</button></div></div>`;
+    ${newMenu.length || newTops.length ? `<div class="unlock"><img class="ei" src="img/icons2d/sparkle.png" alt=""> ${tr('내일부터 {0} 시작!', { 0: [...newMenu.map(r => RAMEN[r].name + tr(' 라멘')), ...newTops.map(k => TOPPINGS[k])].join(' · ') })}</div>` : ''}
+    ${!HAKATA && !hkWas && hakataOpen() ? tr('<div class="unlock best"><img class="ei" src="img/icons2d/map.png" alt=""> 하카타 가는 길이 열렸어요! 가게의 전국 지도를 눌러 보세요</div>') : ''}
+    ${G.kae ? `<div class="unlock"><img class="ei" src="img/icons2d/noodles.png" alt=""> ${tr('카에다마 {0}번 (¥{1})', { 0: G.kae, 1: (G.kae * 150).toLocaleString() })}</div>` : ''}
+    ${profit > save.best && G.day > 1 ? tr('<div class="unlock best"><img class="ei" src="img/icons2d/trophy.png" alt=""> 하루 최고 수익 기록!</div>') : ''}
+    ${G.dexNew?.length ? `<div class="unlock note"><img class="ei" src="img/icons2d/note.png" alt=""> ${tr('노트에 새로 적힌 쪽 {0}개 — {1}{2}', { 0: G.dexNew.length, 1: G.dexNew.slice(0, 4).join(' · '), 2: G.dexNew.length > 4 ? ' …' : '' })}</div>` : ''}
+    <button class="btn green" id="next">${tr('가게로 돌아가기')}</button></div></div>`;
   const cnt = $('over').querySelector('.count'), to = profit, t0 = performance.now();
   (function up(t) { const k = Math.min(1, (t - t0) / 1100); cnt.textContent = (to < 0 ? '−' : '') + '¥' + Math.round(Math.abs(to) * (1 - (1 - k) ** 3)).toLocaleString(); if (k < 1) requestAnimationFrame(up); })(t0);
   if (stars >= 4) Sound.happy?.();
@@ -1650,9 +1802,9 @@ function pauseGame() {
   if (!G?.running || G.paused || G.ended) return;
   G.paused = true; Sound.setBoil(0); Sound.setSizzle(false);
   $('over').classList.remove('hidden');
-  $('over').innerHTML = `<div class="paperWrap"><div class="card paper pause"><div class="jp">一休み</div><h1>잠깐 쉬는 중</h1>
-    <p>Day ${G.day} · ${G.time >= CFG.dayLength ? '마감 정리 중' : clockTxt(G.time)}<br>시계도, 손님도, 면 솥도 모두 멈춰 있어요.</p>
-    <button class="btn green" id="resume">계속하기</button>${FINE_POINTER ? '<div class="hint2">P · Space · Esc 로도 계속해요</div>' : ''}</div></div>`;
+  $('over').innerHTML = `<div class="paperWrap"><div class="card paper pause"><div class="jp">一休み</div><h1>${tr('잠깐 쉬는 중')}</h1>
+    <p>${tr('Day {0} · {1}<br>시계도, 손님도, 면 솥도 모두 멈춰 있어요.', { 0: G.day, 1: G.time >= CFG.dayLength ? tr('마감 정리 중') : clockTxt(G.time) })}</p>
+    <button class="btn green" id="resume">${tr('계속하기')}</button>${FINE_POINTER ? tr('<div class="hint2">P · Space · Esc 로도 계속해요</div>') : ''}</div></div>`;
   $('resume').onclick = resumeGame;
 }
 function resumeGame() {
@@ -1662,9 +1814,19 @@ function resumeGame() {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
 $('stack').onclick = () => placeBowl();
-$('misoJar').onclick = () => { if (dayCfg().menu.some(r => RAMEN[r].miso)) addMiso(); else lockSay('미소', openDay(d => d.menu.some(r => RAMEN[r].miso))); };
-$('tareSpot').onclick = () => toast('타레는 육수 솥에 미리 섞어 두었어요 — 육수만 부으면 돼요');
+$('misoJar').onclick = () => { if (dayCfg().menu.some(r => RAMEN[r].miso)) addMiso(); else lockSay(tr('미소'), openDay(d => d.menu.some(r => RAMEN[r].miso))); };
+$('tareSpot').onclick = () => toast(tr('타레는 육수 솥에 미리 섞어 두었어요 — 육수만 부으면 돼요'));
 document.addEventListener('pointerdown', () => Sound.wake?.());
+
+// 고정 HTML 글자(버튼 · 이름표 · title)는 한국어가 아니면 시작할 때 사전으로 바꿈
+function trStatic(root = document.body) {
+  if (LANG === 'ko') return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) { const v = n.nodeValue.trim(); if (/[가-힣]/.test(v)) n.nodeValue = n.nodeValue.replace(v, tr(v)); }
+  root.querySelectorAll('[title],[aria-label]').forEach(el => { for (const a of ['title', 'aria-label']) { const v = el.getAttribute(a); if (v && /[가-힣]/.test(v)) el.setAttribute(a, tr(v)); } });
+  document.title = tr(document.title);
+}
+trStatic();
 
 // ================= 시작 =================
 if (HAKATA) { const n = document.createElement('div'); n.className = 'hkNoren'; n.innerHTML = '<i>博</i><i>多</i>'; document.querySelector('#vFront .bg').after(n); }
