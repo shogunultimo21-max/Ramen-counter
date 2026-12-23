@@ -81,6 +81,9 @@
   .basket.ding { box-shadow: 0 0 0 3px #ffd666, 0 0 16px 4px rgba(255,214,102,.8); }
   .mini div.ding { box-shadow: 0 0 0 2px #ffd666, 0 0 10px 2px rgba(255,214,102,.9); }
   .card.paper.pause { width: 460px; }
+  .card.paper .snote { font-size: 24px; line-height: 1.3; color: #7a3a10; background: rgba(240,200,110,.3); border: 1px dashed rgba(120,70,20,.35); border-radius: 4px; padding: 5px 10px; margin: 4px 0 6px; }
+  .card.paper .row.debt b, .card.paper .row.debt span { color: #b8322a; }
+  #home .board p.rent { font-size: 20px; color: rgba(242,239,228,.75); } #home .board p.rent.due { color: #ffb09a; }
   /* 단골 */
   .bubble.reg { max-width: 340px; border-color: #b8322a; background: #fff8ea; font-size: 16px; line-height: 1.35; } .bubble.reg .rname { color: #b8322a; } .bubble.reg small { color: #6a5a48; font-size: 14px; }
   .ticket .tktags { margin: -2px 0 2px; line-height: 1.2; }
@@ -518,7 +521,14 @@ addEventListener('resize', fit); fit();
 const $ = id => document.getElementById(id);
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const SAVE0 = { day: 1, money: 0, stars: [], guests: 0, best: 0, last: null, owned: {} };
+const SAVE0 = { day: 1, money: 0, stars: [], guests: 0, best: 0, last: null, owned: {}, debt: 0 };
+// 가벼운 긴장감 (기획서 「정한 것」): 월세는 5일마다 마감 때 냄 — 모자라면 「밀린 월세」로 남고 다음 날 번 돈에서 먼저 갚음 (게임 오버 없음)
+const RENT_EVERY = 5, RENT = () => HAKATA ? 1500 : 2000;
+const rentDay = d => d % RENT_EVERY === 0;
+const nextRentDay = d => Math.ceil(d / RENT_EVERY) * RENT_EVERY;
+// 평판 = 최근 7일 별점 평균 → 다음 날 손님 수 (좋으면 더 자주, 나쁘면 덜 옴)
+const repOf = stars => stars.length ? stars.slice(-7).reduce((a, b) => a + b, 0) / Math.min(7, stars.length) : 0;
+const repMult = r => !r ? 1 : r >= 4.5 ? 0.82 : r >= 3.5 ? 0.92 : r < 2.5 ? 1.15 : 1; // 손님 사이 간격에 곱함
 // 지역마다 가게 저장이 따로 (도쿄는 예전 이름 그대로) — 하카타 가게는 할아버지 옛 친구가 빌려준 밑천 ¥3,000으로 시작
 const SAVE_KEY = HAKATA ? 'ramen2d@fukuoka' : 'ramen2d', HK_START = 3000;
 const loadSave = () => ({ ...SAVE0, ...(HAKATA ? { money: HK_START } : {}), ...store.get(SAVE_KEY, {}) }); // 예전 저장(day · money만)도 그대로 읽힘
@@ -599,7 +609,7 @@ if (HAKATA) {
 }
 const REGION_NAME = HAKATA ? tr('하카타 나카스') : tr('도쿄 골목');
 const vk = key => (HAKATA && HK_VOICE.has(key) ? key + '_hk' : key); // 하카타 사투리 음성
-const APP_VERSION = '2D v0.11', APP_DATE = '11/29'; // 베타에 올릴 때마다 올리기
+const APP_VERSION = '2D v0.12', APP_DATE = '12/23'; // 베타에 올릴 때마다 올리기
 const openDay = f => { const i = DAYS.findIndex(f); return i < 0 ? null : i + 1; }; // 이 가게에서 처음 쓰는 날 (없으면 null)
 const lockSay = (name, day) => toast(day ? `${tr('{0} Day {1}부터 써요', { 0: josa(name, tr('은'), tr('는')), 1: day })}` : `${tr('{0} {1}에선 안 써요', { 0: josa(name, tr('은'), tr('는')), 1: HAKATA ? tr('하카타 가게') : tr('이 가게') })}`);
 const dayCfg = () => DAYS[Math.min(G.day, DAYS.length) - 1];
@@ -671,6 +681,30 @@ function drawStill(ctx, S, alpha, t, eating) { // 정지 그림 손님: 기다�
   const s = 300 / 420, breathe = 1 + Math.sin(t * 1.7) * 0.012, bob = eating ? Math.max(0, Math.sin(t * 4.5)) * 3 : 0;
   const w = 300, h = 300 * breathe, y = 360 - S.line * s * breathe + bob;
   ctx.globalAlpha = alpha; ctx.drawImage(eating ? S.eat : S.wait, 50, y, w, h); ctx.globalAlpha = 1;
+}
+// ================= 손님 그림 A안 시험: 선명한 동작 그림 + 작은 움직임 (기획서 「그림과 소리」) =================
+// 골목 단골 6명: 기다림 · 눈 깜빡 · 면 들기 · 후루룩 · 그릇째 국물 마시기(완식) · 다 먹고 만족
+// 주소에 ?custA=0 을 붙이면 예전 영상 손님으로 비교
+const CUSTA_ON = (() => { try { return new URLSearchParams(location.search).get('custA') !== '0'; } catch (e) { return true; } })();
+const CUSTA = { // 골목 단골 6명 (img/cust2d/<이름>/ — tools/2d/custcut.swift로 자름, line = 그림 안 카운터 윗선)
+  salaryman: { dir: 'img/cust2d/tanaka', line: 498, w: 600, h: 571, f: {} },
+  man: { dir: 'img/cust2d/kenta', line: 519, w: 600, h: 591, f: {} },
+  woman: { dir: 'img/cust2d/misaki', line: 521, w: 600, h: 594, f: {} },
+  student: { dir: 'img/cust2d/haruto', line: 530, w: 600, h: 602, f: {} },
+  grandpa: { dir: 'img/cust2d/toku', line: 504, w: 600, h: 576, f: {} },
+  grandma: { dir: 'img/cust2d/yoshie', line: 495, w: 600, h: 568, f: {} },
+};
+for (const [k, A] of Object.entries(CUSTA)) for (const n of ['wait', 'blink', 'eat', 'slurp', 'drink', 'done']) { const im = new Image(); im.src = `${A.dir}/${n}.png`; A.f[n] = im; }
+const custAOf = c => CUSTA_ON && !c.still && CUSTA[c.kind] && Object.values(CUSTA[c.kind].f).every(im => im.complete && im.naturalWidth) ? CUSTA[c.kind] : null;
+function drawCustA(ctx, c, A, t) {
+  let f = 'wait';
+  if (c.state === 'eating') f = c.result !== 'angry' && c.eatT < 1.6 ? 'done' : c.result !== 'angry' && c.eatT < 3.8 ? 'drink' : (t % 1.7) < 1 ? 'eat' : 'slurp';
+  else if (c.state === 'kaedama') f = 'eat';
+  else if (c.state === 'leaving' && c.result !== 'angry') f = 'done';
+  else if ((t + c.id * 1.37) % 4.2 < 0.13) f = 'blink'; // 4초쯤마다 깜빡
+  const breathe = 1 + Math.sin(t * 1.7) * 0.01, bob = f === 'slurp' ? 3 : f === 'eat' ? Math.sin(t * 6) * 1.5 : 0;
+  const w = 318, s = w / A.w, h = A.h * s * breathe, y = 360 - A.line * s * breathe + bob;
+  ctx.globalAlpha = c.alpha; ctx.drawImage(A.f[f], 41, y, w, h); ctx.globalAlpha = 1;
 }
 function drawStatic(ctx, im, alpha, t, eating) { // 움직임 영상이 없는 손님: 그림 한 장 + 숨쉬기
   const s = 308 / 420, breathe = 1 + Math.sin(t * 1.7) * 0.012, bob = eating ? Math.abs(Math.sin(t * 5)) * 4 : 0;
@@ -815,7 +849,7 @@ function newDay() {
   const save = loadSave();
   applyShop(save.owned);
   G = {
-    day: save.day, money: save.money, time: 0, running: false, ended: false,
+    day: save.day, money: save.money, time: 0, running: false, ended: false, rep: repOf(save.stars),
     bowls: [null, null, null], active: null, hand: null, back: false, lastAdd: null,
     baskets: [0, 1, 2, 3].map(() => ({ cooking: false, t: 0, last: null })),
     grill: { on: false, t: 0 }, wok: { on: false, t: 0 },
@@ -1050,7 +1084,7 @@ function makeOrder() {
 // 오늘 올 손님 생김새 목록: 움직이는 손님(색 바꾼 버전 포함) + 정지 그림 손님을 섞어 한 명씩 → 하루 안에는 겹치지 않음
 function makeCast() {
   const looks = [];
-  for (const k of ['salaryman', 'woman', 'grandpa', 'man', 'grandma']) { looks.push({ kind: k }); for (const v of CLIP_VARIANTS[k] ?? []) looks.push({ kind: k, v }); }
+  for (const k of ['salaryman', 'woman', 'grandpa', 'man', 'grandma']) { looks.push({ kind: k }); if (!(CUSTA_ON && CUSTA[k])) for (const v of CLIP_VARIANTS[k] ?? []) looks.push({ kind: k, v }); } // A안 단골은 색 바꾼 판 없이 늘 같은 사람
   looks.push({ kind: 'student' });
   for (const P of PEOPLE) if (STILL[P.id]) looks.push({ still: P.id, kind: P.vv === 'om' ? 'grandpa' : P.vv === 'of' ? 'grandma' : P.vv === 'st' ? 'student' : P.female ? 'woman' : 'man', P });
   for (let i = looks.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [looks[i], looks[j]] = [looks[j], looks[i]]; }
@@ -1065,6 +1099,7 @@ function spawnCustomer() {
   const free = G.seats.map((c, i) => c ? -1 : i).filter(i => i >= 0);
   if (!free.length) return false;
   if (!G.cast.length) G.cast = makeCast(); // 다 나오면 다시 섞음 (하루에 30명 넘게 와야 겹침)
+  if (!G.tanakaShown && /[?&]tanaka=1/.test(location.search)) { G.tanakaShown = true; G.cast.push({ kind: 'salaryman' }); } // 시험용: ?tanaka=1 이면 첫 손님이 다나카 씨 (손님 그림 A안 보기)
   const look = G.cast.pop(), seat = pick(free), kind = look.kind;
   const hurry = !!dayCfg().hurry && Math.random() < 0.3, pat = CFG.patience * (hurry ? 0.6 : 1) * (G.day === 1 && !HAKATA ? 1.4 : 1); // 하카타 급한 손님(번개 표시): 빨리 지치지만 빨리 만족시키면 보너스
   const c = { id: G.nextId++, seat, kind, v: look.v ?? null, still: look.still ?? null, name: look.P?.name, state: 'arrive', t: 0, alpha: 0, order: makeOrder(), patience: pat, max: pat, hurry, voice: customerVoice(kind, look.P), frame: 0, clipT: 0, clip: null, prev: null, shake: 0 };
@@ -1188,7 +1223,8 @@ function drawCustomer(i, c, dt) {
   if (!c) return;
   ctx.save();
   if (c.shake > 0) { c.shake -= dt; ctx.translate(Math.sin(c.shake * 60) * 5, 0); }
-  const cl = clipFor(c);
+  const cA = custAOf(c);
+  const cl = cA ? null : clipFor(c);
   if (cl !== c.clip) { c.prev = c.clip ? { clip: c.clip, frame: c.frame, t: 0 } : null; c.clip = cl; c.frame = 0; }
   // 12장/초로 넘기기, 끝 4장은 처음 장면과 겹쳐 그려 이음매를 숨김
   c.clipT += dt;
@@ -1200,6 +1236,8 @@ function drawCustomer(i, c, dt) {
     const j = c.frame - (cl.n - 4); if (j >= 0) drawClip(ctx, cl, j, c.alpha * a * (j + 1) / 5);
     if (c.prev && a >= 1) c.prev = null;
     if (step) c.frame = c.frame + 1 >= cl.n ? 4 : c.frame + 1;
+  } else if (cA) {
+    drawCustA(ctx, c, cA, G.time + c.id);
   } else if (c.still && STILL[c.still]) {
     drawStill(ctx, STILL[c.still], c.alpha, G.time + c.id, c.state === 'eating');
   } else if (IMG[c.kind]) {
@@ -1291,7 +1329,7 @@ function update(dt) {
   if (!tutOn && G.time >= G.nextSpawn && G.time < CFG.dayLength - 25) {
     spawnCustomer();
     const t = G.time, easy = G.day === 1 && !HAKATA ? 1.35 : 1; // 첫날은 손님 사이가 넉넉함
-    G.nextSpawn = t + (t < 60 ? rand(26, 32) : t < 150 ? rand(17, 23) : rand(22, 28)) * SPAWN_RATE * easy;
+    G.nextSpawn = t + (t < 60 ? rand(26, 32) : t < 150 ? rand(17, 23) : rand(22, 28)) * SPAWN_RATE * easy * repMult(G.rep);
   }
   G.baskets.forEach((bk, i) => {
     if (bk.pop > 0) bk.pop -= dt;
@@ -1372,10 +1410,19 @@ function tutHide() { $('coach').classList.add('hidden'); $('coach')._h = ''; $('
 // ================= 시작 · 마감 =================
 const FINE_POINTER = matchMedia('(pointer: fine)').matches; // 마우스·키보드 기기 (폰에선 단축키 설명 안 보임)
 const HOW_TO = tr('① <b>빈 그릇</b>을 놓고 → ② <b>뒤 주방</b>에서 육수를 떠 와 붓고 → ③ 바구니에서 <b>면</b>을 건져 넣고<br>④ 작업대 오른쪽 그릴에서 <b>챠슈</b>를 굽고 <b>토핑</b>을 올린 뒤 → ⑤ 그릇을 두 번 눌러 들고 <b>손님</b>을 눌러 내요');
+const starStr = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+function startNotes() { // 영업 시작 카드: 평판이 손님 수에 미치는 영향 · 오늘이 월세 날인지
+  const m = repMult(G.rep), out = [];
+  if (G.rep && m !== 1) out.push(m < 1 ? tr('평판 {0} — 소문이 나서 손님이 더 자주 와요', { 0: starStr(G.rep) }) : tr('평판 {0} — 평판이 낮아서 손님이 덜 와요. 오늘 별을 모아 봐요', { 0: starStr(G.rep) }));
+  const sv = loadSave();
+  if (rentDay(G.day)) out.push(tr('오늘 마감 때 월세 ¥{0}을 내요', { 0: RENT().toLocaleString() }));
+  if (sv.debt) out.push(tr('밀린 월세 ¥{0} — 오늘 번 돈에서 먼저 갚아요', { 0: sv.debt.toLocaleString() }));
+  return out.length ? `<div class="snote">${out.join('<br>')}</div>` : '';
+}
 function showStart() {
   const lv = dayCfg();
   $('over').classList.remove('hidden');
-  $('over').innerHTML = `<div class="paperWrap"><div class="card paper"><div class="jp">人生らーめん</div><h1>Day ${G.day}</h1><p>${tr('{0}<br>메뉴: {1}', { 0: lv.note, 1: lv.menu.map(r => RAMEN[r].name).join(' · ') })}</p>
+  $('over').innerHTML = `<div class="paperWrap"><div class="card paper"><div class="jp">人生らーめん</div><h1>Day ${G.day}</h1>${startNotes()}<p>${tr('{0}<br>메뉴: {1}', { 0: lv.note, 1: lv.menu.map(r => RAMEN[r].name).join(' · ') })}</p>
     ${G.day === 1 && !HAKATA ? `<p class="how">${tr('첫 손님 한 그릇은 <b>할아버지 노트</b>가 화면 위에서 한 단계씩 알려 줘요.<br>노란 테두리가 반짝이는 곳을 누르면 돼요. 배우는 동안은 시간이 멈춰요.')}</p>` : G.day === 1 ? `<p class="how">${HOW_TO}</p>` : `<details style="text-align:left;margin:0 0 12px"><summary style="cursor:pointer;color:#8a6a4a;font-size:15px">${tr('만드는 순서 다시 보기')}</summary><p class="how">${HOW_TO}</p></details>`}
     <button class="btn green" id="go">${tr('영업 시작')}</button>
     ${FINE_POINTER ? tr('<div class="keys">Space 앞/뒤 · 앞에서 1~6 토핑 · 뒤에서 1~4 면 테보 · Q W E 그릇 고르기(한 번 더 누르면 들기) · Z 되돌리기 · R 면 헹구기(츠케멘) · Esc 버리기(빈손이면 두 번 → 고른 그릇)</div>') : ''}</div></div>`;
@@ -1423,7 +1470,7 @@ function showHome() {
     : save.day > 1 ? tr('<p class="y">어제 기록은<br>노트에 못 적었어요</p>') : (HAKATA ? tr('<p class="y">하카타 새 가게에서<br>맞는 첫 아침</p>') : tr('<p class="y">할아버지 가게에서<br>맞는 첫 아침</p>'));
   H.innerHTML = `<div class="shade"></div>${tags}
     <div class="board"><div class="hd"><span class="seal">人生</span><div><b>Day ${save.day}</b><span>${tr('{0}<br>영업 준비 중', { 0: REGION_NAME })}</span></div></div>
-      <p>¥${save.money.toLocaleString()}</p><p>${tr('평판 {0}', { 0: avg ? `<b class="st">${starTxt(avg)}</b>` : tr('아직 없음') })}</p>${save.guests ? `<p>${tr('누적 손님 {0}명', { 0: save.guests })}</p>` : ''}<hr>${yday}<div class="ln"></div><div class="chalk"></div></div>
+      <p>¥${save.money.toLocaleString()}</p><p>${tr('평판 {0}', { 0: avg ? `<b class="st">${starTxt(avg)}</b>` : tr('아직 없음') })}</p><p class="rent${save.debt ? ' due' : ''}">${save.debt ? tr('밀린 월세 ¥{0}', { 0: save.debt.toLocaleString() }) : rentDay(save.day) ? tr('오늘 마감 때 월세 ¥{0}', { 0: RENT().toLocaleString() }) : tr('다음 월세 Day {0} · ¥{1}', { 0: nextRentDay(save.day), 1: RENT().toLocaleString() })}</p>${save.guests ? `<p>${tr('누적 손님 {0}명', { 0: save.guests })}</p>` : ''}<hr>${yday}<div class="ln"></div><div class="chalk"></div></div>
     <button class="hs door" id="hOpen" aria-label="${tr('오늘 영업')}">${isNew ? '<span class="dot">NEW</span>' : ''}<span class="tg">${tr('오늘 영업 시작 <small>노렌 걸기</small>')}</span></button>
     <div class="fuda">${tr('準備中<small>준비 중</small>')}</div>
     <button class="hs" id="hNotes" style="left:300px;top:292px;width:120px;height:120px" aria-label="${tr('할아버지 노트')}">${DEX2.fresh.length ? '<span class="dot">NEW</span>' : ''}<img src="img/icons2d/note.png" alt=""><span class="tg">${tr('할아버지 노트 <small>{0}쪽</small>', { 0: dex2Totals().all.join('/') })}</span></button>
@@ -1569,7 +1616,7 @@ function dex2DayEnd(guests, stars) {
   dex2Check(); dex2Save();
 }
 function custList() { // 손님 도감 목록: 영상 손님 6종 + 정지 그림 손님들
-  return [...Object.keys(KINDS).map(k => ({ key: k, name: KIND_NAME[k], img: `img/cust2d/${k}.png`, desc: KIND_DESC[k] })),
+  return [...Object.keys(KINDS).map(k => ({ key: k, name: KIND_NAME[k], img: CUSTA_ON && CUSTA[k] ? `${CUSTA[k].dir}/wait.png` : `img/cust2d/${k}.png`, desc: KIND_DESC[k] })),
     ...PEOPLE.map(P => ({ key: P.id, name: P.name, img: `img/cust2d/people/${P.id}_wait.png` }))];
 }
 function dex2Totals() {
@@ -1744,7 +1791,10 @@ function endDay() {
   const hkWas = hakataOpen(), save = loadSave(), profit = G.earned - G.cost, guests = G.res.happy + G.res.normal + G.res.angry, stars = dayStars(G.res);
   const next = DAYS[G.day]; // 내일 새로 열리는 것 (DAYS는 0부터라 G.day가 곧 내일)
   const prevLv = dayCfg(), newMenu = next ? next.menu.filter(r => !prevLv.menu.includes(r)) : [], newTops = next ? next.tops.filter(k => !prevLv.tops.includes(k)) : [];
-  const nextSave = { ...save, day: G.day + 1, money: G.money - G.cost, stars: [...save.stars, stars].slice(-30), guests: save.guests + guests, best: Math.max(save.best, profit),
+  let money = G.money - G.cost, debt = save.debt ?? 0;
+  const payDebt = Math.max(0, Math.min(debt, money)); money -= payDebt; debt -= payDebt; // 밀린 월세 먼저
+  const rentDue = rentDay(G.day) ? RENT() : 0, rentPaid = Math.max(0, Math.min(rentDue, money)); money -= rentPaid; debt += rentDue - rentPaid;
+  const nextSave = { ...save, day: G.day + 1, money, debt, stars: [...save.stars, stars].slice(-30), guests: save.guests + guests, best: Math.max(save.best, profit),
     last: { day: G.day, stars, profit, guests } };
   store.set(SAVE_KEY, nextSave);
   dex2DayEnd(guests, stars);
@@ -1759,7 +1809,9 @@ function endDay() {
       <div class="col"><div class="h">${tr('오늘 장부')}</div>
         <div class="row"><span>${tr('매출')}</span><b>¥${G.earned.toLocaleString()}</b></div><div class="row"><span>${tr('재료비')}</span><b>−¥${G.cost.toLocaleString()}</b></div>
         <div class="row big"><span>${tr('오늘 번 돈')}</span><b class="count" data-to="${profit}">¥0</b></div>
-        <div class="row dim"><span>${tr('가진 돈')}</span><b>¥${nextSave.money.toLocaleString()}</b></div></div>
+        ${payDebt ? `<div class="row"><span>${tr('밀린 월세 갚음')}</span><b>−¥${payDebt.toLocaleString()}</b></div>` : ''}${rentDue ? `<div class="row"><span>${tr('월세 ({0}일마다)', { 0: RENT_EVERY })}</span><b>−¥${rentPaid.toLocaleString()}</b></div>` : ''}
+        <div class="row dim"><span>${tr('가진 돈')}</span><b>¥${nextSave.money.toLocaleString()}</b></div>
+        ${debt ? `<div class="row debt"><span>${tr('밀린 월세')}</span><b>¥${debt.toLocaleString()}</b></div>` : !rentDue ? `<div class="row dim"><span>${tr('다음 월세')}</span><b>${tr('Day {0} · ¥{1}', { 0: nextRentDay(G.day + 1), 1: RENT().toLocaleString() })}</b></div>` : ''}</div>
     </div>
     ${voices.length || worst ? `<div class="voices">${voices.map(v => `<div class="v good"><img class="ei" src="img/icons2d/happy.png" alt=""> <b>${v.name}</b> 「${v.comment}」</div>`).join('')}${worst ? `<div class="v tip"><img class="ei" src="img/icons2d/order.png" alt=""> ${tr('오늘 가장 많았던 실수: <b>{0}</b> ({1}번)', { 0: worst[0], 1: worst[1] })}</div>` : ''}</div>` : ''}
     ${fxHtml(guests)}
