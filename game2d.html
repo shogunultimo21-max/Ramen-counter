@@ -383,7 +383,7 @@
   #home .dgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; } #home .dgrid.cust { grid-template-columns: repeat(6, 1fr); }
   #home .dcard { background: rgba(255,248,228,.55); border-radius: 4px; padding: 8px 10px 10px; text-align: center; position: relative; border: 1px dashed rgba(90,55,20,.22); }
   #home .dcard .pic { height: 110px; display: grid; place-items: center; overflow: hidden; border-radius: 3px; background: rgba(210,185,140,.35); }
-  #home .dcard .pic img { max-width: 100%; max-height: 100%; filter: sepia(.15); } #home .dgrid.cust .pic img { width: 150%; max-width: none; max-height: none; margin-top: 30px; }
+  #home .dcard .pic img { max-width: 100%; max-height: 100%; filter: sepia(.15); } #home .dgrid.cust .pic img { width: 150%; max-width: none; max-height: none; margin-top: 30px; } #home .dgrid.cust .pic img[src*="/p/"] { margin-top: -8px; } #home .dgrid.cust .pic img[src$="/c_boy/wait.png"] { margin-top: -36px; } #home .dgrid.cust .pic img[src$="/wait.png"]:not([src*="/p/"]) { margin-top: 0; } /* 얼굴이 사진 칸에 다 들어오게 */
   #home .dgrid.stamp .pic img { width: 96px; height: 96px; object-fit: contain; transform: rotate(-4deg); mix-blend-mode: multiply; } /* 노트에 꾹 찍은 도장 (img/stamps2d) */
   #home .dgrid.stamp .dcard:nth-child(3n+2) .pic img { transform: rotate(5deg); } #home .dgrid.stamp .dcard:nth-child(3n) .pic img { transform: rotate(-1deg); }
   #home .dgrid.stamp .dcard.locked .pic img { filter: grayscale(1) opacity(.13); } /* 아직 못 받은 도장: 흐린 자국만 */
@@ -609,7 +609,7 @@ if (HAKATA) {
 }
 const REGION_NAME = HAKATA ? tr('하카타 나카스') : tr('도쿄 골목');
 const vk = key => (HAKATA && HK_VOICE.has(key) ? key + '_hk' : key); // 하카타 사투리 음성
-const APP_VERSION = '2D v0.12', APP_DATE = '12/23'; // 베타에 올릴 때마다 올리기
+const APP_VERSION = '2D v0.13', APP_DATE = '12/29'; // 베타에 올릴 때마다 올리기
 const openDay = f => { const i = DAYS.findIndex(f); return i < 0 ? null : i + 1; }; // 이 가게에서 처음 쓰는 날 (없으면 null)
 const lockSay = (name, day) => toast(day ? `${tr('{0} Day {1}부터 써요', { 0: josa(name, tr('은'), tr('는')), 1: day })}` : `${tr('{0} {1}에선 안 써요', { 0: josa(name, tr('은'), tr('는')), 1: HAKATA ? tr('하카타 가게') : tr('이 가게') })}`);
 const dayCfg = () => DAYS[Math.min(G.day, DAYS.length) - 1];
@@ -695,7 +695,18 @@ const CUSTA = { // 골목 단골 6명 (img/cust2d/<이름>/ — tools/2d/custcut
   grandma: { dir: 'img/cust2d/yoshie', line: 495, w: 600, h: 568, f: {} },
 };
 for (const [k, A] of Object.entries(CUSTA)) for (const n of ['wait', 'blink', 'eat', 'slurp', 'drink', 'done']) { const im = new Image(); im.src = `${A.dir}/${n}.png`; A.f[n] = im; }
-const custAOf = c => CUSTA_ON && !c.still && CUSTA[c.kind] && Object.values(CUSTA[c.kind].f).every(im => im.complete && im.naturalWidth) ? CUSTA[c.kind] : null;
+// 나머지 손님도 같은 방식 (img/cust2d/p/<id>/ — tools/2d/custcut2.swift로 자름). [카운터 윗선, 그림 높이], 폭은 모두 440 (셋째 값 = 화면에 그리는 폭, 없으면 318)
+// 그림이 많아서 손님이 정해질 때 그 사람 것만 불러오고, 다 오기 전엔 예전 정지 그림(STILL)을 씀
+const CUSTP = { c_kimono: [389, 448], c_boy: [388, 447], c_rocker: [391, 448], a_perm: [343, 415, 342], c_fisher: [344, 415, 342], b_twintail: [338, 413, 342], b_artist: [349, 413, 342], a_college: [388, 446], a_dad: [392, 450], a_office: [373, 446], a_punk: [392, 443], a_schoolgirl: [393, 447], a_tourist: [403, 439], a_uncle: [393, 447], a_worker: [389, 447], b_boss: [381, 446], b_capman: [390, 447], b_delivery: [390, 441], b_gyaru: [383, 445], b_nurse: [396, 448], b_sporty: [380, 446], b_tired: [395, 447], c_chef: [386, 444], c_glasses: [386, 444], c_police: [382, 447], c_redhead: [393, 448], c_taxi: [386, 447] };
+const CUSTP_F = {};
+function loadCustP(id) {
+  if (!CUSTA_ON || !CUSTP[id] || CUSTP_F[id]) return;
+  const A = CUSTP_F[id] = { line: CUSTP[id][0], w: 440, h: CUSTP[id][1], sw: CUSTP[id][2], f: {} };
+  for (const n of ['wait', 'blink', 'eat', 'slurp', 'drink', 'done']) { const im = new Image(); im.src = `img/cust2d/p/${id}/${n}.png`; A.f[n] = im; }
+  if (!A.f.drink) A.f.drink = A.f.done; // 야근한 회사원은 그릇째 마시는 그림이 아직 없음
+}
+const custPOf = id => { const A = CUSTP_F[id]; return A && Object.values(A.f).every(im => im.complete && im.naturalWidth) ? A : null; };
+const custAOf = c => c.still ? custPOf(c.still) : CUSTA_ON && CUSTA[c.kind] && Object.values(CUSTA[c.kind].f).every(im => im.complete && im.naturalWidth) ? CUSTA[c.kind] : null;
 function drawCustA(ctx, c, A, t) {
   let f = 'wait';
   if (c.state === 'eating') f = c.result !== 'angry' && c.eatT < 1.6 ? 'done' : c.result !== 'angry' && c.eatT < 3.8 ? 'drink' : (t % 1.7) < 1 ? 'eat' : 'slurp';
@@ -703,8 +714,8 @@ function drawCustA(ctx, c, A, t) {
   else if (c.state === 'leaving' && c.result !== 'angry') f = 'done';
   else if ((t + c.id * 1.37) % 4.2 < 0.13) f = 'blink'; // 4초쯤마다 깜빡
   const breathe = 1 + Math.sin(t * 1.7) * 0.01, bob = f === 'slurp' ? 3 : f === 'eat' ? Math.sin(t * 6) * 1.5 : 0;
-  const w = 318, s = w / A.w, h = A.h * s * breathe, y = 360 - A.line * s * breathe + bob;
-  ctx.globalAlpha = c.alpha; ctx.drawImage(A.f[f], 41, y, w, h); ctx.globalAlpha = 1;
+  const w = A.sw ?? 318, s = w / A.w, h = A.h * s * breathe, y = 360 - A.line * s * breathe + bob;
+  ctx.globalAlpha = c.alpha; ctx.drawImage(A.f[f], 200 - w / 2, y, w, h); ctx.globalAlpha = 1;
 }
 function drawStatic(ctx, im, alpha, t, eating) { // 움직임 영상이 없는 손님: 그림 한 장 + 숨쉬기
   const s = 308 / 420, breathe = 1 + Math.sin(t * 1.7) * 0.012, bob = eating ? Math.abs(Math.sin(t * 5)) * 4 : 0;
@@ -1100,6 +1111,7 @@ function spawnCustomer() {
   if (!free.length) return false;
   if (!G.cast.length) G.cast = makeCast(); // 다 나오면 다시 섞음 (하루에 30명 넘게 와야 겹침)
   if (!G.tanakaShown && /[?&]tanaka=1/.test(location.search)) { G.tanakaShown = true; G.cast.push({ kind: 'salaryman' }); } // 시험용: ?tanaka=1 이면 첫 손님이 다나카 씨 (손님 그림 A안 보기)
+  { const who = /[?&]who=(\w+)/.exec(location.search)?.[1], P = who && !G.whoShown && PEOPLE.find(q => q.id === who); if (P) { G.whoShown = true; G.cast.push({ still: P.id, kind: P.female ? 'woman' : 'man', P }); } } // 시험용: ?who=b_boss 처럼 붙이면 그 손님이 첫 손님
   const look = G.cast.pop(), seat = pick(free), kind = look.kind;
   const hurry = !!dayCfg().hurry && Math.random() < 0.3, pat = CFG.patience * (hurry ? 0.6 : 1) * (G.day === 1 && !HAKATA ? 1.4 : 1); // 하카타 급한 손님(번개 표시): 빨리 지치지만 빨리 만족시키면 보너스
   const c = { id: G.nextId++, seat, kind, v: look.v ?? null, still: look.still ?? null, name: look.P?.name, state: 'arrive', t: 0, alpha: 0, order: makeOrder(), patience: pat, max: pat, hurry, voice: customerVoice(kind, look.P), frame: 0, clipT: 0, clip: null, prev: null, shake: 0 };
@@ -1109,6 +1121,7 @@ function spawnCustomer() {
     const [ramen, firm] = RG.usual, on = dayCfg().tops;
     c.order = { ramen, firm, chashu: 1, top: new Set(RAMEN[ramen].base.filter(k => on.includes(k))), wok: !!RAMEN[ramen].wok }; c.usual = true;
   }
+  loadCustP(c.still); for (const l of G.cast.slice(-2)) loadCustP(l.still); // 다음에 올 두 명 그림도 미리
   G.seats[seat] = c;
   Sound.door(); Sound.line('irasshaimase', 'いらっしゃいませ！', SHOP_VOICE);
   return true;
@@ -1617,7 +1630,7 @@ function dex2DayEnd(guests, stars) {
 }
 function custList() { // 손님 도감 목록: 영상 손님 6종 + 정지 그림 손님들
   return [...Object.keys(KINDS).map(k => ({ key: k, name: KIND_NAME[k], img: CUSTA_ON && CUSTA[k] ? `${CUSTA[k].dir}/wait.png` : `img/cust2d/${k}.png`, desc: KIND_DESC[k] })),
-    ...PEOPLE.map(P => ({ key: P.id, name: P.name, img: `img/cust2d/people/${P.id}_wait.png` }))];
+    ...PEOPLE.map(P => ({ key: P.id, name: P.name, img: CUSTA_ON && CUSTP[P.id] ? `img/cust2d/p/${P.id}/wait.png` : `img/cust2d/people/${P.id}_wait.png` }))];
 }
 function dex2Totals() {
   const S = loadSave(), D = DEX2.seen;
