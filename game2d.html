@@ -87,6 +87,8 @@
   .basket.ding { box-shadow: 0 0 0 3px #ffd666, 0 0 16px 4px rgba(255,214,102,.8); }
   .mini div.ding { box-shadow: 0 0 0 2px #ffd666, 0 0 10px 2px rgba(255,214,102,.9); }
   .card.paper.pause { width: 460px; }
+  .card.paper .news { position: relative; font-size: 26px; line-height: 1.25; color: #4a3420; text-align: left; word-break: keep-all; text-wrap: balance; background: #fffaf0; border-radius: 2px; box-shadow: 0 2px 6px rgba(70,40,10,.22); padding: 12px 16px 10px; margin: 14px 0 10px; transform: rotate(-.6deg); }
+  .card.paper .news b { position: absolute; left: 12px; top: -12px; font: 400 14px/1 "Jua", sans-serif; color: #fff4e0; background: #3f6b52; border-radius: 3px; padding: 4px 9px; }
   .card.paper .snote { font-size: 24px; line-height: 1.3; color: #7a3a10; background: rgba(240,200,110,.3); border: 1px dashed rgba(120,70,20,.35); border-radius: 4px; padding: 5px 10px; margin: 4px 0 6px; }
   .card.paper .row.debt b, .card.paper .row.debt span { color: #b8322a; }
   #home .board p.rent { font-size: 20px; color: rgba(242,239,228,.75); } #home .board p.rent.due { color: #ffb09a; }
@@ -617,7 +619,7 @@ if (HAKATA) {
 }
 const REGION_NAME = HAKATA ? tr('하카타 나카스') : tr('도쿄 골목');
 const vk = key => (HAKATA && HK_VOICE.has(key) ? key + '_hk' : key); // 하카타 사투리 음성
-const APP_VERSION = '2D v0.14', APP_DATE = '12/30'; // 베타에 올릴 때마다 올리기
+const APP_VERSION = '2D v0.15', APP_DATE = '12/30'; // 베타에 올릴 때마다 올리기
 const openDay = f => { const i = DAYS.findIndex(f); return i < 0 ? null : i + 1; }; // 이 가게에서 처음 쓰는 날 (없으면 null)
 const lockSay = (name, day) => toast(day ? `${tr('{0} Day {1}부터 써요', { 0: josa(name, tr('은'), tr('는')), 1: day })}` : `${tr('{0} {1}에선 안 써요', { 0: josa(name, tr('은'), tr('는')), 1: HAKATA ? tr('하카타 가게') : tr('이 가게') })}`);
 const dayCfg = () => DAYS[Math.min(G.day, DAYS.length) - 1];
@@ -1432,6 +1434,55 @@ function tutHide() { $('coach').classList.add('hidden'); $('coach')._h = ''; $('
 const FINE_POINTER = matchMedia('(pointer: fine)').matches; // 마우스·키보드 기기 (폰에선 단축키 설명 안 보임)
 const HOW_TO = tr('① <b>빈 그릇</b>을 놓고 → ② <b>뒤 주방</b>에서 육수를 떠 와 붓고 → ③ 바구니에서 <b>면</b>을 건져 넣고<br>④ 작업대 오른쪽 그릴에서 <b>챠슈</b>를 굽고 <b>토핑</b>을 올린 뒤 → ⑤ 그릇을 두 번 눌러 들고 <b>손님</b>을 눌러 내요');
 const starStr = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+// 골목 소식: 영업 시작 카드의 하루 한 줄. Day 1~10은 정해진 이야기, 그 뒤는 NEWS_MORE를 차례로 돌려 씀
+// 분위기만 전함 (손님 수·인내심이 달라진다는 말은 쓰지 않기 — 실제로 바뀌는 날은 「오늘의 골목」에서)
+const NEWS = HAKATA ? [
+  () => tr('나카스 강가에 못 보던 노렌이 걸렸다고 야타이 사람들이 수군거려요.'),
+  () => tr('옆 야타이 주인이 의자를 하나 빌려주고 갔어요. 「하카타에선 다들 이렇게 해」래요.'),
+  () => tr('강 건너까지 돈코츠 냄새가 갔대요. 여기선 그게 간판이래요.'),
+  () => tr('「도쿄에서 온 젊은 사장」이라는 별명이 생겼어요. 아직 이름은 안 물어봐요.'),
+  () => tr('야타이 골목 모임에 처음으로 불려 갔어요. 구석 자리였지만 차는 따뜻했어요.'),
+  () => tr('강가에서 기타 치던 청년이 오늘은 우리 가게 쪽으로 자리를 옮겼어요.'),
+  () => tr('옆 야타이 주인이 면 건지는 손을 한참 보더니 「도쿄 사람치곤 빠르네」 하고 갔어요.'),
+  () => tr('단골 택시 기사가 손님을 우리 가게 앞에 내려 줬대요. 나카스에선 그게 최고의 칭찬이래요.'),
+  () => tr('누가 강가 벤치에 「하리가네 연습 중」이라고 적어 놨어요. 우리 손님 같아요.'),
+  () => tr('야타이 골목 모임에서 가운데 자리를 내줬어요. 이제 「도쿄」를 빼고 「사장」이라고 불러요.'),
+] : [
+  () => tr('오랜만에 우리 가게 굴뚝에서 김이 올랐대요. 골목 사람들이 자꾸 이쪽을 돌아봐요.'),
+  () => tr('「손자가 끓인다며?」 어제 국물 냄새가 큰길까지 갔대요.'),
+  () => tr('건너편 꽃집이 아침부터 가게 앞을 같이 쓸어 줬어요. 할아버지 때부터 그랬대요.'),
+  () => tr('가게 앞에 얼룩 고양이가 앉아 있어요. 할아버지가 부르던 이름은 아무도 모른대요.'),
+  () => tr('반상회에서 우리 가게 이야기가 나왔대요. 「그 집 불이 다시 켜지니 골목이 환하다」고요.'),
+  () => tr('옆 가게 요리사가 담 너머로 국물 냄새를 맡고 갔어요. 고개를 한 번 끄덕였대요.'),
+  () => tr('얼룩 고양이가 오늘도 왔어요. 골목 아이들이 「멘마」라는 이름을 붙여 줬어요.'),
+  () => tr('게시판에 누가 삐뚤빼뚤한 글씨로 써 붙였어요. 「라멘집 다시 열었음. 맛있음.」'),
+  () => tr('역 앞 택시 기사들 사이에서 「골목 라멘집」이라고만 해도 길이 통한대요.'),
+  () => tr('가게를 이어받은 지 열흘째예요. 골목 사람들이 이제 「손자」 말고 「사장님」이라고 불러요.'),
+];
+const NEWS_MORE = HAKATA ? [
+  () => tr('강물에 가게 불빛이 길게 비쳐요. 사진 찍는 사람이 부쩍 늘었어요.'),
+  () => tr('옆 야타이와 베니쇼가를 반씩 나눴어요. 서로 자기 것이 더 맵대요.'),
+  () => tr('막차를 놓친 사람들이 「그럼 라멘이지」 하고 웃는 소리가 다리 위에서 들려요.'),
+  () => tr('강가 기타 청년이 새 노래를 만들었대요. 제목이 「카에다마」예요.'),
+  () => tr('나카스 다리 위에서 할아버지를 봤다는 사람이 있어요. 라멘을 두 그릇 드셨대요.'),
+  () => tr('야타이 주인들이 국물 자랑을 하다가 밤을 새웠대요. 결론은 안 났고요.'),
+  () => tr('도쿄 골목에서 엽서가 왔어요. 「멘마는 잘 있음. 살쪘음.」'),
+  () => tr('강바람이 좋은 밤이에요. 노렌이 하루 종일 손을 흔들어요.'),
+] : [
+  () => tr('멘마가 가게 문 앞을 자기 자리로 정했어요. 비켜 달라고 해도 하품만 해요.'),
+  () => tr('꽃집 앞 화분에 새싹이 났대요. 골목이 조금 더 초록빛이에요.'),
+  () => tr('골목 끝 목욕탕 굴뚝에서도 김이 올라요. 목욕하고 라멘 한 그릇, 이 골목의 오랜 순서래요.'),
+  () => tr('아이들이 학교 숙제로 골목 지도를 그렸어요. 우리 가게가 제일 크게 그려져 있어요.'),
+  () => tr('장기판 앞에서 할아버지들이 내기를 했대요. 진 사람이 라멘을 사기로요.'),
+  () => tr('옆 가게 요리사가 파를 한 단 나눠 줬어요. 「이웃끼리 뭘」 하고 그냥 가 버렸어요.'),
+  () => tr('골목 가로등을 새 전구로 갈았대요. 밤에도 우리 가게 노렌이 잘 보여요.'),
+  () => tr('멘마가 생선 가게에서 혼나고 돌아왔어요. 오늘은 얌전히 앉아 있어요.'),
+  () => tr('큰길 회사에서 야근하는 사람들이 우리 가게 불빛을 보고 힘을 낸대요.'),
+  () => tr('누가 할아버지 시절 메뉴판 사진을 찾아냈대요. 그때도 첫 줄은 돈코츠였어요.'),
+  () => tr('파출소 순경이 골목을 돌다가 냄새 때문에 꼭 우리 가게 앞에서 걸음이 느려진대요.'),
+  () => tr('빨래방 아주머니가 그래요. 요즘 골목 빨래에서 국물 냄새가 나는데 싫지 않다고요.'),
+];
+const newsOf = d => (NEWS[d - 1] ?? NEWS_MORE[(d - 1 - NEWS.length) % NEWS_MORE.length])();
 function startNotes() { // 영업 시작 카드: 평판이 손님 수에 미치는 영향 · 오늘이 월세 날인지
   const m = repMult(G.rep), out = [];
   if (G.rep && m !== 1) out.push(m < 1 ? tr('평판 {0} — 소문이 나서 손님이 더 자주 와요', { 0: starStr(G.rep) }) : tr('평판 {0} — 평판이 낮아서 손님이 덜 와요. 오늘 별을 모아 봐요', { 0: starStr(G.rep) }));
@@ -1443,7 +1494,7 @@ function startNotes() { // 영업 시작 카드: 평판이 손님 수에 미치�
 function showStart() {
   const lv = dayCfg();
   $('over').classList.remove('hidden');
-  $('over').innerHTML = `<div class="paperWrap"><div class="card paper"><div class="jp">人生らーめん</div><h1>Day ${G.day}</h1>${startNotes()}<p>${tr('{0}<br>메뉴: {1}', { 0: lv.note, 1: lv.menu.map(r => RAMEN[r].name).join(' · ') })}</p>
+  $('over').innerHTML = `<div class="paperWrap"><div class="card paper"><div class="jp">人生らーめん</div><h1>Day ${G.day}</h1><div class="news"><b>${HAKATA ? tr('나카스 소식') : tr('골목 소식')}</b>${newsOf(G.day)}</div>${startNotes()}<p>${G.day > DAYS.length ? tr('메뉴: {0}', { 0: lv.menu.map(r => RAMEN[r].name).join(' · ') }) : tr('{0}<br>메뉴: {1}', { 0: lv.note, 1: lv.menu.map(r => RAMEN[r].name).join(' · ') })}</p>
     ${G.day === 1 && !HAKATA ? `<p class="how">${tr('첫 손님 한 그릇은 <b>할아버지 노트</b>가 화면 위에서 한 단계씩 알려 줘요.<br>노란 테두리가 반짝이는 곳을 누르면 돼요. 배우는 동안은 시간이 멈춰요.')}</p>` : G.day === 1 ? `<p class="how">${HOW_TO}</p>` : `<details style="text-align:left;margin:0 0 12px"><summary style="cursor:pointer;color:#8a6a4a;font-size:15px">${tr('만드는 순서 다시 보기')}</summary><p class="how">${HOW_TO}</p></details>`}
     <button class="btn green" id="go">${tr('영업 시작')}</button>
     ${FINE_POINTER ? tr('<div class="keys">Space 앞/뒤 · 앞에서 1~6 토핑 · 뒤에서 1~4 면 테보 · Q W E 그릇 고르기(한 번 더 누르면 들기) · Z 되돌리기 · R 면 헹구기(츠케멘) · Esc 버리기(빈손이면 두 번 → 고른 그릇) · M 음악</div>') : ''}</div></div>`;
