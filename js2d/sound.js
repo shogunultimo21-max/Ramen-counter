@@ -13,40 +13,7 @@ const Sound = (() => {
     src.connect(f).connect(g).connect(master); src.start();
     return g;
   }
-  // ---- 배경 음악 (music()에서 켜고 끔) ----
-  let musicGain = null, musicTimer = null, nextBeat = 0, beat = 0, rainGain = null, melo = 3;
-  const N = m => 440 * Math.pow(2, (m - 69) / 12);                 // MIDI 번호 → 주파수
-  const YO = [62, 64, 67, 69, 71, 74, 76, 79, 81];                  // D E G A B (요나누키 음계)
-  const BARS = [[50, 57, 62, 66], [47, 54, 62, 66], [43, 50, 59, 62], [45, 52, 57, 64]]; // D · Bm · G · A
-  const EIGHTH = 60 / 80 / 2;                                       // 80 BPM 8분음표
-  function voice(freq, t, dur, vol, type = 'triangle', cutoff = 2400) {
-    const o = ctx.createOscillator(); o.type = type; o.frequency.value = freq;
-    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cutoff;
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(f).connect(g).connect(musicGain); o.start(t); o.stop(t + dur + 0.05);
-  }
-  function pluck(m, t, vol = 0.07) { voice(N(m), t, 1.4, vol); voice(N(m) * 2.01, t, 0.5, vol * 0.25, 'sine'); }
-  function scheduleMusic() {
-    while (nextBeat < ctx.currentTime + 0.35) {
-      const t = nextBeat, i = beat % 16, bar = BARS[Math.floor(beat / 16) % 4];
-      if (i === 0) { // 마디 첫 박: 화음 + 베이스
-        for (const m of bar.slice(1)) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = N(m);
-          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.025, t + 0.6); g.gain.linearRampToValueAtTime(0.0001, t + EIGHTH * 16);
-          o.connect(g).connect(musicGain); o.start(t); o.stop(t + EIGHTH * 16 + 0.1); }
-        voice(N(bar[0] - 12), t, 1.6, 0.12, 'sine', 600);
-      }
-      if (i === 8) voice(N(bar[0] - 5), t, 1.2, 0.08, 'sine', 600);
-      if (i === 4 || i === 12) { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 1800; o.type = 'square'; // 나무 딱
-        g.gain.setValueAtTime(0.012, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04); o.connect(g).connect(musicGain); o.start(t); o.stop(t + 0.05); }
-      if (i % 2 === 0 && Math.random() < 0.6) { // 멜로디: 음계 위를 천천히 오르내림
-        melo = Math.max(0, Math.min(YO.length - 1, melo + [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)]));
-        pluck(YO[melo], t);
-        if (Math.random() < 0.15) pluck(YO[Math.max(0, melo - 2)], t + EIGHTH);
-      }
-      nextBeat += EIGHTH; beat++;
-    }
-  }
+  let rainGain = null; // 배경 음악은 js2d/bgm.js
   // 아이폰은 무음 스위치가 켜져 있으면 웹 오디오를 꺼 버림 →
   // 소리 없는 오디오를 계속 틀어 '미디어 재생'으로 바꿔서 무음 스위치와 상관없이 들리게 (iOS 17+는 audioSession도)
   let mobileUnlocked = false;
@@ -102,19 +69,13 @@ const Sound = (() => {
       loopNoise('lowpass', 240, 0.7).gain.value = 0.025; // 가게 웅성거림
     },
     suspend() { ctx?.suspend(); },
+    resume() { ctx?.resume(); },
+    get bus() { return ctx ? { ctx, master } : null; },
     // 휴대폰이 소리를 멈춰 뒀으면 다시 켬 (화면 탭 · 앱으로 돌아올 때)
     wake() { if (ctx && ctx.state !== 'running' && !(G?.paused)) ctx.resume(); },
     // 비 오는 날 빗소리
     // 빗소리: 낮고 부드럽게 (치익 하는 챠슈 굽는 소리와 헷갈리지 않게)
     setRain(on) { if (!ctx) return; rainGain ??= loopNoise('lowpass', 1100, 0.3); rainGain.gain.setTargetAtTime(on ? 0.03 : 0, ctx.currentTime, 0.5); },
-    // 배경 음악: 일본 음계(요나누키)로 코토처럼 뜯는 멜로디 + 부드러운 화음 + 베이스를 그 자리에서 만들어 연주
-    music(on) {
-      if (!ctx) return;
-      if (!musicGain) { musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(master); }
-      musicGain.gain.setTargetAtTime(on ? 0.5 : 0, ctx.currentTime, 0.4);
-      if (on && !musicTimer) { nextBeat = ctx.currentTime + 0.1; musicTimer = setInterval(scheduleMusic, 100); }
-      if (!on && musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-    },
     update(dt) {
       if (!ctx) return;
       const now = ctx.currentTime;

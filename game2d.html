@@ -75,6 +75,12 @@
   /* 가게 그림 속 단장 물건 */
   .decor { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
   .decor img { position: absolute; height: auto; filter: drop-shadow(0 4px 4px rgba(0,0,0,.45)); }
+  /* 배경 음악 켜고 끄기 */
+  #bgmB { all: unset; cursor: pointer; display: none; position: absolute; right: 18px; top: 16px; z-index: 62; align-items: center; gap: 7px; padding: 6px 14px 6px 10px; border-radius: 20px; background: rgba(38,26,18,.78); border: 1px solid rgba(241,227,200,.35); color: #f1e3c8; font-size: 16px; }
+  #stage.titling #bgmB { display: flex; } #bgmB:hover, #bgmB:focus-visible { background: rgba(70,46,30,.92); }
+  #stage:has(#home:not(.hidden)):has(#title.hidden) #bgmB { right: auto; top: auto; left: 128px; bottom: 11px; font-size: 14px; padding: 4px 12px 4px 8px; } /* 준비 화면에선 노렌을 가리지 않게 「처음 화면」 옆 */
+  .note8 { width: 1.25em; height: 1.25em; vertical-align: -.25em; fill: currentColor; stroke: currentColor; } .bgmOff { opacity: .62; }
+  .card.paper .bgmP { all: unset; cursor: pointer; display: block; margin: 12px auto 0; font: 400 26px "Nanum Pen Script", cursive; color: var(--ink2); border-bottom: 1px dashed rgba(90,55,20,.4); padding: 2px 8px; }
   /* 면 타이머 알림 */
   .tpop { position: absolute; z-index: 12; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; background: #fff4d6; color: #7a2a10; border: 2px solid #c8392e; border-radius: 10px; padding: 2px 10px 3px 4px; font-size: 18px; white-space: nowrap; pointer-events: none; animation: pop .2s, fadeUp 1.3s forwards; box-shadow: 0 3px 8px rgba(0,0,0,.4); }
   .tpop img { width: 28px; height: 28px; }
@@ -285,7 +291,7 @@
   #home .tag.pr { font: 13px/28px "Jua", sans-serif; text-orientation: upright; letter-spacing: -2px; color: #4a2a10; }
   #home .tag.new::after { content: '新'; position: absolute; left: -9px; top: -12px; writing-mode: horizontal-tb; width: 20px; height: 20px; border-radius: 50%; background: #c8392e; color: #fff; font: 13px/20px "Yuji Syuku", serif; }
   /* 칠판 */
-  #home .board { position: absolute; left: 20px; top: 34px; width: 214px; height: 316px; box-sizing: border-box; padding: 14px 16px; border: 9px solid #7a5232; border-radius: 6px; box-shadow: 0 8px 18px rgba(0,0,0,.55), inset 0 0 30px rgba(0,0,0,.5);
+  #home .board { position: absolute; left: 20px; top: 34px; width: 214px; height: 342px; box-sizing: border-box; padding: 14px 16px; border: 9px solid #7a5232; border-radius: 6px; box-shadow: 0 8px 18px rgba(0,0,0,.55), inset 0 0 30px rgba(0,0,0,.5);
     background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.07), transparent 60%), #24302a; color: #f2efe4; font: 400 24px/1.15 "Nanum Pen Script", cursive; }
   #home .board .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; } #home .board .seal { width: 40px; height: 40px; font-size: 17px; }
   #home .board .hd b { font: 400 34px/1 "Nanum Pen Script", cursive; color: #ffe9a8; } #home .board .hd span { display: block; font-size: 20px; color: rgba(242,239,228,.7); }
@@ -487,6 +493,7 @@
   <div id="tutRing" class="hidden"></div>
   <div id="coach" class="hidden"></div>
   <div id="toast"></div>
+  <button id="bgmB"></button>
   <div class="overlay hidden" id="over"></div>
   <div id="title" class="hidden"></div>
   <div id="home" class="hidden"></div>
@@ -512,6 +519,7 @@ let G = null;
 <script src="js2d/lang/ja.js"></script>
 <script src="js2d/lang/en.js"></script>
 <script src="js2d/sound.js"></script>
+<script src="js2d/bgm.js"></script>
 <script>
 // ================= 화면 맞추기 =================
 const wrap = document.getElementById('wrap');
@@ -609,7 +617,7 @@ if (HAKATA) {
 }
 const REGION_NAME = HAKATA ? tr('하카타 나카스') : tr('도쿄 골목');
 const vk = key => (HAKATA && HK_VOICE.has(key) ? key + '_hk' : key); // 하카타 사투리 음성
-const APP_VERSION = '2D v0.13', APP_DATE = '12/29'; // 베타에 올릴 때마다 올리기
+const APP_VERSION = '2D v0.14', APP_DATE = '12/30'; // 베타에 올릴 때마다 올리기
 const openDay = f => { const i = DAYS.findIndex(f); return i < 0 ? null : i + 1; }; // 이 가게에서 처음 쓰는 날 (없으면 null)
 const lockSay = (name, day) => toast(day ? `${tr('{0} Day {1}부터 써요', { 0: josa(name, tr('은'), tr('는')), 1: day })}` : `${tr('{0} {1}에선 안 써요', { 0: josa(name, tr('은'), tr('는')), 1: HAKATA ? tr('하카타 가게') : tr('이 가게') })}`);
 const dayCfg = () => DAYS[Math.min(G.day, DAYS.length) - 1];
@@ -1438,7 +1446,7 @@ function showStart() {
   $('over').innerHTML = `<div class="paperWrap"><div class="card paper"><div class="jp">人生らーめん</div><h1>Day ${G.day}</h1>${startNotes()}<p>${tr('{0}<br>메뉴: {1}', { 0: lv.note, 1: lv.menu.map(r => RAMEN[r].name).join(' · ') })}</p>
     ${G.day === 1 && !HAKATA ? `<p class="how">${tr('첫 손님 한 그릇은 <b>할아버지 노트</b>가 화면 위에서 한 단계씩 알려 줘요.<br>노란 테두리가 반짝이는 곳을 누르면 돼요. 배우는 동안은 시간이 멈춰요.')}</p>` : G.day === 1 ? `<p class="how">${HOW_TO}</p>` : `<details style="text-align:left;margin:0 0 12px"><summary style="cursor:pointer;color:#8a6a4a;font-size:15px">${tr('만드는 순서 다시 보기')}</summary><p class="how">${HOW_TO}</p></details>`}
     <button class="btn green" id="go">${tr('영업 시작')}</button>
-    ${FINE_POINTER ? tr('<div class="keys">Space 앞/뒤 · 앞에서 1~6 토핑 · 뒤에서 1~4 면 테보 · Q W E 그릇 고르기(한 번 더 누르면 들기) · Z 되돌리기 · R 면 헹구기(츠케멘) · Esc 버리기(빈손이면 두 번 → 고른 그릇)</div>') : ''}</div></div>`;
+    ${FINE_POINTER ? tr('<div class="keys">Space 앞/뒤 · 앞에서 1~6 토핑 · 뒤에서 1~4 면 테보 · Q W E 그릇 고르기(한 번 더 누르면 들기) · Z 되돌리기 · R 면 헹구기(츠케멘) · Esc 버리기(빈손이면 두 번 → 고른 그릇) · M 음악</div>') : ''}</div></div>`;
   $('go').onclick = () => { $('over').classList.add('hidden'); Sound.init(); VoiceFiles.decode(); G.running = true; Sound.line('irasshaimase', 'いらっしゃいませ！', SHOP_VOICE); };
 }
 // 제목 화면: 가게 앞에 손님 둘이 앉아 있고(하나는 먹고, 하나는 기다림) 위에 간판
@@ -1869,19 +1877,34 @@ function pauseGame() {
   $('over').classList.remove('hidden');
   $('over').innerHTML = `<div class="paperWrap"><div class="card paper pause"><div class="jp">一休み</div><h1>${tr('잠깐 쉬는 중')}</h1>
     <p>${tr('Day {0} · {1}<br>시계도, 손님도, 면 솥도 모두 멈춰 있어요.', { 0: G.day, 1: G.time >= CFG.dayLength ? tr('마감 정리 중') : clockTxt(G.time) })}</p>
-    <button class="btn green" id="resume">${tr('계속하기')}</button>${FINE_POINTER ? tr('<div class="hint2">P · Space · Esc 로도 계속해요</div>') : ''}</div></div>`;
-  $('resume').onclick = resumeGame;
+    <button class="btn green" id="resume">${tr('계속하기')}</button><button class="bgmP" id="bgmP"></button>${FINE_POINTER ? tr('<div class="hint2">P · Space · Esc 로도 계속해요</div>') : ''}</div></div>`;
+  $('resume').onclick = resumeGame; $('bgmP').onclick = bgmToggle; bgmLabel();
 }
 function resumeGame() {
   if (!G?.paused) return;
-  G.paused = false; last = performance.now();
+  G.paused = false; last = performance.now(); Sound.wake?.();
   $('over').classList.add('hidden'); $('over').innerHTML = '';
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseGame(); Sound.suspend(); } else Sound.resume(); }); // 다른 창으로 가면 음악도 멈춤
 $('stack').onclick = () => placeBowl();
 $('misoJar').onclick = () => { if (dayCfg().menu.some(r => RAMEN[r].miso)) addMiso(); else lockSay(tr('미소'), openDay(d => d.menu.some(r => RAMEN[r].miso))); };
 $('tareSpot').onclick = () => toast(tr('타레는 육수 솥에 미리 섞어 두었어요 — 육수만 부으면 돼요'));
-document.addEventListener('pointerdown', () => Sound.wake?.());
+let bgmFirst = false; // 게임의 첫 클릭이 음악 버튼이면: 끄지 않고 그때부터 들려줌
+for (const ev of ['pointerdown', 'click', 'keydown']) document.addEventListener(ev, e => { if (!Sound.ready) { Sound.init(); VoiceFiles.decode(); bgmFirst = !!e.target.closest?.('#bgmB'); } Sound.wake?.(); bgmSync(); }); // 브라우저는 첫 클릭 전엔 소리를 막음
+
+// ================= 배경 음악 (js2d/bgm.js) =================
+function bgmSync() { // 영업 중엔 시티팝, 그 밖엔 로파이. 일시정지 중엔 작게
+  if (Sound.bus) Bgm.start(Sound.bus.ctx, Sound.bus.master, HAKATA ? { up: 2, fast: 1.05 } : {});
+  Bgm.scene(G?.running && !G.ended ? 'open' : 'home', !!G?.paused);
+}
+function bgmLabel() {
+  const html = `<svg class="note8" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l11-2.3v12.3" fill="none" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="6.4" cy="17.8" rx="3.1" ry="2.4"/><ellipse cx="17.4" cy="15.8" rx="3.1" ry="2.4"/>${Bgm.on ? '' : '<path d="M3 3l18 18" stroke-width="2.4" stroke-linecap="round"/>'}</svg> ${Bgm.on ? tr('음악 켜짐') : tr('음악 꺼짐')}${FINE_POINTER ? ' <small>M</small>' : ''}`;
+  for (const b of [$('bgmB'), $('bgmP')]) if (b) { b.innerHTML = html; b.classList.toggle('bgmOff', !Bgm.on); b.setAttribute('aria-pressed', Bgm.on); }
+}
+function bgmToggle() { Bgm.toggle(); bgmSync(); bgmLabel(); }
+$('bgmB').onclick = () => { if (bgmFirst && Bgm.on) { bgmFirst = false; return; } bgmToggle(); };
+addEventListener('keydown', e => { if (e.code === 'KeyM' && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) { bgmToggle(); if (G?.running && !G.paused) toast(Bgm.on ? tr('음악을 켰어요') : tr('음악을 껐어요')); } });
+setInterval(bgmSync, 250); bgmLabel();
 
 // 고정 HTML 글자(버튼 · 이름표 · title)는 한국어가 아니면 시작할 때 사전으로 바꿈
 function trStatic(root = document.body) {
