@@ -1,0 +1,9 @@
+{
+  "name": "인생라멘 2D",
+  "short_name": "인생라멘 2D",
+  "start_url": "./game2d.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#140d08",
+  "theme_color": "#140d08"
+}

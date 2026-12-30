@@ -1,8 +1,14 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>인생라멘 2D</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="인생라멘 2D">
+<meta name="theme-color" content="#140d08">
+<link rel="manifest" href="game2d.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Song+Myung&family=Yuji+Syuku&display=swap">
 <style>
@@ -425,6 +431,7 @@
   #home .dpage img { width: 180px; height: 100px; object-fit: cover; border-radius: 3px; filter: sepia(.55) contrast(.95); transform: rotate(-1.2deg); box-shadow: 0 2px 5px rgba(60,35,10,.35); border: 4px solid #f6ecd4; }
   #home .dpage:nth-child(even) img { transform: rotate(1.4deg); }
   #home .dpage h3 { margin: 0 0 4px; font: 400 32px "Nanum Pen Script", cursive; } #home .dpage p { margin: 0; font-size: 24px; color: var(--ink2); line-height: 1.25; }
+  #home .dpage img.ei { width: 1em; height: 1em; object-fit: contain; border: 0; box-shadow: none; transform: none; filter: none !important; }
   #home .dpage.locked img { filter: grayscale(1) sepia(.3) brightness(.6); } #home .dpage.locked p { color: var(--ink3); }
   #home .dgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; } #home .dgrid.cust { grid-template-columns: repeat(6, 1fr); }
   #home .dcard { background: rgba(255,248,228,.55); border-radius: 4px; padding: 8px 10px 10px; text-align: center; position: relative; border: 1px dashed rgba(90,55,20,.22); }
@@ -494,9 +501,55 @@
   #title .lbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #b8322a, #e0a030); border-radius: 6px; transition: width .3s; }
   #title .ver { position: absolute; right: 16px; bottom: 12px; color: rgba(241,227,200,.65); font-size: 13px; text-align: right; line-height: 1.5; }
   #title .tap { position: absolute; left: 76px; bottom: 14px; color: rgba(241,227,200,.55); font-size: 13px; }
+  /* ================= 휴대폰 (html.phone): 화면이 절반쯤으로 줄어드니 글자와 누르는 자리를 키움 ================= */
+  html { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+  #stage { touch-action: manipulation; } #grill, #wokSpot { touch-action: none; } /* 꾹 누르는 동안 화면이 밀리지 않게 */
+  @media (hover: none) { /* 손가락으로 누른 뒤 노란 테두리가 남지 않게 */
+    .hot:hover, .tebo:hover, .grill:hover, .pot:not(.locked):hover, .station.open:hover { background: none; box-shadow: none; } .basket:hover { background: rgba(28,16,8,.62); box-shadow: none; }
+    .hot:active, .tebo:active, .pot:not(.locked):active, .station.open:active { background: rgba(255,230,160,.22); }
+  }
+  #turn { display: none; position: fixed; inset: 0; z-index: 200; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #1d130c; color: #f6ecd8; text-align: center; font-size: 22px; line-height: 1.5; }
+  #turn svg { width: 92px; height: 92px; animation: turnPhone 2.4s ease-in-out infinite; } #turn small { font-size: 16px; color: #c9b89c; }
+  @keyframes turnPhone { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+  @media (orientation: portrait) { .phone #turn { display: flex; } }
+  .phone .hot .key, .phone #warmer .key, .phone .btn small.k, .phone .bar .btn small, .phone .side .btn small { display: none; }
+  .phone .ticket { width: 264px; margin-left: -20px; font-size: 19px; line-height: 1.3; padding: 7px 10px 9px; } .phone .ticket b { font-size: 22px; } .phone .ticket .tp { font-size: 18px; line-height: 27px; } .phone .ticket .tp img { width: 24px; height: 24px; } .phone .ticket .bar { height: 9px; }
+  .phone .ticket .regtag, .phone .ticket .usual { font-size: 17px; } .phone .ticket .evtag, .phone .helpTag { font-size: 17px; line-height: 24px; bottom: -20px; }
+  .phone .bubble { font-size: 21px; max-width: 300px; margin: 196px 0 0 -30px; } .phone .bubble::after { display: none; } .phone .bubble.reg { font-size: 20px; max-width: 380px; } .phone .bubble.reg small { font-size: 18px; }
+  .phone #toast { top: 150px; } .phone #toast div { font-size: 22px; }
+  .phone .lbl, .phone .bin .lbl, .phone .station .lbl { font-size: 18px; padding: 1px 8px; } .phone #stack .lbl, .phone #misoJar .lbl, .phone #tareSpot .lbl { bottom: 24px; } .phone .bin .lbl { bottom: 2px; } .phone #grill .lbl { bottom: 34px !important; }
+  .phone .slot.empty::after { font-size: 18px; } .phone .slot .num { width: 28px; height: 28px; font-size: 18px; line-height: 28px; } .phone .slot .state, .phone .four .slot .state { font-size: 17px; bottom: 6px; } .phone .four .slot .state { width: 92px; } .phone .four .slot.empty::after { font-size: 16px; }
+  .phone .bar { left: 6px; right: 6px; bottom: 4px; gap: 8px; align-items: flex-end; } .phone .bar > div[style] { display: none; }
+  .phone .bar .btn { box-sizing: border-box; height: 72px; font-size: 21px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 4px; flex: 1 1 auto; white-space: nowrap; position: relative; } .phone .bar .btn::before { content: ''; position: absolute; inset: -8px -4px -6px; }
+  .phone .bar #toBack { flex: 1.5 1 auto; font-size: 24px; }
+  .phone .panel { display: grid; grid-template-columns: auto auto; gap: 0 12px; padding: 5px 12px; font-size: 20px; height: 72px; box-sizing: border-box; align-content: center; } .phone .panel .clk b { font-size: 24px; } .phone .panel img { width: 22px; height: 22px; vertical-align: -4px; } .phone .panel .mood { gap: 5px; font-size: 19px; }
+  .phone .mini { height: 60px; box-sizing: border-box; } .phone .mini div { min-width: 0; width: 86px; box-sizing: border-box; padding: 2px 2px; font-size: 17px; line-height: 1.3; overflow: hidden; letter-spacing: -.5px; }
+  .phone #hand { left: 608px !important; top: 330px !important; width: 84px; height: 84px; margin: 0; } .phone #handTxt { font-size: 22px; bottom: 272px; }
+  .phone #coach { font-size: 24px; width: 720px; } .phone #coach .st { font-size: 25px; }
+  .phone .basket { width: 100px; height: 104px; } .phone .basket .ring { left: 19px; width: 62px; height: 62px; } .phone .basket .nood { left: 28px; top: 13px; width: 44px; height: 44px; } .phone .basket .t { top: 72px; font-size: 16px; line-height: 1.05; width: 100px; white-space: normal; text-align: center; } .phone .basket .no { width: 26px; height: 26px; line-height: 26px; font-size: 17px; }
+  .phone .tebo b { width: 28px; height: 28px; line-height: 28px; font-size: 18px; } .phone .pot .t { font-size: 20px; } .phone .backHint { display: none; }
+  .phone #vBack .side { width: 250px; gap: 12px; } .phone #vBack .side .btn { box-sizing: border-box; height: 74px; font-size: 23px; display: flex; align-items: center; justify-content: center; gap: 6px; } .phone #vBack .side #trashB { font-size: 20px; padding: 0 8px; white-space: nowrap; } .phone #vBack .side #toFront { height: 88px; font-size: 27px; }
+  .phone #bgmB { font-size: 22px; padding: 14px 20px 14px 14px; border-radius: 34px; } .phone #stage:has(#home:not(.hidden)):has(#title.hidden) #bgmB { left: 196px; bottom: 6px; font-size: 21px; padding: 14px 18px 14px 12px; }
+  .phone #title .menu .sub2 { font-size: 22px; padding: 14px 18px; } .phone #title .menu { gap: 4px; margin-top: 18px; } .phone #title .sub, .phone #title .note .by, .phone #title .tap { font-size: 20px; }
+  .phone #title .menu .btn small { font-size: 20px; } .phone #title .ver { font-size: 18px; } .phone #home .fuda small { font-size: 18px; } .phone #home .hs .dot { font-size: 18px; } .phone #home .tag { font-size: 19px; } .phone #home .tag.pr { font-size: 17px; letter-spacing: -4px; }
+  .phone #home .toTitle { font-size: 22px; padding: 18px 16px; left: 8px; bottom: 4px; }
+  .phone .card.paper .btn { padding: 16px 60px 20px; } .phone .card.paper.result .btn { padding: 12px 60px 16px; } .phone .card.paper .news b, .phone .card.paper .evcard b { font-size: 18px; top: -16px; } .phone .card.paper details summary { padding: 12px 0; font-size: 28px !important; }
+  .phone #stage:has(#home .sbox) #bgmB { display: none; }
+  .phone #home .shd { align-items: center; margin-bottom: 8px; } .phone #home .shd .x { font-size: 34px; min-width: 76px; height: 76px; padding: 0; margin-top: -8px; margin-bottom: -8px; text-align: center; line-height: 76px; }
+  .phone #home .ntabs { margin-bottom: 8px; } .phone #home .ntabs button { font-size: 32px; padding: 20px 22px 22px; } .phone #home .ntabs button small { font-size: 23px; } .phone #home .sbox.book { height: 664px; }
+  /* 가게 단장: 줄을 크게 하고 위아래로 밀어서 봄 (제목 줄은 위에 붙어 있음) */
+  .phone #home .sbox.fix { box-sizing: border-box; width: 1120px; max-height: 694px; padding-top: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; } .phone #home .sbox.fix::after { display: none; }
+  .phone #home .fix .shd { position: sticky; top: 0; z-index: 5; margin: 0 -28px 8px; padding: 14px 28px 8px; background: #ecdcb6; box-shadow: 0 3px 6px rgba(70,40,10,.18); }
+  .phone #home .fix .items:not(.big) .item { min-height: 92px; box-sizing: border-box; } .phone #home .fix .items:not(.big) .item b { font-size: 31px; } .phone #home .fix .items:not(.big) .item small, .phone #home .fix .items.big .item small { font-size: 24px; } .phone #home .fix .items.big .item { padding-bottom: 92px; }
+  .phone #home .fix .buy { box-sizing: border-box; min-width: 112px; min-height: 74px; font-size: 32px; display: grid; place-content: center; } .phone #home .fix .items.big .buy small { display: block; margin: 0; } .phone #home .nbody { touch-action: pan-y; overscroll-behavior: contain; }
+  .phone .card.paper .btn { padding: 18px 60px 24px; } .phone .card.paper.result .btn { padding: 17px 60px 22px; } .phone .card.paper.result .jp { font-size: 19px; }
+  .phone .card.paper.letter .skip, .phone .card.paper .bgmP { font-size: 30px; padding: 18px 16px; } .phone .card.paper.letter .skip { top: 4px; }
+  .phone .bar .btn, .phone .panel { height: 74px; }
+  .phone .slot .state, .phone .four .slot .state, .phone .mini > div, .phone .basket .t, .phone .ticket .evtag { font-size: 18px; } .phone .hot .lbl, .phone .ticket .tp { font-size: 19px; } .phone .ticket .hurry { font-size: 17px; }
 </style>
 </head>
 <body>
+<div id="turn"><svg viewBox="0 0 48 48" fill="none" stroke="#f2c86a" stroke-width="2.6" stroke-linejoin="round"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 39h6" stroke-linecap="round"/></svg><div>휴대폰을 옆으로 돌려 주세요</div><small>인생라멘은 가로 화면으로 해요</small></div>
 <div id="wrap"><div id="stage">
   <div id="views">
     <!-- 앞: 손님 · 조리대 -->
@@ -573,8 +626,13 @@ let G = null;
 // ================= 화면 맞추기 =================
 const wrap = document.getElementById('wrap');
 let SCALE = 1;
-function fit() { SCALE = Math.min(innerWidth / 1280, innerHeight / 714); wrap.style.transform = `scale(${SCALE}) translate(-50%, -50%)`; }
-addEventListener('resize', fit); fit();
+// 휴대폰: 손가락으로 누르는 작은 화면 (시험용: ?phone=1) → html.phone 모양으로 글자·버튼을 키움
+const PHONE = /[?&]phone=1/.test(location.search) || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+document.documentElement.classList.toggle('phone', PHONE);
+function fit() { // 휴대폰 크롬은 처음에 innerWidth를 게임 원래 크기만큼 크게 알려 줄 때가 있어 문서 너비와 비교해 작은 쪽을 씀
+  const D = document.documentElement, w = Math.min(innerWidth, D.clientWidth || innerWidth), h = Math.min(innerHeight, D.clientHeight || innerHeight);
+  SCALE = Math.min(w / 1280, h / 714); wrap.style.transform = `scale(${SCALE}) translate(-50%, -50%)`; }
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 350)); addEventListener('load', fit); fit();
 const $ = id => document.getElementById(id);
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -681,7 +739,7 @@ if (HAKATA) {
 }
 const REGION_NAME = HAKATA ? tr('하카타 나카스') : tr('도쿄 골목');
 const vk = key => (HAKATA && HK_VOICE.has(key) ? key + '_hk' : key); // 하카타 사투리 음성
-const APP_VERSION = '2D v0.17', APP_DATE = '12/30'; // 베타에 올릴 때마다 올리기
+const APP_VERSION = '2D v0.18', APP_DATE = '12/30'; // 베타에 올릴 때마다 올리기
 const openDay = f => { const i = DAYS.findIndex(f); return i < 0 ? null : i + 1; }; // 이 가게에서 처음 쓰는 날 (없으면 null)
 const lockSay = (name, day) => toast(day ? `${tr('{0} Day {1}부터 써요', { 0: josa(name, tr('은'), tr('는')), 1: day })}` : `${tr('{0} {1}에선 안 써요', { 0: josa(name, tr('은'), tr('는')), 1: HAKATA ? tr('하카타 가게') : tr('이 가게') })}`);
 const dayCfg = () => DAYS[Math.min(G.day, DAYS.length) - 1];
@@ -842,7 +900,7 @@ function bowlState(b) { // 그릇 아래 짧은 안내 (다음에 할 일)
   if (b.kind() === 'tsukemen') return `${tr('츠케멘 · 면 {0}{1}', { 0: FIRM_ALL[firmOf(b.noodles)], 1: b.chashu.length ? ` ${tr('· 챠슈{0}', { 0: b.chashu.length })}` : '' })}`;
   return `${tr('면 {0}{1}', { 0: FIRM_ALL[firmOf(b.noodles)], 1: b.chashu.length ? ` ${tr('· 챠슈{0}', { 0: b.chashu.length })}` : '' })}`;
 }
-const SLOT_KEYS = 'QWET'; // R은 면 헹구기라 넷째 그릇은 T
+const SLOT_KEYS = PHONE ? '1234' : 'QWET'; // R은 면 헹구기라 넷째 그릇은 T
 function renderSlots() {
   const S = $('slots'); S.innerHTML = ''; S.className = G.bowls.length > 3 ? 'four' : '';
   G.bowls.forEach((b, i) => {
@@ -859,6 +917,7 @@ function renderSlots() {
 // ================= 토핑 판 =================
 // 토핑 통 6칸 (작업대 그림 속 스테인리스 통 위치)
 const BIN_POS = { negi: [796, 486, 86, 58], kikurage: [882, 486, 90, 58], nori: [958, 470, 100, 72], menma: [808, 546, 98, 66], ajitama: [906, 546, 96, 66], corn: [1002, 546, 100, 66] };
+if (PHONE) for (const b of Object.values(BIN_POS)) { if (b[1] < 500) { b[3] += b[1] - 466; b[1] = 466; } else b[3] = 80; } // 휴대폰: 통마다 누르는 자리를 위아래로 넓힘
 if (HAKATA) { BIN_POS.shoga = BIN_POS.corn; delete BIN_POS.corn; } // 하카타: 콘 통 자리에 베니쇼가 (그림 위에 붉은 생강을 덮어 그림)
 function renderTray() {
   const T = $('tray'); T.innerHTML = '';
@@ -876,7 +935,7 @@ function renderTray() {
 
 // ================= 뒤 주방 =================
 // 뒤 주방 그림(img/bg2d/kitchen.jpg): 왼쪽부터 헹굼 싱크 · 원형 해면기(테보 4개) · 육수 솥 2개 · 웍 · 교자 철판 · 밥솥
-const BASKET_POS = [[14, 604], [90, 604], [166, 604], [242, 604]]; // 싱크대 아래 앞쪽: 면 상태판 4칸 (왼쪽 위 x, y)
+const BASKET_POS = PHONE ? [[8, 604], [112, 604], [216, 604], [320, 604]] : [[14, 604], [90, 604], [166, 604], [242, 604]]; // 싱크대 아래 앞쪽: 면 상태판 4칸 (왼쪽 위 x, y)
 // 원형 해면기 그림 속 테보 4개 (왼쪽부터, x, y, 너비, 높이)
 const TEBO_SPOTS = [[268, 370, 50, 118], [320, 378, 48, 110], [386, 368, 48, 120], [432, 372, 50, 116]];
 // 앞으로 열릴 자리 (그림에는 이미 있음): 헹굼 싱크 · 웍 · 교자 철판 · 밥솥
@@ -896,9 +955,9 @@ function buildBack() {
     el.onclick = () => clickBasket(i); bk.el = el; B.appendChild(el);
     const [tx, ty, tw, th] = TEBO_SPOTS[i], sp = document.createElement('div'); sp.className = 'tebo';
     sp.style.cssText = `left:${tx}px;top:${ty}px;width:${tw}px;height:${th}px`; sp.innerHTML = `<b>${i + 1}</b>`; sp.title = `${tr('테보 {0}', { 0: i + 1 })}`;
-    sp.onclick = () => clickBasket(i); sp.onmouseenter = () => el.classList.add('hl'); sp.onmouseleave = () => el.classList.remove('hl'); B.appendChild(sp);
+    sp.onclick = () => clickBasket(i); sp.onpointerenter = e => { if (e.pointerType === 'mouse') el.classList.add('hl'); }; sp.onmouseleave = () => el.classList.remove('hl'); B.appendChild(sp);
   });
-  const lbl = document.createElement('div'); lbl.className = 'spot'; lbl.style.cssText = 'left:330px;top:612px;width:290px;text-align:center;cursor:default'; lbl.innerHTML = tr('<span class="lbl" style="position:static;transform:none;font-size:13px">면 솥 · 테보를 눌러 넣기 / 다시 눌러 건지기</span>'); B.appendChild(lbl);
+  const lbl = document.createElement('div'); lbl.className = 'spot backHint'; lbl.style.cssText = 'left:330px;top:612px;width:290px;text-align:center;cursor:default'; lbl.innerHTML = tr('<span class="lbl" style="position:static;transform:none;font-size:13px">면 솥 · 테보를 눌러 넣기 / 다시 눌러 건지기</span>'); B.appendChild(lbl);
   // 육수 솥
   const pots = [['tonkotsu', tr('돈코츠 육수'), 562], ['shoyu', tr('쇼유 육수'), 708]]; // 가스 화구 위 육수 솥 2개 (해면기 바로 옆)
   for (const [k, name, x] of pots) {
@@ -924,7 +983,8 @@ function buildBack() {
     B.appendChild(el);
   }
 }
-addEventListener('pointerup', () => { grillEnd(); wokEnd(); });
+for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, () => { grillEnd(); wokEnd(); });
+if (PHONE) $('grill').querySelector('.lbl').textContent = tr('꾹 눌러 챠슈 굽기');
 $('grill').onpointerdown = e => { e.preventDefault(); grillStart(); };
 $('grillOk').style.cssText = `left:${GRILL[0] / 1.15 * 100}%;width:${(GRILL[1] - GRILL[0]) / 1.15 * 100}%`;
 
@@ -1019,7 +1079,7 @@ function newDay() {
   tutHide();
   buildBack(); renderSlots(); renderTray(); setHand(null); setView(false); renderDecor(); renderWarmer();
   const lv = dayCfg();
-  $('misoJar').classList.toggle('locked', !lv.menu.some(r => RAMEN[r].miso)); $('misoJar').querySelector('.lbl').textContent = lv.menu.includes('miso') ? tr('미소 (육수 전에)') : tr('미소');
+  $('misoJar').classList.toggle('locked', !lv.menu.some(r => RAMEN[r].miso)); $('misoJar').querySelector('.lbl').textContent = lv.menu.includes('miso') && !PHONE ? tr('미소 (육수 전에)') : tr('미소');
   markFresh(lv, G.day > 1 ? DAYS[Math.min(G.day - 1, DAYS.length) - 1] : null);
   document.querySelectorAll('.pot').forEach(p => { const on = lv.menu.some(r => brothOf(r) === p.dataset.k); p.classList.toggle('locked', !on); p.querySelector('.t').textContent = p.dataset.k === 'shoyu' ? tr('쇼유 육수') : tr('돈코츠 육수'); });
 }
@@ -1066,13 +1126,13 @@ function setHand(h) {
   tx.innerHTML = tr('손: ') + ({ noodles: () => `${tr('삶은 면 — {0}{1}', { 0: FIRM_ALL[firmOf(h.t)], 1: h.rinsed ? tr(' <img class="ei" src="img/icons2d/drop.png" alt="">헹굼') : '' })}`, broth: () => `${tr('{0} 육수 (국자)', { 0: RAMEN[h.ramen].name })}`, wok: () => `${tr('웍 야채 + 버터 — {0}', { 0: { raw: tr('덜 볶임'), good: tr('알맞게 볶임'), burnt: tr('탐') }[h.q] })}`, chashu: () => `${tr('챠슈 — {0}', { 0: { raw: tr('덜 구워짐'), good: tr('알맞게 구워짐'), burnt: tr('탐') }[h.q] })}`, bowl: () => tr('라멘 그릇 → 손님을 눌러서 내기') })[h.type]();
   document.querySelectorAll('.seatHit').forEach((el, i) => el.classList.toggle('serveable', h.type === 'bowl' && G.seats[i]?.state === 'waiting' || h.type === 'noodles' && G.seats[i]?.state === 'kaedama'));
 }
-addEventListener('pointermove', e => { const r = wrap.getBoundingClientRect(); const h = $('hand'); h.style.left = (e.clientX - r.left) / SCALE + 'px'; h.style.top = (e.clientY - r.top) / SCALE + 'px'; });
+for (const ev of ['pointermove', 'pointerdown']) addEventListener(ev, e => { const r = wrap.getBoundingClientRect(); const h = $('hand'); h.style.left = (e.clientX - r.left) / SCALE + 'px'; h.style.top = (e.clientY - r.top) / SCALE + 'px'; });
 let trashArm = 0; // 빈손으로 버리기를 한 번 누른 시각 (2.5초 안에 한 번 더 누르면 선택한 그릇을 버림)
 function dropHand() {
   const h = G.hand;
   if (!h) { // 빈손: 선택한 그릇(잘못 만든 것)을 버리기 — 실수 방지로 두 번 눌러야 함
     const b = activeBowl();
-    if (!b) return toast(tr('버릴 그릇을 먼저 골라요 (그릇을 누르거나 Q W E)'), 'warn');
+    if (!b) return toast(PHONE ? tr('버릴 그릇을 먼저 눌러서 골라요') : tr('버릴 그릇을 먼저 골라요 (그릇을 누르거나 Q W E)'), 'warn');
     if (performance.now() - trashArm > 2500) { trashArm = performance.now(); return toast(`${tr('한 번 더 누르면 그릇 {0}을 버려요', { 0: G.active + 1 })}`, 'warn'); }
     trashArm = 0; G.bowls[G.active] = null; G.active = null; G.lastAdd = null;
     if (b.broth || b.noodles != null) { G.cost += 300; toast(tr('그릇을 버렸어요 (재료비 −¥300)'), 'warn'); } else toast(tr('빈 그릇을 치웠어요'));
@@ -1510,7 +1570,7 @@ function basketText(bk) { return bk.cooking ? FIRM_ALL[firmOf(bk.t)] : tr('비�
 function timerDing(i, f) { // 면 타이머 알림: 바구니 위에 「딩! 카타메」 + 앞 화면 작은 알림
   const bk = G.baskets[i]; bk.pop = 1.2;
   const fx = document.createElement('div'); fx.className = 'tpop'; fx.innerHTML = `<img src="img/icons2d/timer.png" alt="">${tr('딩! {0}', { 0: FIRM[f] })}`;
-  fx.style.left = (BASKET_POS[i][0] + 36) + 'px'; fx.style.top = (BASKET_POS[i][1] - 30) + 'px';
+  fx.style.left = (BASKET_POS[i][0] + (PHONE ? 50 : 36)) + 'px'; fx.style.top = (BASKET_POS[i][1] - 30) + 'px';
   $('backSpots').appendChild(fx); setTimeout(() => fx.remove(), 1300);
 }
 function timerLeft(t) { // 면 타이머: 지금 굳기가 끝나기까지 (덜 익었으면 카타메까지)
@@ -1519,13 +1579,14 @@ function timerLeft(t) { // 면 타이머: 지금 굳기가 끝나기까지 (덜 
   if (f === 'nobi') return tr('불었어요!');
   return `${tr('{0}초 남음', { 0: Math.ceil(N[f][1] - t) })}`;
 }
+const shortLeft = t => { const f = firmOf(t), N = CFG.noodle; return f === 'nobi' ? tr('불었어요!') : tr('{0}초', { 0: Math.ceil((f === 'raw' ? N.katame[0] : N[f][1]) - t) }); }; // 휴대폰: 짧게
 function renderBaskets() {
-  const mini = G.baskets.map((bk, i) => `<div class="${bk.pop > 0 ? 'ding' : ''}" style="${bk.cooking ? `background:${FIRM_COLOR[firmOf(bk.t)]};color:#2b211b` : ''}">${tr('면 {0}{1}', { 0: i + 1, 1: UP.timer && bk.cooking ? ` · ${basketText(bk)}<br>${timerLeft(bk.t)}` : `<br>${basketText(bk)}` })}</div>`).join('');
+  const mini = PHONE ? G.baskets.map((bk, i) => `<div class="${bk.pop > 0 ? 'ding' : ''}" style="${bk.cooking ? `background:${FIRM_COLOR[firmOf(bk.t)]};color:#2b211b` : ''}">${bk.cooking ? `${basketText(bk)}<br>${UP.timer ? shortLeft(bk.t) : tr('{0}초째', { 0: Math.floor(bk.t) })}` : `${tr('면 {0}{1}', { 0: i + 1, 1: '' })}<br>${basketText(bk)}`}</div>`).join('') : G.baskets.map((bk, i) => `<div class="${bk.pop > 0 ? 'ding' : ''}" style="${bk.cooking ? `background:${FIRM_COLOR[firmOf(bk.t)]};color:#2b211b` : ''}">${tr('면 {0}{1}', { 0: i + 1, 1: UP.timer && bk.cooking ? ` · ${basketText(bk)}<br>${timerLeft(bk.t)}` : `<br>${basketText(bk)}` })}</div>`).join('');
   if ($('miniFront')._h !== mini) { $('miniFront').innerHTML = mini; $('miniFront')._h = mini; }
   G.baskets.forEach(bk => {
     if (!bk.el) return;
     bk.el.classList.toggle('on', bk.cooking);
-    bk.el.querySelector('.t').textContent = bk.cooking ? (UP.timer ? `${basketText(bk)} · ${timerLeft(bk.t)}` : `${tr('{0} {1}초', { 0: basketText(bk), 1: Math.floor(bk.t) })}`) : tr('비었음');
+    bk.el.querySelector('.t').textContent = bk.cooking ? (UP.timer ? `${basketText(bk)} · ${PHONE ? shortLeft(bk.t) : timerLeft(bk.t)}` : `${tr('{0} {1}초', { 0: basketText(bk), 1: Math.floor(bk.t) })}`) : tr('비었음');
     bk.el.classList.toggle('ding', bk.pop > 0);
     const p = Math.min(1, bk.t / CFG.noodle.yawa[1]) * 360, col = bk.cooking ? FIRM_COLOR[firmOf(bk.t)] : 'transparent';
     bk.el.querySelector('.ring').style.background = bk.cooking ? `conic-gradient(${col} ${p}deg, rgba(0,0,0,.25) ${p}deg)` : 'none';
@@ -1628,7 +1689,7 @@ function tutTick() {
 function tutHide() { $('coach').classList.add('hidden'); $('coach')._h = ''; $('tutRing').classList.add('hidden'); }
 
 // ================= 시작 · 마감 =================
-const FINE_POINTER = matchMedia('(pointer: fine)').matches; // 마우스·키보드 기기 (폰에선 단축키 설명 안 보임)
+const FINE_POINTER = !PHONE && matchMedia('(pointer: fine)').matches; // 마우스·키보드 기기 (폰에선 단축키 설명 안 보임)
 const HOW_TO = tr('① <b>빈 그릇</b>을 놓고 → ② <b>뒤 주방</b>에서 육수를 떠 와 붓고 → ③ 바구니에서 <b>면</b>을 건져 넣고<br>④ 작업대 오른쪽 그릴에서 <b>챠슈</b>를 굽고 <b>토핑</b>을 올린 뒤 → ⑤ 그릇을 두 번 눌러 들고 <b>손님</b>을 눌러 내요');
 const starStr = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
 // 골목 소식: 영업 시작 카드의 하루 한 줄. Day 1~10은 정해진 이야기, 그 뒤는 NEWS_MORE를 차례로 돌려 씀
@@ -1928,6 +1989,7 @@ function showNotes(tab = 'notes') {
   function leaveTab(k) { const pre = { ramen: 'r:', top: 't:', cust: 'c:', stamp: 's:' }[k]; if (pre) { DEX2.fresh = DEX2.fresh.filter(f => !f.startsWith(pre)); dex2Save(); } }
   $('nClose').addEventListener('click', () => leaveTab(tab));
 }
+let shopY = 0;
 function showShop() { // 가게 단장(상점): 가게 홈 위에 뜨는 종이 창
   const save = loadSave(), H = $('home');
   H.querySelector('.shop')?.remove();
@@ -1938,11 +2000,13 @@ function showShop() { // 가게 단장(상점): 가게 홈 위에 뜨는 종이 
   el.innerHTML = `<div class="sbox paper fix"><div class="shd"><b><img class="ei" src="img/icons2d/build.png" alt=""> ${tr('가게 단장</b>')}<span>${tr('고치면 내일 영업부터 바로 효과가 나요')}</span><span class="money"><img src="img/icons2d/money.png" alt=""> ¥${save.money.toLocaleString()}</span><button class="x" id="sClose">✕</button></div>
     <div class="items big">${SHOP.filter(it => it.grade).map(row).join('')}</div><div class="items">${SHOP.filter(it => !it.grade).map(row).join('')}</div></div>`;
   H.appendChild(el);
+  if (shopY) { el.querySelector('.sbox').scrollTop = shopY; shopY = 0; } // 휴대폰: 산 뒤에도 보던 자리 그대로
   $('sClose').onclick = () => { el.remove(); showHome(); };
   el.onclick = e => { if (e.target === el) { el.remove(); showHome(); } };
   el.querySelectorAll('.buy:not([disabled])').forEach(b => b.onclick = () => {
     const it = SHOP.find(x => x.id === b.dataset.id), sv = loadSave();
     if (sv.owned[it.id] || sv.money < it.price) return;
+    shopY = el.scrollTop || el.querySelector('.sbox').scrollTop;
     store.set(SAVE_KEY, { ...sv, money: sv.money - it.price, owned: { ...sv.owned, [it.id]: true } }); syncShop();
     Sound.init(); Sound.happy?.(); toast(`<img class="ei" src="img/icons2d/${it.img}.png" alt=""> ${tr('{0} 설치 완료! 내일 영업부터 효과가 나요', { 0: it.name })}`, 'good');
     showShop();
@@ -1964,6 +2028,10 @@ function titleMenu() { // 다 불러온 뒤: 이어하기 / 처음부터 · 가�
     Sound.init(); Sound.wake?.(); T.classList.add('out'); setTimeout(() => T.classList.add('hidden'), 500); G.title = false;
     showIntro(() => { newDay(); showHome(); });
   };
+  if (PHONE && document.documentElement.requestFullscreen && !document.fullscreenElement && !matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches) { // 안드로이드: 주소창 없이 크게 (아이폰 사파리는 지원하지 않아 버튼이 안 나옴)
+    const b = document.createElement('button'); b.className = 'sub2'; b.textContent = tr('전체 화면으로 하기'); $('tMenu').appendChild(b);
+    b.onclick = () => document.documentElement.requestFullscreen().then(() => { b.remove(); return screen.orientation?.lock?.('landscape'); }).catch(() => {});
+  }
   let arrive = null; try { arrive = sessionStorage.getItem('ramen2d-arrive'); sessionStorage.removeItem('ramen2d-arrive'); } catch (e) { /* 저장 불가 */ }
   if (arrive) { go(); toast(arrive === 'fukuoka-new' ? tr('<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타에 도착! <img class="ei" src="img/icons2d/note.png" alt=""> 노트 2장 「속도」가 열렸어요') : arrive === 'fukuoka' ? tr('<img class="ei" src="img/icons2d/plane.png" alt=""> 하카타 가게로 왔어요') : tr('<img class="ei" src="img/icons2d/train.png" alt=""> 도쿄 골목 가게로 돌아왔어요'), 'good'); return; }
   if (cont) {
@@ -2140,7 +2208,9 @@ addEventListener('keydown', e => {
   }
   const qi = ['KeyQ', 'KeyW', 'KeyE', 'KeyT'].indexOf(e.code); if (qi >= 0 && qi < G.bowls.length) clickSlot(qi);
 });
-addEventListener('contextmenu', e => { e.preventDefault(); if (G?.running) dropHand(); });
+let lastPointer = 'mouse';
+addEventListener('pointerdown', e => { lastPointer = e.pointerType; }, true);
+addEventListener('contextmenu', e => { e.preventDefault(); if (G?.running && lastPointer === 'mouse') dropHand(); }); // 손가락으로 꾹 누르면(챠슈·웍) 안드로이드가 오른쪽 클릭으로 알려 오므로 마우스일 때만 버리기
 $('toBack').onclick = () => setView(true); $('toFront').onclick = () => setView(false);
 $('trashF').onclick = $('trashB').onclick = () => dropHand();
 $('undoF').onclick = () => undoBowl();
@@ -2160,6 +2230,7 @@ function resumeGame() {
   G.paused = false; last = performance.now(); Sound.wake?.();
   $('over').classList.add('hidden'); $('over').innerHTML = '';
 }
+const upright = matchMedia('(orientation: portrait)'); if (PHONE) upright.addEventListener('change', () => { if (upright.matches) pauseGame(); }); // 세우면 멈추고 「옆으로 돌려 주세요」
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseGame(); Sound.suspend(); } else Sound.resume(); }); // 다른 창으로 가면 음악도 멈춤
 $('stack').onclick = () => placeBowl();
 $('misoJar').onclick = () => { if (dayCfg().menu.some(r => RAMEN[r].miso)) addMiso(); else lockSay(tr('미소'), openDay(d => d.menu.some(r => RAMEN[r].miso))); };
