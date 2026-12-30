@@ -96,6 +96,24 @@
   .bubble.reg { max-width: 340px; border-color: #b8322a; background: #fff8ea; font-size: 16px; line-height: 1.35; } .bubble.reg .rname { color: #b8322a; } .bubble.reg small { color: #6a5a48; font-size: 14px; }
   .ticket .tktags { margin: -2px 0 2px; line-height: 1.2; }
   .ticket .regtag { display: inline-block; background: #b8322a; color: #fff4e0; font-size: 12px; padding: 0 6px; border-radius: 4px; margin: 0 4px 2px 0; }
+  .ticket .evtag { position: absolute; left: 8px; bottom: -15px; z-index: 2; background: #2f5f86; color: #fff4e0; font-size: 13px; line-height: 20px; padding: 0 8px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,.35); } .ticket:has(.evtag) { z-index: 9; }
+  .card.paper .evcard { position: relative; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 25px; line-height: 1.2; color: #1f4460; word-break: keep-all; background: rgba(120,170,205,.24); border: 1px dashed rgba(40,90,130,.45); border-radius: 4px; padding: 15px 14px 8px; margin: 20px 0 8px; }
+  .card.paper .evcard b { position: absolute; left: 12px; top: -12px; font: 400 14px/1 "Jua", sans-serif; color: #fff4e0; background: #2f5f86; border-radius: 3px; padding: 4px 9px; }
+  .card.paper .evcard .ei { width: 44px; height: 44px; flex: none; object-fit: contain; }
+  /* 비 오는 날: 창밖(창문 · 문 틈)에만 빗줄기 */
+  .rainwin { position: absolute; overflow: hidden; background: linear-gradient(rgba(60,80,110,.42), rgba(60,80,110,.22)); }
+  .rainwin.w1 { left: 221px; top: 65px; width: 218px; height: 276px; clip-path: polygon(0 0, 28px 0, 29px 40px, 46px 50px, 104px 50px, 122px 38px, 126px 0, 100% 0, 100% 100%, 0 100%); }
+  .rainwin.w2 { left: 1088px; top: 226px; width: 124px; height: 152px; }
+  .rainwin i { position: absolute; inset: -160px 0 0 -40px; background: repeating-linear-gradient(98deg, transparent 0 13px, rgba(225,238,255,.5) 13px 14.4px, transparent 14.4px 29px); -webkit-mask: repeating-linear-gradient(8deg, #000 0 26px, transparent 26px 80px); mask: repeating-linear-gradient(8deg, #000 0 26px, transparent 26px 80px); animation: rainfall .42s linear infinite; }
+  .rainwin i.b { opacity: .55; background-position: 7px 0; animation-duration: .6s; animation-delay: -.2s; }
+  @keyframes rainfall { from { transform: translate(11px, -80px); } to { transform: translate(0, 0); } }
+  /* 축제 날: 가게 위에 줄줄이 등불 */
+  .fest { position: absolute; left: 0; top: 0; width: 1280px; height: 160px; }
+  .lan { position: absolute; width: 34px; height: 44px; border-radius: 46% / 40%; background: repeating-linear-gradient(transparent 0 6px, rgba(90,20,10,.28) 6px 7px), radial-gradient(circle at 50% 55%, #ffd68a, #e2492f 72%); box-shadow: 0 0 20px rgba(255,150,70,.6); border: 1px solid rgba(80,25,10,.7); box-sizing: border-box; transform-origin: 50% -6px; animation: lansway 3.4s ease-in-out infinite alternate; }
+  .lan::before, .lan::after { content: ''; position: absolute; left: 9px; width: 14px; height: 5px; background: #3a2416; border-radius: 2px; } .lan::before { top: -4px; } .lan::after { bottom: -4px; }
+  .lan.w { background: repeating-linear-gradient(transparent 0 6px, rgba(120,80,30,.2) 6px 7px), radial-gradient(circle at 50% 55%, #fff6d8, #f3cf8c 78%); }
+  .lan b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 19px/1 "Song Myung", serif; color: #a3261a; }
+  @keyframes lansway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
   .ticket .usual { display: inline-block; background: #f2c86a; color: #4a2a10; font-size: 12px; padding: 0 6px; border-radius: 4px; margin: 0 4px 2px 0; }
   #home .dcard .lv { display: inline-block; font-style: normal; color: #fff4e0; background: #b8322a; border-radius: 4px; padding: 0 6px; font-size: 18px; } #home .dcard .lv.lv3 { background: #2f6a2a; }
   /* 할아버지의 편지 (처음 시작) */
@@ -663,7 +681,7 @@ if (HAKATA) {
 }
 const REGION_NAME = HAKATA ? tr('하카타 나카스') : tr('도쿄 골목');
 const vk = key => (HAKATA && HK_VOICE.has(key) ? key + '_hk' : key); // 하카타 사투리 음성
-const APP_VERSION = '2D v0.16', APP_DATE = '12/30'; // 베타에 올릴 때마다 올리기
+const APP_VERSION = '2D v0.17', APP_DATE = '12/30'; // 베타에 올릴 때마다 올리기
 const openDay = f => { const i = DAYS.findIndex(f); return i < 0 ? null : i + 1; }; // 이 가게에서 처음 쓰는 날 (없으면 null)
 const lockSay = (name, day) => toast(day ? `${tr('{0} Day {1}부터 써요', { 0: josa(name, tr('은'), tr('는')), 1: day })}` : `${tr('{0} {1}에선 안 써요', { 0: josa(name, tr('은'), tr('는')), 1: HAKATA ? tr('하카타 가게') : tr('이 가게') })}`);
 const dayCfg = () => DAYS[Math.min(G.day, DAYS.length) - 1];
@@ -910,12 +928,85 @@ addEventListener('pointerup', () => { grillEnd(); wokEnd(); });
 $('grill').onpointerdown = e => { e.preventDefault(); grillStart(); };
 $('grillOk').style.cssText = `left:${GRILL[0] / 1.15 * 100}%;width:${(GRILL[1] - GRILL[0]) / 1.15 * 100}%`;
 
+// ================= 오늘의 골목 (Day 6부터: 비 · 단체 · 축제 · 평론가) — 기획서 「난이도 곡선」 =================
+// 날짜로 정해져 있어 새로고침해도 그대로. 월세 날(5의 배수)은 늘 보통 날. 11일부터는 20일 묶음이 되풀이됨
+// rate = 손님 사이 간격에 곱함 (작을수록 자주), pat = 인내심에 곱함
+const EV_FIRST = { 6: 'rain', 7: 'group', 9: 'fest' };
+const EV_LOOP = ['critic', '', 'rain', 'group', '', 'fest', 'rain', '', 'critic', '', 'group', 'fest', '', 'rain', '', 'critic', '', 'group', 'fest', ''];
+const EV_BONUS = 1000, EV_RAINTIP = 100, EV_BUZZ = 0.87, EV_GROUP = 3; // 단체·평론가 보너스 · 비 오는 날 팁 · 평론가가 다녀간 다음 날 간격
+const EVENTS = {
+  rain: { icon: 'drop', rate: 1.25, pat: 1.3, name: () => tr('비 오는 날'), soon: () => tr('내일은 비가 온대요'),
+    text: () => tr('손님은 조금 적지만 더 느긋하게 기다려 줘요. 만족한 손님은 팁을 ¥{0} 더 줘요.', { 0: EV_RAINTIP }) },
+  group: { icon: 'noodles', rate: 1, pat: 1, name: () => tr('단체 손님 날'), soon: () => tr('내일은 단체 손님이 온대요'),
+    text: () => tr('{0}명이 함께 와서 같은 라멘을 시켜요. 모두 만족하면 ¥{1}을 더 받아요.', { 0: EV_GROUP, 1: EV_BONUS.toLocaleString() }) },
+  fest: { icon: 'lantern', rate: 0.8, pat: 1, name: () => HAKATA ? tr('기온 야마카사 축제') : tr('골목 축제 날'), soon: () => HAKATA ? tr('내일은 기온 야마카사 축제예요') : tr('내일은 골목 축제예요'),
+    text: () => tr('손님이 많이 와요. 대신 모두 기본 토핑에 챠슈 1장으로 간단하게 시켜요.') },
+  critic: { icon: 'order', rate: 1, pat: 1, name: () => HAKATA ? tr('방송국 사람이 오는 날') : tr('평론가가 오는 날'), soon: () => HAKATA ? tr('내일은 방송국 사람이 몰래 온대요') : tr('내일은 라멘 평론가가 온대요'),
+    text: () => tr('수첩을 든 손님이 까다로운 주문을 해요. 만족하면 ¥{0}을 받고, 소문이 나서 내일 손님이 늘어요.', { 0: EV_BONUS.toLocaleString() }) },
+};
+const EV_TEST = /[?&]ev=(rain|group|fest|critic)/.exec(location.search)?.[1]; // 시험용: ?ev=rain 이면 날짜와 상관없이 그날로
+const evOf = d => EV_TEST ?? (d < 6 || rentDay(d) ? null : d <= 10 ? EV_FIRST[d] : EV_LOOP[(d - 11) % EV_LOOP.length]) ?? null;
+const evIs = id => G.ev?.id === id;
+const evIcon = id => `<img class="ei" src="img/icons2d/${EVENTS[id].icon}.png" alt="">`;
+const evTitle = () => HAKATA ? tr('오늘의 나카스') : tr('오늘의 골목');
+const criticId = () => HAKATA ? 'a_office' : 'c_glasses';
+function evLook(want) { // 오늘 목록에서 조건에 맞는 손님을 한 명 꺼냄 (같은 날 겹치지 않게)
+  if (!G.cast.some(want)) G.cast = [...makeCast().filter(l => want(l) && !G.seats.some(c => c && c.still && c.still === l.still)), ...G.cast];
+  const i = G.cast.findIndex(want); return i < 0 ? null : G.cast.splice(i, 1)[0];
+}
+function criticOrder() { // 까다로운 주문: 챠슈 2장, 파 빼기, 아지타마(하카타는 베니쇼가도) 추가
+  const { menu, tops: on } = dayCfg(), ramen = HAKATA ? 'tonkotsu' : pick(menu.filter(r => RAMEN[r].rinse || RAMEN[r].miso)), top = new Set(RAMEN[ramen].base.filter(k => on.includes(k)));
+  top.delete('negi'); for (const k of HAKATA ? ['ajitama', 'shoga'] : ['ajitama']) if (on.includes(k)) top.add(k);
+  return { ramen, firm: pick(['katame', 'futsu', 'yawa']), chashu: 2, top, wok: !!RAMEN[ramen].wok };
+}
+// 손님이 올 차례에 오늘의 골목이 끼어들면 true (그동안 보통 손님은 안 옴)
+function evSpawnTick() {
+  const E = G.ev; if (!E) return false;
+  const lastCall = CFG.dayLength - 25;
+  if (E.id === 'critic' && !E.came && G.time >= 80 && G.time < lastCall && G.time >= G.nextSpawn) {
+    if (!spawnCustomer({ ev: 'critic', look: evLook(l => l.still === criticId()), order: criticOrder() })) return true; // 자리가 나는 대로
+    E.came = true; G.nextSpawn = G.time + rand(20, 26); return true;
+  }
+  if (E.id !== 'group' || E.came || E.missed || G.time < 70) return false;
+  if (!E.soon) { E.soon = G.time; toast(`${evIcon('group')} ${tr('곧 단체 손님 {0}명이 와요! 자리가 나면 함께 앉아요', { 0: EV_GROUP })}`, 'good'); Sound.ding(); }
+  if (G.time >= lastCall) { E.missed = true; toast(tr('자리가 나지 않아서 단체 손님이 돌아갔어요'), 'warn'); return false; }
+  if (G.time - E.soon < 12 || G.seats.filter(c => !c).length < EV_GROUP) return true;
+  const o = makeOrder(); // 같은 라멘 · 같은 굳기, 토핑과 챠슈만 저마다
+  for (let i = 0; i < EV_GROUP; i++) { const m = i ? { ...orderFor(o.ramen), firm: o.firm } : o; spawnCustomer({ ev: 'group', look: evLook(l => l.still && l.still !== criticId()), order: m, quiet: i > 0 }); }
+  E.came = true; G.nextSpawn = G.time + rand(34, 42); return true;
+}
+function evLeave(c) { // 손님이 나갈 때: 비 오는 날 팁은 leave()에서, 여기서는 단체·평론가 보너스
+  const E = G.ev; if (!E || !c.ev) return;
+  const happy = c.result === 'happy'; E.left = (E.left ?? 0) + 1; if (happy) E.happy = (E.happy ?? 0) + 1;
+  if (c.ev === 'critic' && happy || c.ev === 'group' && E.left === EV_GROUP && E.happy === EV_GROUP) {
+    E.won = EV_BONUS; G.money += EV_BONUS; G.earned += EV_BONUS; Sound.happy();
+    setTimeout(() => toast(`${evIcon(E.id)} ${c.ev === 'group' ? tr('단체 손님이 모두 만족했어요! +¥{0}', { 0: EV_BONUS.toLocaleString() }) : tr('수첩에 별 다섯 개가 적혔어요! +¥{0}', { 0: EV_BONUS.toLocaleString() })}`, 'good'), 700);
+  }
+}
+function evResult() { // 마감 결산: 오늘의 골목 결과 한 줄
+  const E = G.ev; if (!E) return '';
+  const w = EV_BONUS.toLocaleString(), good = !!(E.won || E.tip);
+  const t = E.id === 'rain' ? (E.tip ? tr('비 오는 날 만족한 손님의 팁 +¥{0}', { 0: E.tip.toLocaleString() }) : tr('비가 와서 조용한 하루였어요'))
+    : E.id === 'group' ? (E.won ? tr('단체 손님 {0}명 모두 만족 +¥{1}', { 0: EV_GROUP, 1: w }) : E.missed || !E.came ? tr('단체 손님이 자리가 없어서 돌아갔어요') : tr('단체 손님 {0}명 중 {1}명 만족 — 모두 만족하면 ¥{2}', { 0: EV_GROUP, 1: E.happy ?? 0, 2: w }))
+    : E.id === 'fest' ? tr('축제 날 손님 {0}명이 다녀갔어요', { 0: G.res.happy + G.res.normal + G.res.angry })
+    : E.won ? tr('수첩을 든 손님이 만족 +¥{0} · 내일 손님이 늘어요', { 0: w }) : E.came ? tr('수첩을 든 손님은 고개만 갸웃하고 갔어요. 다음엔 꼭!') : tr('수첩을 든 손님이 자리가 없어서 돌아갔어요');
+  return `<div class="unlock${good ? ' best' : ''}">${evIcon(E.id)} ${t}</div>`;
+}
+let rainOn = false;
+function evSound(live) { const on = live && evIs('rain'); if (on !== rainOn) { rainOn = on; Sound.setRain(on); } } // 영업 중에만 빗소리 (멈추면 같이 멈춤)
+const FEST = [[60, 60], [150, 78], [240, 88], [330, 90], [420, 82], [510, 66], [770, 66], [860, 82], [950, 90], [1040, 88], [1130, 78], [1220, 60]];
+function evDecor() { // 창밖 비 · 축제 등불
+  if (evIs('rain')) return '<div class="rainwin w1"><i></i><i class="b"></i></div><div class="rainwin w2"><i></i><i class="b"></i></div>';
+  if (evIs('fest')) return `<svg class="fest" viewBox="0 0 1280 160"><path d="M-10 38Q300 130 570 40M710 40Q980 130 1290 38" fill="none" stroke="#4a2c16" stroke-width="3"/></svg>` + FEST.map(([x, y], i) => `<i class="lan${i % 2 ? ' w' : ''}" style="left:${x - 17}px;top:${y - 2}px;animation-delay:${-i * 0.37}s"><b>${i % 2 ? '祭' : ''}</b></i>`).join('');
+  return '';
+}
+
 // ================= 게임 상태 =================
 function newDay() {
   const save = loadSave();
   applyShop(save.owned);
   G = {
-    day: save.day, money: save.money, time: 0, running: false, ended: false, rep: repOf(save.stars),
+    day: save.day, ev: evOf(save.day) ? { id: evOf(save.day) } : null, buzz: save.buzz === save.day, money: save.money, time: 0, running: false, ended: false, rep: repOf(save.stars),
     grade: gradeOf(starTotal(save)), helpT: 0,
     bowls: Array(UP.board ? 4 : 3).fill(null), active: null, hand: null, back: false, lastAdd: null,
     baskets: [0, 1, 2, 3].map(() => ({ cooking: false, t: 0, last: null })),
@@ -960,7 +1051,7 @@ function renderDecor() {
   for (const [v, host, after] of [['F', '#vFront', '#vFront .bg'], ['B', '#vBack', '#vBack .kitchen']]) {
     let box = document.querySelector(`${host} .decor`);
     if (!box) { box = document.createElement('div'); box.className = 'decor'; document.querySelector(after).after(box); }
-    box.innerHTML = (v === 'F' ? `<div class="gsign g${G.grade}">${GRADES[G.grade].name}</div>` : '') + (v === 'F' && LB.photo ? '<div class="photo" title="' + tr('할아버지 사진') + '"><img src="img/chars2d/gp_master.png" alt=""></div>' : '') + DECOR.filter(d => d.v === v && UP[d.id]).map(d => `<img src="img/icons2d/${d.img}.png" alt="" title="${SHOP.find(x => x.id === d.id)?.name ?? ''}" style="${d.css}" class="${d.id}">`).join('');
+    box.innerHTML = (v === 'F' ? evDecor() + `<div class="gsign g${G.grade}">${GRADES[G.grade].name}</div>` : '') + (v === 'F' && LB.photo ? '<div class="photo" title="' + tr('할아버지 사진') + '"><img src="img/chars2d/gp_master.png" alt=""></div>' : '') + DECOR.filter(d => d.v === v && UP[d.id]).map(d => `<img src="img/icons2d/${d.img}.png" alt="" title="${SHOP.find(x => x.id === d.id)?.name ?? ''}" style="${d.css}" class="${d.id}">`).join('');
   }
 }
 
@@ -1188,12 +1279,17 @@ function syncShop() { // 단장을 사거나 등급·편지가 바뀌면 다음 
   renderDecor(); renderWarmer();
 }
 function makeOrder() {
-  const menu = dayCfg().menu, on = dayCfg().tops;
+  const all = dayCfg().menu, menu = evIs('fest') ? all.filter(r => !RAMEN[r].rinse && !RAMEN[r].wok) : all; // 축제 날은 손이 덜 가는 라멘만
   let ramen = pick(menu);
   if (G.recent.length >= 2 && G.recent.slice(-2).every(r => r === ramen)) ramen = menu.find(r => r !== ramen) ?? ramen;
   G.recent.push(ramen);
+  return orderFor(ramen);
+}
+function orderFor(ramen) { // 그 라멘의 굳기·챠슈·토핑 고르기
+  const on = dayCfg().tops;
   const base = RAMEN[ramen].base.filter(k => on.includes(k)), top = new Set(base);
   const r = Math.random(), firm = HAKATA ? (r < 0.45 ? 'katame' : r < 0.85 ? 'futsu' : 'yawa') : r < 0.4 ? 'katame' : r < 0.8 ? 'futsu' : 'yawa';
+  if (evIs('fest')) return { ramen, firm, chashu: 1, top, wok: false };
   if (on.includes('ajitama') && Math.random() < 0.4) top.add('ajitama');
   if (on.includes('shoga') && Math.random() < 0.55) top.add('shoga');
   if (Math.random() < 0.2) top.delete('negi');
@@ -1214,24 +1310,24 @@ function customerVoice(kind, P) {
   const pitch = own ? rand(0.92, 1.08) : K.female ? rand(1.15, 1.3) : rand(0.75, 0.9);
   return { vv: K.vv + Math.floor(Math.random() * VV_CAST[K.vv]), voice: own ?? Voices.random(), pitch: old ? pitch * 0.9 : pitch, rate: old ? rand(0.85, 0.92) : rand(0.98, 1.12), fileRate: rand(0.97, 1.03) };
 }
-function spawnCustomer() {
+function spawnCustomer(o = {}) { // o: 오늘의 골목 손님 { ev, look, order, quiet }
   const free = G.seats.map((c, i) => c ? -1 : i).filter(i => i >= 0);
   if (!free.length) return false;
   if (!G.cast.length) G.cast = makeCast(); // 다 나오면 다시 섞음 (하루에 30명 넘게 와야 겹침)
   if (!G.tanakaShown && /[?&]tanaka=1/.test(location.search)) { G.tanakaShown = true; G.cast.push({ kind: 'salaryman' }); } // 시험용: ?tanaka=1 이면 첫 손님이 다나카 씨 (손님 그림 A안 보기)
   { const who = /[?&]who=(\w+)/.exec(location.search)?.[1], P = who && !G.whoShown && PEOPLE.find(q => q.id === who); if (P) { G.whoShown = true; G.cast.push({ still: P.id, kind: P.female ? 'woman' : 'man', P }); } } // 시험용: ?who=b_boss 처럼 붙이면 그 손님이 첫 손님
-  const look = G.cast.pop(), seat = pick(free), kind = look.kind;
-  const hurry = !!dayCfg().hurry && Math.random() < 0.3, pat = CFG.patience * (hurry ? 0.6 : 1) * (G.day === 1 && !HAKATA ? 1.4 : 1); // 하카타 급한 손님(번개 표시): 빨리 지치지만 빨리 만족시키면 보너스
-  const c = { id: G.nextId++, seat, kind, v: look.v ?? null, still: look.still ?? null, name: look.P?.name, state: 'arrive', t: 0, alpha: 0, order: makeOrder(), patience: pat, max: pat, hurry, voice: customerVoice(kind, look.P), frame: 0, clipT: 0, clip: null, prev: null, shake: 0 };
+  const look = o.look ?? G.cast.pop(), seat = pick(free), kind = look.kind;
+  const hurry = !o.ev && !!dayCfg().hurry && Math.random() < 0.3, pat = CFG.patience * (o.ev === 'group' ? 1.4 : EVENTS[G.ev?.id]?.pat ?? 1) * (hurry ? 0.6 : 1) * (G.day === 1 && !HAKATA ? 1.4 : 1); // 하카타 급한 손님(번개 표시): 빨리 지치지만 빨리 만족시키면 보너스
+  const c = { id: G.nextId++, seat, kind, v: look.v ?? null, still: look.still ?? null, name: look.P?.name, state: 'arrive', t: 0, alpha: 0, ev: o.ev ?? null, order: o.order ?? makeOrder(), patience: pat, max: pat, hurry, voice: customerVoice(kind, look.P), frame: 0, clipT: 0, clip: null, prev: null, shake: 0 };
   if (G.tut && G.tut.cid == null) { G.tut.cid = c.id; c.order = { ramen: 'tonkotsu', firm: 'katame', chashu: 1, top: new Set(RAMEN.tonkotsu.base), wok: false }; } // 안내용 첫 주문: 돈코츠 · 카타메 · 챠슈 1장 · 기본 토핑
   const RG = regOf(c), lvNow = RG ? regLevel(regRec(c).n) : 0;
-  if (RG && lvNow >= 2 && !G.tut && dayCfg().menu.includes(RG.usual[0]) && Math.random() < 0.5) { // 「늘 먹던 걸로」
+  if (RG && lvNow >= 2 && !G.tut && !o.ev && dayCfg().menu.includes(RG.usual[0]) && Math.random() < 0.5) { // 「늘 먹던 걸로」
     const [ramen, firm] = RG.usual, on = dayCfg().tops;
     c.order = { ramen, firm, chashu: 1, top: new Set(RAMEN[ramen].base.filter(k => on.includes(k))), wok: !!RAMEN[ramen].wok }; c.usual = true;
   }
   loadCustP(c.still); for (const l of G.cast.slice(-2)) loadCustP(l.still); // 다음에 올 두 명 그림도 미리
   G.seats[seat] = c;
-  Sound.door(); Sound.line('irasshaimase', 'いらっしゃいませ！', SHOP_VOICE);
+  if (!o.quiet) { Sound.door(); Sound.line('irasshaimase', 'いらっしゃいませ！', SHOP_VOICE); }
   return true;
 }
 // ================= 골목 단골 (도쿄) — 3 · 7 · 15번 오면 단계가 오르고 사연을 한 줄씩 들려줌 =================
@@ -1272,7 +1368,7 @@ function ticketHtml(c) { // 주문표: 토핑은 그림 + 이름 (추가는 +초
   const r = c.patience / c.max, col = r > 0.45 ? '#4caf50' : r > 0.15 ? '#e0b030' : '#d0402a';
   if (c.state === 'kaedama') return `<b><img class="ei" src="img/icons2d/noodles.png" alt=""> ${tr('카에다마</b> ·')} <span class="firm">${tr('면 {0}', { 0: FIRM[c.kae.firm] })}</span> ${tr('· 면만 추가')}<div class="tops"><span class="tp">${tr('삶은 면을 들고 이 손님을 눌러요')}</span></div><div class="bar"><i style="width:${Math.max(0, c.kpat / c.kmax) * 100}%;background:${c.kpat / c.kmax > 0.3 ? '#e0b030' : '#d0402a'}"></i></div>`;
   const regLvNow = regOf(c) ? regLevel(regRec(c).n) : 0;
-  return `${regLvNow || c.usual ? `<div class="tktags">${regLvNow ? `<span class="regtag">${regOf(c).name()} · ${REG_LV()[regLvNow - 1]}</span>` : ''}${c.usual ? `<span class="usual">${tr('늘 먹던 걸로')}</span>` : ''}</div>` : ''}${c.hurry ? tr('<span class="hurry"><img class="ei" src="img/icons2d/bolt.png" alt=""> 급해요</span>') : ''}<b>${RAMEN[o.ramen].name}</b>${RAMEN[o.ramen].rinse ? tr(' <span style="color:#2a6ea8"><img class="ei" src="img/icons2d/drop.png" alt="">헹굼</span>') : ''}${RAMEN[o.ramen].wok ? tr(' <span style="color:#c0602a"><img class="ei" src="img/icons2d/wok.png" alt="">웍+버터</span>') : ''} · <span class="firm">${tr('면 {0}', { 0: FIRM[o.firm] })}</span> · ${o.chashu > 1 ? tr('<span class="add">챠슈 2장</span>') : tr('챠슈 1장')}<div class="tops">${want.join('') || tr('<span class="tp">토핑 없음</span>')}${del.length ? del.join('') : ''}</div><div class="bar"><i style="width:${Math.max(0, r * 100)}%;background:${col}"></i></div>`;
+  return `${c.ev ? `<span class="evtag">${c.ev === 'group' ? tr('일행') : tr('수첩을 든 손님')}</span>` : ''}${regLvNow || c.usual ? `<div class="tktags">${regLvNow ? `<span class="regtag">${regOf(c).name()} · ${REG_LV()[regLvNow - 1]}</span>` : ''}${c.usual ? `<span class="usual">${tr('늘 먹던 걸로')}</span>` : ''}</div>` : ''}${c.hurry ? tr('<span class="hurry"><img class="ei" src="img/icons2d/bolt.png" alt=""> 급해요</span>') : ''}<b>${RAMEN[o.ramen].name}</b>${RAMEN[o.ramen].rinse ? tr(' <span style="color:#2a6ea8"><img class="ei" src="img/icons2d/drop.png" alt="">헹굼</span>') : ''}${RAMEN[o.ramen].wok ? tr(' <span style="color:#c0602a"><img class="ei" src="img/icons2d/wok.png" alt="">웍+버터</span>') : ''} · <span class="firm">${tr('면 {0}', { 0: FIRM[o.firm] })}</span> · ${o.chashu > 1 ? tr('<span class="add">챠슈 2장</span>') : tr('챠슈 1장')}<div class="tops">${want.join('') || tr('<span class="tp">토핑 없음</span>')}${del.length ? del.join('') : ''}</div><div class="bar"><i style="width:${Math.max(0, r * 100)}%;background:${col}"></i></div>`;
 }
 function evaluate(c, b) {
   const issues = []; let m = 0;
@@ -1323,13 +1419,15 @@ function leave(c, res) {
   if (c.result !== 'angry') {
     const fast = c.hurry && c.result === 'happy' ? 150 : 0;
     const usualBonus = c.usual && c.result === 'happy' ? 300 : 0; // 단골 「늘 먹던 걸로」를 제대로
-    const pay = RAMEN[c.order.ramen].price + priceUp() + (c.result === 'happy' ? CFG.tip : 0) + fast + usualBonus;
+    const rainTip = evIs('rain') && c.result === 'happy' ? EV_RAINTIP : 0; if (rainTip) G.ev.tip = (G.ev.tip ?? 0) + rainTip;
+    const pay = RAMEN[c.order.ramen].price + priceUp() + (c.result === 'happy' ? CFG.tip : 0) + fast + usualBonus + rainTip;
     G.fx.price += PRICE_PLUS; if (c.result === 'happy') G.fx.tip += CFG.tip - BASE.tip - LB.tip;
     G.money += pay; G.earned += pay;
     toast(`+¥${pay.toLocaleString()}${usualBonus ? tr(' (늘 먹던 그 맛! 단골 팁 포함)') : fast ? tr(' (<img class="ei" src="img/icons2d/bolt.png" alt=""> 빠름 보너스 포함)') : c.result === 'happy' ? tr(' (팁 포함)') : ''}`, 'good');
     Sound.line(vk('gochisousama'), 'ごちそうさまでした！', c.voice);
     setTimeout(() => Sound.line('arigatou', 'ありがとうございました！', SHOP_VOICE), 900);
   }
+  evLeave(c);
   seatsEl[c.seat].tk.classList.add('hidden');
 }
 function clipFor(c) {
@@ -1376,7 +1474,7 @@ function updateCustomers(dt) {
     c.t += dt;
     const S = seatsEl[i];
     if (c.state === 'waiting' || c.state === 'eating') c.alpha = 1;
-    if (c.state === 'arrive') { c.alpha = Math.min(1, c.t / 0.6); if (c.t > 1.2) { c.state = 'waiting'; c.t = 0; S.tk.classList.remove('hidden'); regArrive(c) || say(c, `<img class="ei" src="img/icons2d/order.png" alt=""> ${tr('{0} 라멘, 면 {1}요!', { 0: RAMEN[c.order.ramen].name, 1: josaRo(FIRM[c.order.firm]) })}`); Sound.ding(); } }
+    if (c.state === 'arrive') { c.alpha = Math.min(1, c.t / 0.6); if (c.t > 1.2) { c.state = 'waiting'; c.t = 0; S.tk.classList.remove('hidden'); regArrive(c) || say(c, c.ev === 'critic' ? `${evIcon('critic')} ${tr('(수첩을 펴며) {0}, 면은 {1}. 주문표대로 부탁해요.', { 0: RAMEN[c.order.ramen].name, 1: josaRo(FIRM[c.order.firm]) })}` : `<img class="ei" src="img/icons2d/order.png" alt=""> ${tr('{0} 라멘, 면 {1}요!', { 0: RAMEN[c.order.ramen].name, 1: josaRo(FIRM[c.order.firm]) })}`); Sound.ding(); } }
     else if (c.state === 'waiting') {
       if (c.id !== G.tut?.cid) c.patience -= dt; // 안내 받는 첫 손님은 느긋하게 기다려 줌
       if (!c.warned && c.patience < c.max * 0.3) { c.warned = true; say(c, pick([tr('<img class="ei" src="img/icons2d/worried.png" alt=""> 아직인가요…?'), tr('<img class="ei" src="img/icons2d/worried.png" alt=""> 배고파요…')])); }
@@ -1447,10 +1545,10 @@ function toast(html, cls = '') {
 function update(dt) {
   const tutOn = G.tut?.cid != null; // 첫 손님 안내 중: 시계가 멈추고 다음 손님도 안 옴
   if (!tutOn) G.time += dt;
-  if (!tutOn && G.time >= G.nextSpawn && G.time < CFG.dayLength - 25) {
+  if (!tutOn && !evSpawnTick() && G.time >= G.nextSpawn && G.time < CFG.dayLength - 25) {
     spawnCustomer();
     const t = G.time, easy = G.day === 1 && !HAKATA ? 1.35 : 1; // 첫날은 손님 사이가 넉넉함
-    G.nextSpawn = t + (t < 60 ? rand(26, 32) : t < 150 ? rand(17, 23) : rand(22, 28)) * SPAWN_RATE * easy * repMult(G.rep) * GRADES[G.grade].rate;
+    G.nextSpawn = t + (t < 60 ? rand(26, 32) : t < 150 ? rand(17, 23) : rand(22, 28)) * SPAWN_RATE * easy * repMult(G.rep) * GRADES[G.grade].rate * (EVENTS[G.ev?.id]?.rate ?? 1) * (G.buzz ? EV_BUZZ : 1);
   }
   G.baskets.forEach((bk, i) => {
     if (bk.pop > 0) bk.pop -= dt;
@@ -1471,6 +1569,7 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   const live = G?.running && !G.paused;
+  evSound(!!live);
   if (live) update(dt);
   if (G?.title) { G.time += dt; G.seats.forEach(c => { if (c) c.alpha = Math.min(1, c.alpha + dt * 1.5); }); } // 제목 화면에서도 손님이 움직이고 서서히 나타남
   if (G) { G.seats.forEach((c, i) => drawCustomer(i, c, live || G.title ? dt : 0)); renderPanel(); renderBaskets(); Sound.update?.(dt); }
@@ -1533,7 +1632,7 @@ const FINE_POINTER = matchMedia('(pointer: fine)').matches; // 마우스·키보
 const HOW_TO = tr('① <b>빈 그릇</b>을 놓고 → ② <b>뒤 주방</b>에서 육수를 떠 와 붓고 → ③ 바구니에서 <b>면</b>을 건져 넣고<br>④ 작업대 오른쪽 그릴에서 <b>챠슈</b>를 굽고 <b>토핑</b>을 올린 뒤 → ⑤ 그릇을 두 번 눌러 들고 <b>손님</b>을 눌러 내요');
 const starStr = n => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
 // 골목 소식: 영업 시작 카드의 하루 한 줄. Day 1~10은 정해진 이야기, 그 뒤는 NEWS_MORE를 차례로 돌려 씀
-// 분위기만 전함 (손님 수·인내심이 달라진다는 말은 쓰지 않기 — 실제로 바뀌는 날은 「오늘의 골목」에서)
+// 분위기만 전함 (손님 수·인내심이 달라진다는 말은 쓰지 않기 — 실제로 바뀌는 날은 「오늘의 골목」 EVENTS에서)
 const NEWS = HAKATA ? [
   () => tr('나카스 강가에 못 보던 노렌이 걸렸다고 야타이 사람들이 수군거려요.'),
   () => tr('옆 야타이 주인이 의자를 하나 빌려주고 갔어요. 「하카타에선 다들 이렇게 해」래요.'),
@@ -1584,6 +1683,7 @@ const newsOf = d => (NEWS[d - 1] ?? NEWS_MORE[(d - 1 - NEWS.length) % NEWS_MORE.
 function startNotes() { // 영업 시작 카드: 평판이 손님 수에 미치는 영향 · 오늘이 월세 날인지
   const m = repMult(G.rep), out = [];
   if (G.rep && m !== 1) out.push(m < 1 ? tr('평판 {0} — 소문이 나서 손님이 더 자주 와요', { 0: starStr(G.rep) }) : tr('평판 {0} — 평판이 낮아서 손님이 덜 와요. 오늘 별을 모아 봐요', { 0: starStr(G.rep) }));
+  if (G.buzz) out.push(tr('어제 다녀간 손님의 소문 덕분에 오늘은 손님이 더 와요'));
   const sv = loadSave();
   if (rentDay(G.day)) out.push(tr('오늘 마감 때 월세 ¥{0}을 내요', { 0: RENT().toLocaleString() }));
   if (sv.debt) out.push(tr('밀린 월세 ¥{0} — 오늘 번 돈에서 먼저 갚아요', { 0: sv.debt.toLocaleString() }));
@@ -1592,7 +1692,7 @@ function startNotes() { // 영업 시작 카드: 평판이 손님 수에 미치�
 function showStart() {
   const lv = dayCfg();
   $('over').classList.remove('hidden');
-  $('over').innerHTML = `<div class="paperWrap"><div class="card paper"><div class="jp">人生らーめん</div><h1>Day ${G.day}</h1><div class="news"><b>${HAKATA ? tr('나카스 소식') : tr('골목 소식')}</b>${newsOf(G.day)}</div>${startNotes()}<p>${G.day > DAYS.length ? tr('메뉴: {0}', { 0: lv.menu.map(r => RAMEN[r].name).join(' · ') }) : tr('{0}<br>메뉴: {1}', { 0: lv.note, 1: lv.menu.map(r => RAMEN[r].name).join(' · ') })}</p>
+  $('over').innerHTML = `<div class="paperWrap"><div class="card paper"><div class="jp">人生らーめん</div><h1>Day ${G.day}</h1><div class="news"><b>${HAKATA ? tr('나카스 소식') : tr('골목 소식')}</b>${newsOf(G.day)}</div>${G.ev ? `<div class="evcard"><b>${evTitle()} · ${EVENTS[G.ev.id].name()}</b>${evIcon(G.ev.id)}<span>${EVENTS[G.ev.id].text()}</span></div>` : ''}${startNotes()}<p>${G.day > DAYS.length ? tr('메뉴: {0}', { 0: lv.menu.map(r => RAMEN[r].name).join(' · ') }) : tr('{0}<br>메뉴: {1}', { 0: lv.note, 1: lv.menu.map(r => RAMEN[r].name).join(' · ') })}</p>
     ${G.day === 1 && !HAKATA ? `<p class="how">${tr('첫 손님 한 그릇은 <b>할아버지 노트</b>가 화면 위에서 한 단계씩 알려 줘요.<br>노란 테두리가 반짝이는 곳을 누르면 돼요. 배우는 동안은 시간이 멈춰요.')}</p>` : G.day === 1 ? `<p class="how">${HOW_TO}</p>` : `<details style="text-align:left;margin:0 0 12px"><summary style="cursor:pointer;color:#8a6a4a;font-size:15px">${tr('만드는 순서 다시 보기')}</summary><p class="how">${HOW_TO}</p></details>`}
     <button class="btn green" id="go">${tr('영업 시작')}</button>
     ${FINE_POINTER ? tr('<div class="keys">Space 앞/뒤 · 앞에서 1~6 토핑 · 뒤에서 1~4 면 테보 · Q W E 그릇 고르기(한 번 더 누르면 들기) · Z 되돌리기 · R 면 헹구기(츠케멘) · Esc 버리기(빈손이면 두 번 → 고른 그릇) · M 음악</div>').replace('</div>', (UP.board ? tr(' · T 넷째 그릇') : '') + (UP.warmer ? tr(' · 7 8 보온통 육수') : '') + '</div>') : ''}</div></div>`;
@@ -1646,7 +1746,7 @@ function showHome() {
     <button class="hs" id="hNotes" style="left:300px;top:292px;width:120px;height:120px" aria-label="${tr('할아버지 노트')}">${DEX2.fresh.length ? '<span class="dot">NEW</span>' : ''}<img src="img/icons2d/note.png" alt=""><span class="tg">${tr('할아버지 노트 <small>{0}쪽</small>', { 0: dex2Totals().all.join('/') })}</span></button>
     <button class="hs" id="hShop" style="left:880px;top:300px;width:112px;height:112px" aria-label="${tr('가게 단장')}">${canBuy ? '<span class="dot">!</span>' : ''}<img src="img/icons2d/build.png" alt=""><span class="tg">${tr('가게 단장 <small>{0}/{1}{2}</small>', { 0: Object.keys(save.owned).length, 1: SHOP.length, 2: canBuy ? tr(' · <span class="can">살 수 있어요</span>') : '' })}</span></button>
     <button class="hs" id="hMap" style="left:846px;top:66px;width:150px;height:112px;transform:rotate(3deg)" aria-label="${tr('전국 지도')}">${hakataOpen() && !hakataVisited() ? '<span class="dot">NEW</span>' : ''}<img src="img/icons2d/map.png" alt="" style="filter:sepia(.4) drop-shadow(0 4px 4px rgba(0,0,0,.5))"><span class="tg" style="top:auto;bottom:100%;transform:translate(-50%,-4px) rotate(-2deg)">${tr('전국 지도 <small>{0}</small>', { 0: hakataOpen() && !hakataVisited() ? tr('<span class="can">하카타 열림!</span>') : HAKATA ? tr('지금 하카타') : hakataVisited() ? tr('가게 2곳') : `${tr('하카타까지 ★{0}/{1}', { 0: Math.min(tokyoStars(), HK_NEED), 1: HK_NEED })}` })}</span></button>
-    <div class="hint ${isNew && lv.note.length > 40 ? 'long' : ''}">${isNew ? lv.note : tr('빨간 노렌을 눌러 가게 문을 열어요')}</div>
+    <div class="hint ${isNew && lv.note.length > 40 ? 'long' : ''}">${isNew ? lv.note : G.ev ? `${evIcon(G.ev.id)} ${evTitle()} · ${EVENTS[G.ev.id].name()}` : tr('빨간 노렌을 눌러 가게 문을 열어요')}</div>
     <button class="toTitle" id="hTitle">${tr('◀ 처음 화면')}</button>`;
   const close = () => { H.classList.add('out'); setTimeout(() => H.classList.add('hidden'), 400); $('stage').classList.remove('titling'); };
   $('hOpen').onclick = () => { close(); showStart(); };
@@ -1990,7 +2090,7 @@ function endDay() {
   const payDebt = Math.max(0, Math.min(debt, money)); money -= payDebt; debt -= payDebt; // 밀린 월세 먼저
   const rentDue = rentDay(G.day) ? RENT() : 0, rentPaid = Math.max(0, Math.min(rentDue, money)); money -= rentPaid; debt += rentDue - rentPaid;
   const nextSave = { ...save, day: G.day + 1, money, debt, stars: [...save.stars, stars].slice(-30), starSum: starTotal(save) + stars, guests: save.guests + guests, best: Math.max(save.best, profit),
-    last: { day: G.day, stars, profit, guests } };
+    buzz: evIs('critic') && G.ev.won ? G.day + 1 : 0, last: { day: G.day, stars, profit, guests } };
   store.set(SAVE_KEY, nextSave);
   dex2DayEnd(guests, stars);
   const voices = G.log.filter(l => l.comment).slice(-2), worst = Object.entries(G.issues).sort((a, b) => b[1] - a[1])[0];
@@ -2010,7 +2110,7 @@ function endDay() {
     </div>
     ${voices.length || worst ? `<div class="voices">${voices.map(v => `<div class="v good"><img class="ei" src="img/icons2d/happy.png" alt=""> <b>${v.name}</b> 「${v.comment}」</div>`).join('')}${worst ? `<div class="v tip"><img class="ei" src="img/icons2d/order.png" alt=""> ${tr('오늘 가장 많았던 실수: <b>{0}</b> ({1}번)', { 0: worst[0], 1: worst[1] })}</div>` : ''}</div>` : ''}
     ${fxHtml(guests)}
-    <div class="unl">    ${newMenu.length || newTops.length ? `<div class="unlock"><img class="ei" src="img/icons2d/sparkle.png" alt=""> ${tr('내일부터 {0} 시작!', { 0: [...newMenu.map(r => RAMEN[r].name + tr(' 라멘')), ...newTops.map(k => TOPPINGS[k])].join(' · ') })}</div>` : ''}
+    <div class="unl">${evResult()}${evOf(G.day + 1) ? `<div class="unlock">${evIcon(evOf(G.day + 1))} ${EVENTS[evOf(G.day + 1)].soon()}</div>` : ''}    ${newMenu.length || newTops.length ? `<div class="unlock"><img class="ei" src="img/icons2d/sparkle.png" alt=""> ${tr('내일부터 {0} 시작!', { 0: [...newMenu.map(r => RAMEN[r].name + tr(' 라멘')), ...newTops.map(k => TOPPINGS[k])].join(' · ') })}</div>` : ''}
     ${!HAKATA && !hkWas && hakataOpen() ? tr('<div class="unlock best"><img class="ei" src="img/icons2d/map.png" alt=""> 하카타 가는 길이 열렸어요! 가게의 전국 지도를 눌러 보세요</div>') : ''}
     ${gradeOf(starTotal(nextSave)) > gradeOf(starTotal(save)) ? `<div class="unlock best"><img class="ei" src="img/icons2d/star.png" alt=""> ${tr('가게 등급이 올랐어요! 「{0}」', { 0: GRADES[gradeOf(starTotal(nextSave))].name })}</div>` : ''}
     ${G.kae ? `<div class="unlock"><img class="ei" src="img/icons2d/noodles.png" alt=""> ${tr('카에다마 {0}번 (¥{1})', { 0: G.kae, 1: (G.kae * 150).toLocaleString() })}</div>` : ''}
